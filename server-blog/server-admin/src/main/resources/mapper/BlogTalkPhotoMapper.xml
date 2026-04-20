@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.litao.mapper.BlogTalkPhotoMapper">
+    
+    <!-- 批量插入说说图片 -->
+    <insert id="insertBatch" parameterType="java.util.List">
+        INSERT INTO blog_talk_photo (talk_id, url, created_time, updated_time)
+        VALUES
+        <foreach collection="photoList" item="photo" separator=",">
+            (#{photo.talkId}, #{photo.url}, #{photo.createdTime}, #{photo.updatedTime})
+        </foreach>
+    </insert>
+    
+</mapper>

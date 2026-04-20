@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.litao.mapper.BlogPhotoMapper">
+    
+    <!-- 根据相册ID删除照片 -->
+    <delete id="deleteByAlbumId">
+        DELETE FROM blog_photo WHERE album_id = #{albumId}
+    </delete>
+    
+    <!-- 根据相册ID更新状态 -->
+    <update id="updateStatusByAlbumId">
+        UPDATE blog_photo SET status = #{status}, update_time = NOW() 
+        WHERE album_id = #{albumId}
+    </update>
+    
+    <!-- 批量查询相册下的照片数量 -->
+    <select id="countByAlbumIds" resultType="java.util.HashMap">
+        SELECT album_id AS albumId, COUNT(*) AS photoCount 
+        FROM blog_photo 
+        WHERE album_id IN 
+        <foreach collection="albumIds" item="albumId" open="(" separator="," close=")">
+            #{albumId}
+        </foreach>
+        AND status = 1
+        GROUP BY album_id
+    </select>
+    
+    <!-- 批量插入照片 -->
+    <insert id="insertBatch" parameterType="java.util.List">
+        INSERT INTO blog_photo (album_id, url, status, created_time, update_time)
+        VALUES
+        <foreach collection="photoList" item="photo" separator=",">
+            (#{photo.albumId}, #{photo.url}, #{photo.status}, #{photo.createdTime}, #{photo.updateTime})
+        </foreach>
+    </insert>
+    
+</mapper>

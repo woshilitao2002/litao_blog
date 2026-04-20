@@ -1,0 +1,5 @@
+{
+  "title": "李韬个人博客",
+  "icon":"./src/assets/vue.svg",
+  "apiBaseUrl": "http://localhost:8080/api"
+}

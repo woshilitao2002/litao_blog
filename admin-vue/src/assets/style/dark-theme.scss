@@ -1,0 +1,177 @@
+// 全局暗黑主题样式
+
+// 确保所有页面元素都使用主题变量
+:root, :root[theme="dark"] {
+  // 确保表格使用主题颜色
+  .el-table {
+    --el-table-border-color: var(--el-border-color-lighter);
+    --el-table-header-bg-color: var(--el-fill-color-light);
+    --el-table-row-hover-bg-color: var(--el-fill-color-extra-light);
+    --el-table-current-row-bg-color: var(--el-color-primary-light-9);
+    --el-table-header-text-color: var(--el-text-color-primary);
+    --el-table-text-color: var(--el-text-color-regular);
+  }
+
+  // 确保分页组件使用主题颜色
+  .el-pagination {
+    --el-pagination-button-disabled-bg-color: var(--el-fill-color-lighter);
+    --el-pagination-button-bg-color: var(--el-fill-color-blank);
+    --el-pagination-hover-color: var(--el-color-primary);
+  }
+
+  // 确保表单组件使用主题颜色
+  .el-form-item__label {
+    color: var(--el-text-color-regular);
+  }
+
+  // 确保弹窗使用主题颜色
+  .el-dialog {
+    background-color: var(--el-bg-color);
+    border: 1px solid var(--el-border-color-light);
+  }
+
+  .el-dialog__header {
+    border-bottom: none;
+  }
+
+  .el-dialog__title {
+    color: var(--el-text-color-primary);
+  }
+
+  // 确保抽屉使用主题颜色
+  .el-drawer {
+    background-color: var(--el-bg-color);
+  }
+
+  .el-drawer__header {
+    color: var(--el-text-color-primary);
+    border-bottom: 1px solid var(--el-border-color-lighter);
+  }
+
+  // 确保消息提示使用主题颜色
+  .el-message {
+    background-color: var(--el-bg-color);
+    border: 1px solid var(--el-border-color-light);
+    color: var(--el-text-color-primary);
+  }
+
+  // 确保通知使用主题颜色
+  .el-notification {
+    background-color: var(--el-bg-color);
+    border: 1px solid var(--el-border-color-light);
+    color: var(--el-text-color-primary);
+  }
+
+  // 确保下拉菜单使用主题颜色
+  .el-dropdown-menu {
+    background-color: var(--el-bg-color-overlay);
+    border: 1px solid var(--el-border-color-light);
+  }
+
+  .el-dropdown-menu__item {
+    color: var(--el-text-color-regular);
+  }
+
+  .el-dropdown-menu__item:hover {
+    background-color: var(--el-fill-color-light);
+  }
+
+  // 确保气泡确认框使用主题颜色
+  .el-popconfirm {
+    background-color: var(--el-bg-color);
+    border: 1px solid var(--el-border-color-light);
+    color: var(--el-text-color-primary);
+  }
+
+  // 确保气泡弹出框使用主题颜色
+  .el-popover {
+    background-color: var(--el-bg-color-overlay);
+    border: 1px solid var(--el-border-color-light);
+    color: var(--el-text-color-primary);
+  }
+
+  // 确保选择器下拉使用主题颜色
+  .el-select-dropdown {
+    background-color: var(--el-bg-color-overlay);
+    border: 1px solid var(--el-border-color-light);
+  }
+
+  .el-select-dropdown__item {
+    color: var(--el-text-color-regular);
+  }
+
+  .el-select-dropdown__item:hover {
+    background-color: var(--el-fill-color-light);
+  }
+
+  // 确保时间选择器使用主题颜色
+  .el-picker-panel {
+    background-color: var(--el-bg-color-overlay);
+    border: 1px solid var(--el-border-color-light);
+    color: var(--el-text-color-primary);
+  }
+
+  // 确保标签页使用主题颜色
+  .el-tabs__item {
+    color: var(--el-text-color-regular);
+  }
+
+  .el-tabs__item.is-active {
+    color: var(--el-color-primary);
+  }
+
+  // 确保面包屑使用主题颜色
+  .el-breadcrumb__inner {
+    color: var(--el-text-color-regular);
+  }
+
+  .el-breadcrumb__inner a {
+    color: var(--el-text-color-regular);
+  }
+
+  // 确保进度条使用主题颜色
+  .el-progress-bar__outer {
+    background-color: var(--el-fill-color-light);
+  }
+
+  // 确保开关使用主题颜色
+  .el-switch__core {
+    background-color: var(--el-fill-color-dark);
+    border-color: var(--el-border-color-dark);
+  }
+}
+
+// 特殊处理暗黑主题下的一些元素
+.dark-theme {
+  // 确保代码块在暗黑主题下的显示
+  pre, code {
+    background-color: var(--el-fill-color-light);
+    color: var(--el-text-color-primary);
+    border: 1px solid var(--el-border-color-lighter);
+  }
+
+  // 确保滚动条在暗黑主题下的显示
+  ::-webkit-scrollbar-track {
+    background: var(--el-fill-color-lighter);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--el-border-color-dark);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--el-border-color-darker);
+  }
+
+  // 确保图片边框在暗黑主题下的显示
+  img {
+    border-color: var(--el-border-color-light);
+  }
+
+  // 确保高亮文本在暗黑主题下的显示
+  mark {
+    background-color: rgba(64, 158, 255, 0.2);
+    color: var(--el-text-color-primary);
+  }
+}

@@ -1,0 +1,57 @@
+server:
+  port: 8080
+spring:
+  # 文件上传大小限制配置
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB    # 单个文件最大大小
+      max-request-size: 20MB # 单次请求最大大小
+
+  redis:
+    port: 6379
+    database: 12
+    host: localhost
+    timeout: 60s
+    lettuce:
+      pool:
+        min-idle: 0
+        max-idle: 8
+        max-active: 50
+        max-wait: -1ms
+  datasource:
+    url: jdbc:mysql://localhost:3306/litao_blog
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 事务管理配置
+    transaction:
+      rollback-on-commit-failure: true
+      default-timeout: 30
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true #是否开启下划线和驼峰的映射
+    cache-enabled: false
+  mapper-locations: classpath*:/mapper/*.xml
+  global-config:
+    db-config:
+        id-type: assign_id #id为雪花算法生成
+        update-strategy: not_null #设置更新策略：只更新非空字段
+
+minio:
+  endpoint: http://192.168.137.128:9000
+  access-key: minioAdmin
+  secret-key: minioAdmin
+  bucket-name: litao
+litao:
+  jwt:
+    admin-secret-key: litao
+    admin-token-name: authorization
+logging:
+  level:
+    com.litao.controller: info
+    com.litao.service: info
+    com.litao.mapper: debug
+    org.springframework: warn
+

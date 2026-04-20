@@ -1,0 +1,138 @@
+.icon-taiyang {
+  color: red;
+}
+.switch {
+  position: absolute;
+  right: 5%;
+  top: 15px;
+}
+.login {
+  height: 100%;
+  width: 100%;
+  background-image: url("../../../assets/image/bg-7b14eacd.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  z-index: 996;
+  position: relative;
+
+  .img {
+    position: absolute;
+    top: 50%;
+    left: 5%;
+    transform: translateY(-50%);
+  }
+}
+#tsparticles {
+  z-index: 9;
+}
+.form-login {
+
+  position: fixed;
+  top: 60%;
+  left: 70%;
+  transform: translate(-50%, -50%);
+      width: 360px;
+
+  text-align: center;
+}
+  .h2{
+        color: #999;
+    font: 700 200% Consolas, Monaco, monospace;
+    margin: 15px 0;
+    text-transform: uppercase;
+  }
+@media screen and (max-width: 970px) {
+  .login {
+    background-image: none;
+        font: 700 200% Consolas, Monaco, monospace;
+            margin: 15px 0;
+    text-transform: uppercase;
+  }
+    .h2{
+    font: 700 150% Consolas, Monaco, monospace;
+    font-size: 2.4rem;
+    margin: 15px 0;
+  }
+  .img {
+    display: none;
+  }
+  .form-login {
+    position: fixed;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+  }
+}
+
+:deep(.el-input--large .el-input__wrapper )
+{
+  background-color: var(--bg-color);
+}
+.el-input{
+  --el-input-border-color: var(--el-input-border-colors);
+      --el-input-transparent-border: 0 0 0 1px #0000 inset;
+  box-sizing: border-box;
+    display: inline-flex
+;
+    font-size: var(--el-font-size-base);
+    line-height: var(--el-input-height);
+    position: relative;
+    vertical-align: middle;
+    width: 100%;
+}
+.button{
+  margin-top: 35px;
+}
+
+
+.el-row {
+  margin-bottom: 20px;
+}
+.el-row:last-child {
+  margin-bottom: 0;
+}
+.el-col {
+  border-radius: 4px;
+}
+
+.grid-content {
+  border-radius: 4px;
+  min-height: 36px;
+}
+.login-code{
+width: 33%;
+  height: 38px;
+  float: right;
+  margin-left: 12px;
+  position: relative;
+    .code-placeholder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+
+    border-radius: 4px;
+  }
+
+}
+@media screen and (max-width: 390px) {
+  .form-login{
+    width: 290px;
+    top: 40%;
+  }
+  .login-code{
+    margin-left: 10px;
+
+  }
+}
+:deep(.el-checkbox__inner)
+{
+background-color: none;
+border:1px solid #4c4d4f;
+}
+:deep(.el-input__inner::placeholder) {
+
+color: #999;
+}

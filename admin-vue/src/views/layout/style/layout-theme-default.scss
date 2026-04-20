@@ -1,0 +1,67 @@
+.container{
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+  
+  .el-container{
+    height: 100%;
+    width: 100%;
+  }
+  
+  // 移动端布局样式
+  &.mobile-layout {
+    overflow-x: visible;
+    
+    .el-container {
+      // 防止内容被侧边栏遮挡
+      padding-left: 0;
+      
+      // 确保主内容区域占满屏幕
+      .el-main {
+        padding: 10px;
+        width: 100%;
+        box-sizing: border-box;
+      }
+    }
+  }
+}
+
+.el-menu--popup{
+  background-color: #0f0303!important;
+}
+
+// 全局移动端响应式样式
+@media screen and (max-width: 750px) {
+  // 确保页面内容不被溢出
+  body {
+    overflow-x: hidden;
+  }
+  
+  // 调整主内容区域的内边距
+  .el-main {
+    padding: 10px !important;
+    min-height: calc(100vh - 86px); // 减去头部高度
+  }
+  
+  // 调整表格在移动端的显示
+  .el-table {
+    width: 100%;
+    overflow-x: auto;
+  }
+  
+  // 调整卡片样式
+  .el-card {
+    margin-bottom: 10px;
+  }
+  
+  // 调整表单元素
+  .el-form-item {
+    margin-bottom: 15px;
+  }
+  
+  // 调整对话框位置
+  .el-dialog {
+    width: 90% !important;
+    margin: 5vh auto !important;
+  }
+}

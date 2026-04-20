@@ -1,0 +1,53 @@
+import { JSEncrypt } from 'jsencrypt';
+//公钥
+const publicKey = `-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2A8ILyH3x2Wista8gciG
+f6K+dFqyuhJC2LEZY1vQgDxibCzuGXXEJ3SdZp1y83DTaZocpJeJMfCFmuHoi32Q
+8uI91LEfwCNfxuzTFOt8R8axv7PgI7dhWl/BH5+yhAhG/sW68/PMtp2atB8ShZiU
+A9wGskZWwD9xQTO0OQj9+4wrPpdcrk7UUAJhtl2Rnl8MKh4Gda+aEMIkc8FXwxJJ
+8gu1A4zNCA3ix1M7N34cjNZKV0bDZwDKKNupprPuq1ipRXNdS1Lhz3aZSylLZi/q
+gjHuhBT0rNvdAldNOluBfUndQbkmFiexrb/BaxfEPDJhMT4cyP1Sux4gAmM+ALP4
+lQIDAQAB
+-----END PUBLIC KEY-----`
+//私钥
+const privateKey = `-----BEGIN PRIVATE KEY-----
+MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDYDwgvIffHZaKy
+1ryByIZ/or50WrK6EkLYsRljW9CAPGJsLO4ZdcQndJ1mnXLzcNNpmhykl4kx8IWa
+4eiLfZDy4j3UsR/AI1/G7NMU63xHxrG/s+Ajt2FaX8Efn7KECEb+xbrz88y2nZq0
+HxKFmJQD3AayRlbAP3FBM7Q5CP37jCs+l1yuTtRQAmG2XZGeXwwqHgZ1r5oQwiRz
+wVfDEknyC7UDjM0IDeLHUzs3fhyM1kpXRsNnAMoo26mms+6rWKlFc11LUuHPdplL
+KUtmL+qCMe6EFPSs290CV006W4F9Sd1BuSYWJ7Gtv8FrF8Q8MmExPhzI/VK7HiAC
+Yz4As/iVAgMBAAECggEAKlH/c2P+6cLBtLAVKoLBvZx+G8JsQcAz8cf2xhyE4aly
+SegfF0OXEXdpIWFz07Vk48l5FNBN4kdPlD/t0ezdiIXCQLgVFQiYyRk4W1+o71I/
+HOK546UW36Hj7TLVv8DzTxIiBYjar2Z9mAyCD0MMsxjVAvR+J5gFshTTl1xoi23T
+7ZTTv3RVWgjxp0vr1OGTzXJGvNhpH/4w/io6ltgpfMCiUgqaSPdA88SAZVVsrCD7
+VjYDw9pjz+byR4ssJv9KDc6StpzSpNPtEMiU2kTj4QHNLgTc8zMzC5WCtElS7ofw
+t2I9iIhvyDEkQjLRL7Gv7dZc2CzksGoGiX21hoVGvQKBgQD7xKsorBzAwo1dR+ss
+kqJPbEmV7odvsGZXcd8rBqvoyV4YVRKkYygYr3VY2U3jlIO5oQR8kh3vE72PEi6Z
+G3u53iXtvtiDPy2ebXiUrdWZhNmETXqUzv3QoS6Wwo/3idC0ZcD72c+imhFQIcYo
+KtcXnL3uezyAu5ds8jmdFGgCgwKBgQDbsLWN9oH9P+pTDzDSWpTHczlTAsbOu7VN
+aLjHgdByQE60dZVLNnxqaM2/ZG8UqfS6KxL+bGzNwVMbY1V/ow8Hgwy7fEtHxsay
+3CROkG7vDgYHgJGAMSTHbFXqlNSg0+1RoolJgoWPofi9HtHzceuEnnI1JzW5n1mS
+Jd/7LXPNBwKBgAaVpCxSJAZekDfqU5o804XkPSBwtpYTNPoAfmevqvtRmOZmAzDN
+bxUGMbl7JXBYSAGo1mczoxjHmWOOhC147Il15+QJ47u7AURtdIPe8AEt2kp9hEE0
+EKtOK9vBhuZgclblemCb17RW9zDzUS1nwWxaqxT7oB91yIYO57bV+8plAoGAAmkC
+5ObScEPWP0kIYRZrUXDbLST3p2b5yzqd5FpxPf+knWg41hVn8gbqUvI4IcLnk29L
+iw0HeI5pagCB/J9+V7fBWQE5FjWBEo9FurLs9KRzvntTnVNsst9mZedyGb2Zee7N
+kMfkzTmasAB5jzEtw0u1tw2SElJEOk0+EtRh09sCgYEA10U6vzu2SDEPyDxxgEEC
+M4bOWS3kVEGuBA6OF4+5On70K74DCzbIem/goM5hUOWpoL5OEbGW/Vlv1E88SqPK
+kQpgHEIMCMwc11WNcvIyqptSLpTJPAyxThJ+B32eOHqAHjIM3/Wa+BWorImdbsfJ
+8YJZtD9+Ffyq6Mk0iCCkVHU=
+-----END PRIVATE KEY-----`
+
+//加密
+export const setEncrypt=(text)=>{
+  const crypt = new JSEncrypt();
+  crypt.setPublicKey(publicKey)
+  return crypt.encrypt(text)
+}
+//解密
+export const decrypt=(text)=>{
+  const crypt=new JSEncrypt()
+  crypt.setPrivateKey(privateKey)
+  return crypt.decrypt(text)
+}
