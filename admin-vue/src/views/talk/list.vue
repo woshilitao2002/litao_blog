@@ -1,320 +1,323 @@
 <template>
-  <el-card >
-    <template #header> 说说列表 </template>
-    <el-tabs v-model="activeName" class="demo-tabs" @tab-click="handleClick">
-      <el-tab-pane ref="pane" label="公开说说" name="1">
-        <el-space direction="vertical" v-if="talkList.length > 0">
-          <el-card v-for="talk in talkList" :key="talk.id">
-            <div class="talk-content">
-              <div class="talk-actions">
-                <el-dropdown trigger="click">
-                  <el-button type="text" size="small">
-                    <el-icon class="el-icon--right"><More /></el-icon>
+  <div class="talk-list-container">
+    <el-card>
+      <template #header> {{ t('talk.list') }} </template>
+      <el-tabs v-model="activeName" class="demo-tabs" @tab-click="handleClick">
+        <el-tab-pane ref="pane" :label="t('talk.public')" name="1">
+          <el-space direction="vertical" v-if="talkList.length > 0">
+            <el-card v-for="talk in talkList" :key="talk.id">
+              <div class="talk-content">
+                <div class="talk-actions">
+                  <el-dropdown trigger="click">
+                    <el-button link size="small">
+                      <el-icon class="el-icon--right"><More /></el-icon>
+                    </el-button>
+                    <template #dropdown>
+                      <el-dropdown-menu>
+                        <!-- public and private talk operations -->
+                        <template v-if="talk.status !== 3">
+                          <el-dropdown-item @click="editTalk(talk.id)">
+                            <el-icon><Edit /></el-icon> {{ t('talk.edit') }}
+                          </el-dropdown-item>
+                          <el-dropdown-item
+                            v-if="talk.status === 1"
+                            @click="setTalkPrivate(talk.id)"
+                          >
+                            <el-icon><Lock /></el-icon> {{ t('talk.setPrivate') }}
+                          </el-dropdown-item>
+                          <el-dropdown-item
+                            v-if="talk.status === 2"
+                            @click="setTalkPublic(talk.id)"
+                          >
+                            <el-icon><Unlock /></el-icon> {{ t('talk.setPublic') }}
+                          </el-dropdown-item>
+                          <el-dropdown-item
+                            divided
+                            @click="moveToRecycle(talk.id)"
+                          >
+                            <el-icon><Delete /></el-icon> {{ t('talk.delete') }}
+                          </el-dropdown-item>
+                        </template>
+                        <!-- recycle talk operations -->
+                        <template v-else>
+                          <el-dropdown-item @click="recoverTalk(talk.id)">
+                            <el-icon><RefreshLeft /></el-icon> {{ t('talk.recover') }}
+                          </el-dropdown-item>
+                          <el-dropdown-item
+                            divided
+                            @click="deleteTalkForever(talk.id)"
+                          >
+                            <el-icon><Delete /></el-icon> {{ t('talk.deleteForever') }}
+                          </el-dropdown-item>
+                        </template>
+                      </el-dropdown-menu>
+                    </template>
+                  </el-dropdown>
+                </div>
+                <div class="talk-text" :class="{ 'is-expanded': expandedTalks[talk.id] }" :ref="el => setTalkTextRef(talk.id, el)">
+                  <span :title="talk.content">{{ talk.content }}</span>
+                </div>
+                <div class="talk-expand" v-if="overflowTalks[talk.id]">
+                  <el-button link size="small" @click="toggleExpand(talk.id)">
+                    {{ expandedTalks[talk.id] ? t('talk.collapse') : t('talk.expand') }}
                   </el-button>
-                  <template #dropdown>
-                    <el-dropdown-menu>
-                      <!-- 公开和私密说说的操作 -->
-                      <template v-if="talk.status !== 3">
-                        <el-dropdown-item @click="editTalk(talk.id)">
-                          <el-icon><Edit /></el-icon> 编辑
-                        </el-dropdown-item>
-                        <el-dropdown-item
-                          v-if="talk.status === 1"
-                          @click="setTalkPrivate(talk.id)"
-                        >
-                          <el-icon><Lock /></el-icon> 设为私密
-                        </el-dropdown-item>
-                        <el-dropdown-item
-                          v-if="talk.status === 2"
-                          @click="setTalkPublic(talk.id)"
-                        >
-                          <el-icon><Unlock /></el-icon> 设为公开
-                        </el-dropdown-item>
-                        <el-dropdown-item
-                          divided
-                          @click="moveToRecycle(talk.id)"
-                        >
-                          <el-icon><Delete /></el-icon> 删除
-                        </el-dropdown-item>
-                      </template>
-                      <!-- 回收站说说的操作 -->
-                      <template v-else>
-                        <el-dropdown-item @click="recoverTalk(talk.id)">
-                          <el-icon><RefreshLeft /></el-icon> 恢复
-                        </el-dropdown-item>
-                        <el-dropdown-item
-                          divided
-                          @click="deleteTalkForever(talk.id)"
-                        >
-                          <el-icon><Delete /></el-icon> 彻底删除
-                        </el-dropdown-item>
-                      </template>
-                    </el-dropdown-menu>
-                  </template>
-                </el-dropdown>
-              </div>
-              <div class="talk-text" :class="{ 'is-expanded': expandedTalks[talk.id] }" :ref="el => setTalkTextRef(talk.id, el)">
-                <span :title="talk.content">{{ talk.content }}</span>
-              </div>
-              <div class="talk-expand" v-if="overflowTalks[talk.id]">
-                <el-button type="text" size="small" @click="toggleExpand(talk.id)">
-                  {{ expandedTalks[talk.id] ? '收起' : '展开' }}
-                </el-button>
-              </div>
-              <div
-                class="talk-images"
-                v-if="talk.photoUrls && talk.photoUrls.length > 0"
-              >
-                <el-image
-                  v-for="(url, index) in talk.photoUrls"
-                  :key="index"
-                  :src="getImageUrl(url)"
-                  fit="cover"
-                  class="talk-image"
-                  style="width: 100px; height: 100px; margin-right: 10px"
-                />
-              </div>
-              <div class="talk-info">
-                <span class="talk-time">{{ talk.createdTime }}</span>
-                <span
-                  class="talk-status"
-                  :class="{
-                    public: talk.status === 1,
-                    private: talk.status === 2,
-                    recycle: talk.status === 3,
-                  }"
+                </div>
+                <div
+                  class="talk-images"
+                  v-if="talk.photoUrls && talk.photoUrls.length > 0"
                 >
-                  {{
-                    talk.status === 1
-                      ? "公开"
-                      : talk.status === 2
-                      ? "私密"
-                      : "回收站"
-                  }}
-                </span>
-                <span class="talk-top" v-if="talk.isTop === 1">置顶</span>
+                  <el-image
+                    v-for="(url, index) in talk.photoUrls"
+                    :key="index"
+                    :src="getImageUrl(url)"
+                    fit="cover"
+                    class="talk-image"
+                    style="width: 100px; height: 100px; margin-right: 10px"
+                  />
+                </div>
+                <div class="talk-info">
+                  <span class="talk-time">{{ talk.createdTime }}</span>
+                  <span
+                    class="talk-status"
+                    :class="{
+                      public: talk.status === 1,
+                      private: talk.status === 2,
+                      recycle: talk.status === 3,
+                    }"
+                  >
+                    {{
+                      talk.status === 1
+                        ? t('talk.status.public')
+                        : talk.status === 2
+                        ? t('talk.status.private')
+                        : t('talk.status.recycle')
+                    }}
+                  </span>
+                  <span class="talk-top" v-if="talk.isTop === 1">{{ t('talk.top') }}</span>
+                </div>
               </div>
-            </div>
-          </el-card>
-        </el-space>
-        <div v-else class="empty-talk">暂无说说</div>
-      </el-tab-pane>
-      <el-tab-pane label="私密说说" name="2">
-        <el-space direction="vertical" v-if="talkList.length > 0">
-          <el-card v-for="talk in talkList" :key="talk.id">
-            <div class="talk-content">
-                   <div class="talk-actions">
-                <el-dropdown trigger="click">
-                  <el-button type="text" size="small">
-                    <el-icon class="el-icon--right"><More /></el-icon>
+            </el-card>
+          </el-space>
+          <div v-else class="empty-talk">{{ t('talk.empty') }}</div>
+        </el-tab-pane>
+        <el-tab-pane :label="t('talk.private')" name="2">
+          <el-space direction="vertical" v-if="talkList.length > 0">
+            <el-card v-for="talk in talkList" :key="talk.id">
+              <div class="talk-content">
+                     <div class="talk-actions">
+                  <el-dropdown trigger="click">
+                    <el-button link size="small">
+                      <el-icon class="el-icon--right"><More /></el-icon>
+                    </el-button>
+                    <template #dropdown>
+                      <el-dropdown-menu>
+                        <!-- public and private talk operations -->
+                        <template v-if="talk.status !== 3">
+                          <el-dropdown-item @click="editTalk(talk.id)">
+                            <el-icon><Edit /></el-icon> {{ t('talk.edit') }}
+                          </el-dropdown-item>
+                          <el-dropdown-item
+                            v-if="talk.status === 1"
+                            @click="setTalkPrivate(talk.id)"
+                          >
+                            <el-icon><Lock /></el-icon> {{ t('talk.setPrivate') }}
+                          </el-dropdown-item>
+                          <el-dropdown-item
+                            v-if="talk.status === 2"
+                            @click="setTalkPublic(talk.id)"
+                          >
+                            <el-icon><Unlock /></el-icon> {{ t('talk.setPublic') }}
+                          </el-dropdown-item>
+                          <el-dropdown-item
+                            divided
+                            @click="moveToRecycle(talk.id)"
+                          >
+                            <el-icon><Delete /></el-icon> {{ t('talk.delete') }}
+                          </el-dropdown-item>
+                        </template>
+                        <!-- recycle talk operations -->
+                        <template v-else>
+                          <el-dropdown-item @click="recoverTalk(talk.id)">
+                            <el-icon><RefreshLeft /></el-icon> {{ t('talk.recover') }}
+                          </el-dropdown-item>
+                          <el-dropdown-item
+                            divided
+                            @click="deleteTalkForever(talk.id)"
+                          >
+                            <el-icon><Delete /></el-icon> {{ t('talk.deleteForever') }}
+                          </el-dropdown-item>
+                        </template>
+                      </el-dropdown-menu>
+                    </template>
+                  </el-dropdown>
+                </div>
+                <div class="talk-text" :class="{ 'is-expanded': expandedTalks[talk.id] }" :ref="el => setTalkTextRef(talk.id, el)">
+                  <span :title="talk.content">{{ talk.content }}</span>
+                </div>
+                <div class="talk-expand" v-if="overflowTalks[talk.id]">
+                  <el-button link size="small" @click="toggleExpand(talk.id)">
+                    {{ expandedTalks[talk.id] ? t('talk.collapse') : t('talk.expand') }}
                   </el-button>
-                  <template #dropdown>
-                    <el-dropdown-menu>
-                      <!-- 公开和私密说说的操作 -->
-                      <template v-if="talk.status !== 3">
-                        <el-dropdown-item @click="editTalk(talk.id)">
-                          <el-icon><Edit /></el-icon> 编辑
-                        </el-dropdown-item>
-                        <el-dropdown-item
-                          v-if="talk.status === 1"
-                          @click="setTalkPrivate(talk.id)"
-                        >
-                          <el-icon><Lock /></el-icon> 设为私密
-                        </el-dropdown-item>
-                        <el-dropdown-item
-                          v-if="talk.status === 2"
-                          @click="setTalkPublic(talk.id)"
-                        >
-                          <el-icon><Unlock /></el-icon> 设为公开
-                        </el-dropdown-item>
-                        <el-dropdown-item
-                          divided
-                          @click="moveToRecycle(talk.id)"
-                        >
-                          <el-icon><Delete /></el-icon> 删除
-                        </el-dropdown-item>
-                      </template>
-                      <!-- 回收站说说的操作 -->
-                      <template v-else>
-                        <el-dropdown-item @click="recoverTalk(talk.id)">
-                          <el-icon><RefreshLeft /></el-icon> 恢复
-                        </el-dropdown-item>
-                        <el-dropdown-item
-                          divided
-                          @click="deleteTalkForever(talk.id)"
-                        >
-                          <el-icon><Delete /></el-icon> 彻底删除
-                        </el-dropdown-item>
-                      </template>
-                    </el-dropdown-menu>
-                  </template>
-                </el-dropdown>
-              </div>
-              <div class="talk-text" :class="{ 'is-expanded': expandedTalks[talk.id] }" :ref="el => setTalkTextRef(talk.id, el)">
-                <span :title="talk.content">{{ talk.content }}</span>
-              </div>
-              <div class="talk-expand" v-if="overflowTalks[talk.id]">
-                <el-button type="text" size="small" @click="toggleExpand(talk.id)">
-                  {{ expandedTalks[talk.id] ? '收起' : '展开' }}
-                </el-button>
-              </div>
-              <div
-                class="talk-images"
-                v-if="talk.photoUrls && talk.photoUrls.length > 0"
-              >
-                <el-image
-                  v-for="(url, index) in talk.photoUrls"
-                  :key="index"
-                  :src="getImageUrl(url)"
-                  fit="cover"
-                  class="talk-image"
-                  style="width: 100px; height: 100px; margin-right: 10px"
-                />
-              </div>
-              <div class="talk-info">
-                <span class="talk-time">{{ talk.createdTime }}</span>
-                <span
-                  class="talk-status"
-                  :class="{
-                    public: talk.status === 1,
-                    private: talk.status === 2,
-                    recycle: talk.status === 3,
-                  }"
+                </div>
+                <div
+                  class="talk-images"
+                  v-if="talk.photoUrls && talk.photoUrls.length > 0"
                 >
-                  {{
-                    talk.status === 1
-                      ? "公开"
-                      : talk.status === 2
-                      ? "私密"
-                      : "回收站"
-                  }}
-                </span>
-                <span class="talk-top" v-if="talk.isTop === 1">置顶</span>
+                  <el-image
+                    v-for="(url, index) in talk.photoUrls"
+                    :key="index"
+                    :src="getImageUrl(url)"
+                    fit="cover"
+                    class="talk-image"
+                    style="width: 100px; height: 100px; margin-right: 10px"
+                  />
+                </div>
+                <div class="talk-info">
+                  <span class="talk-time">{{ talk.createdTime }}</span>
+                  <span
+                    class="talk-status"
+                    :class="{
+                      public: talk.status === 1,
+                      private: talk.status === 2,
+                      recycle: talk.status === 3,
+                    }"
+                  >
+                    {{
+                      talk.status === 1
+                        ? t('talk.status.public')
+                        : talk.status === 2
+                        ? t('talk.status.private')
+                        : t('talk.status.recycle')
+                    }}
+                  </span>
+                  <span class="talk-top" v-if="talk.isTop === 1">{{ t('talk.top') }}</span>
+                </div>
               </div>
-            </div>
-          </el-card>
-        </el-space>
-        <div v-else class="empty-talk">暂无说说</div>
-      </el-tab-pane>
-      <el-tab-pane label="回收站" name="3">
-        <el-space direction="vertical" v-if="talkList.length > 0">
-          <el-card v-for="talk in talkList" :key="talk.id">
-            <div class="talk-content">
-                   <div class="talk-actions">
-                <el-dropdown trigger="click">
-                  <el-button type="text" size="small">
-                    <el-icon class="el-icon--right"><More /></el-icon>
+            </el-card>
+          </el-space>
+          <div v-else class="empty-talk">{{ t('talk.empty') }}</div>
+        </el-tab-pane>
+        <el-tab-pane :label="t('talk.status.recycle')" name="3">
+          <el-space direction="vertical" v-if="talkList.length > 0">
+            <el-card v-for="talk in talkList" :key="talk.id">
+              <div class="talk-content">
+                     <div class="talk-actions">
+                  <el-dropdown trigger="click">
+                    <el-button link size="small">
+                      <el-icon class="el-icon--right"><More /></el-icon>
+                    </el-button>
+                    <template #dropdown>
+                      <el-dropdown-menu>
+                        <!-- public and private talk operations -->
+                        <template v-if="talk.status !== 3">
+                          <el-dropdown-item @click="editTalk(talk.id)">
+                            <el-icon><Edit /></el-icon> {{ t('talk.edit') }}
+                          </el-dropdown-item>
+                          <el-dropdown-item
+                            v-if="talk.status === 1"
+                            @click="setTalkPrivate(talk.id)"
+                          >
+                            <el-icon><Lock /></el-icon> {{ t('talk.setPrivate') }}
+                          </el-dropdown-item>
+                          <el-dropdown-item
+                            v-if="talk.status === 2"
+                            @click="setTalkPublic(talk.id)"
+                          >
+                            <el-icon><Unlock /></el-icon> {{ t('talk.setPublic') }}
+                          </el-dropdown-item>
+                          <el-dropdown-item
+                            divided
+                            @click="moveToRecycle(talk.id)"
+                          >
+                            <el-icon><Delete /></el-icon> {{ t('talk.delete') }}
+                          </el-dropdown-item>
+                        </template>
+                        <!-- recycle talk operations -->
+                        <template v-else>
+                          <el-dropdown-item @click="recoverTalk(talk.id)">
+                            <el-icon><RefreshLeft /></el-icon> {{ t('talk.recover') }}
+                          </el-dropdown-item>
+                          <el-dropdown-item
+                            divided
+                            @click="deleteTalkForever(talk.id)"
+                          >
+                            <el-icon><Delete /></el-icon> {{ t('talk.deleteForever') }}
+                          </el-dropdown-item>
+                        </template>
+                      </el-dropdown-menu>
+                    </template>
+                  </el-dropdown>
+                </div>
+                <div class="talk-text" :class="{ 'is-expanded': expandedTalks[talk.id] }" :ref="el => setTalkTextRef(talk.id, el)">
+                  <span :title="talk.content">{{ talk.content }}</span>
+                </div>
+                <div class="talk-expand" v-if="overflowTalks[talk.id]">
+                  <el-button link size="small" @click="toggleExpand(talk.id)">
+                    {{ expandedTalks[talk.id] ? t('talk.collapse') : t('talk.expand') }}
                   </el-button>
-                  <template #dropdown>
-                    <el-dropdown-menu>
-                      <!-- 公开和私密说说的操作 -->
-                      <template v-if="talk.status !== 3">
-                        <el-dropdown-item @click="editTalk(talk.id)">
-                          <el-icon><Edit /></el-icon> 编辑
-                        </el-dropdown-item>
-                        <el-dropdown-item
-                          v-if="talk.status === 1"
-                          @click="setTalkPrivate(talk.id)"
-                        >
-                          <el-icon><Lock /></el-icon> 设为私密
-                        </el-dropdown-item>
-                        <el-dropdown-item
-                          v-if="talk.status === 2"
-                          @click="setTalkPublic(talk.id)"
-                        >
-                          <el-icon><Unlock /></el-icon> 设为公开
-                        </el-dropdown-item>
-                        <el-dropdown-item
-                          divided
-                          @click="moveToRecycle(talk.id)"
-                        >
-                          <el-icon><Delete /></el-icon> 删除
-                        </el-dropdown-item>
-                      </template>
-                      <!-- 回收站说说的操作 -->
-                      <template v-else>
-                        <el-dropdown-item @click="recoverTalk(talk.id)">
-                          <el-icon><RefreshLeft /></el-icon> 恢复
-                        </el-dropdown-item>
-                        <el-dropdown-item
-                          divided
-                          @click="deleteTalkForever(talk.id)"
-                        >
-                          <el-icon><Delete /></el-icon> 彻底删除
-                        </el-dropdown-item>
-                      </template>
-                    </el-dropdown-menu>
-                  </template>
-                </el-dropdown>
-              </div>
-              <div class="talk-text" :class="{ 'is-expanded': expandedTalks[talk.id] }" :ref="el => setTalkTextRef(talk.id, el)">
-                <span :title="talk.content">{{ talk.content }}</span>
-              </div>
-              <div class="talk-expand" v-if="overflowTalks[talk.id]">
-                <el-button type="text" size="small" @click="toggleExpand(talk.id)">
-                  {{ expandedTalks[talk.id] ? '收起' : '展开' }}
-                </el-button>
-              </div>
-              <div
-                class="talk-images"
-                v-if="talk.photoUrls && talk.photoUrls.length > 0"
-              >
-                <el-image
-                  v-for="(url, index) in talk.photoUrls"
-                  :key="index"
-                  :src="getImageUrl(url)"
-                  fit="cover"
-                  class="talk-image"
-                  style="width: 100px; height: 100px; margin-right: 10px"
-                />
-              </div>
-              <div class="talk-info">
-                <span class="talk-time">{{ talk.createdTime }}</span>
-                <span
-                  class="talk-status"
-                  :class="{
-                    public: talk.status === 1,
-                    private: talk.status === 2,
-                    recycle: talk.status === 3,
-                  }"
+                </div>
+                <div
+                  class="talk-images"
+                  v-if="talk.photoUrls && talk.photoUrls.length > 0"
                 >
-                  {{
-                    talk.status === 1
-                      ? "公开"
-                      : talk.status === 2
-                      ? "私密"
-                      : "回收站"
-                  }}
-                </span>
-                <span class="talk-top" v-if="talk.isTop === 1">置顶</span>
+                  <el-image
+                    v-for="(url, index) in talk.photoUrls"
+                    :key="index"
+                    :src="getImageUrl(url)"
+                    fit="cover"
+                    class="talk-image"
+                    style="width: 100px; height: 100px; margin-right: 10px"
+                  />
+                </div>
+                <div class="talk-info">
+                  <span class="talk-time">{{ talk.createdTime }}</span>
+                  <span
+                    class="talk-status"
+                    :class="{
+                      public: talk.status === 1,
+                      private: talk.status === 2,
+                      recycle: talk.status === 3,
+                    }"
+                  >
+                    {{
+                      talk.status === 1
+                        ? t('talk.status.public')
+                        : talk.status === 2
+                        ? t('talk.status.private')
+                        : t('talk.status.recycle')
+                    }}
+                  </span>
+                  <span class="talk-top" v-if="talk.isTop === 1">{{ t('talk.top') }}</span>
+                </div>
               </div>
-            </div>
-          </el-card>
-        </el-space>
-        <div v-else class="empty-talk">暂无说说</div>
-      </el-tab-pane>
-    </el-tabs>
+            </el-card>
+          </el-space>
+          <div v-else class="empty-talk">{{ t('talk.empty') }}</div>
+        </el-tab-pane>
+      </el-tabs>
 
-    <!-- 分页组件 -->
-    <div class="pagination-container" v-if="talkList.length > 0">
-      <el-pagination
-        v-model:current-page="params.current"
-        v-model:page-size="params.size"
-        :page-sizes="[10, 20, 30, 40, 50]"
-        layout="total, sizes, prev, pager, next, jumper"
-        :total="total"
-        @size-change="handleSizeChange"
-        @current-change="handleCurrentChange"
-      />
-    </div>
-  </el-card>
+      <!-- pagination component -->
+      <div class="pagination-container" v-if="talkList.length > 0">
+        <el-pagination
+          v-model:current-page="params.current"
+          v-model:page-size="params.size"
+          :page-sizes="[10, 20, 30, 40, 50]"
+          layout="total, sizes, prev, pager, next, jumper"
+          :total="total"
+          @size-change="handleSizeChange"
+          @current-change="handleCurrentChange"
+        />
+      </div>
 
-<!-- 回到顶部按钮 -->
-<el-backtop :visibility-height="300" :right="40" :bottom="40" />
+      <!-- back to top button -->
+      <el-backtop :visibility-height="300" :right="40" :bottom="40" />
+    </el-card>
+  </div>
 </template>
 <script setup>
 import { ref, onMounted, getCurrentInstance, nextTick } from "vue";
 import { useRouter } from "vue-router";
+import { useI18n } from "vue-i18n";
 import { getTalkList, updateTalkStatus, deleteTalk } from "@/api/talk";
 import { ElMessage } from "element-plus";
 import {
@@ -326,114 +329,111 @@ import {
   RefreshLeft,
 } from "@element-plus/icons-vue";
 
-// 获取全局属性
+const { t } = useI18n();
+
+// get global properties
 const { proxy } = getCurrentInstance();
 const router = useRouter();
 const pane=ref()
-// 获取完整的MinIO资源URL
+// get full MinIO resource URL
 const getImageUrl = (path) => {
   if (!path) return "";
   return proxy.getMinioResourceUrl(path);
 };
 
-// 编辑说说
+// edit talk
 const editTalk = (id) => {
   router.push(`/talk/push?id=${id}`);
 };
 
-// 设置说说为私密
+// set talk private
 const setTalkPrivate = (id) => {
   updateTalkStatus(id, 2)
     .then((res) => {
       if (res.code === 200) {
-        ElMessage.success("设置为私密成功");
+        ElMessage.success(t('talk.success.setPrivate'));
         getTalkListData();
       } else {
-        ElMessage.error(res.msg || "设置失败");
+        ElMessage.error(res.msg || t('talk.error.setFail'));
       }
     })
     .catch((error) => {
-      ElMessage.error("设置失败");
-      console.error("设置失败:", error);
+      ElMessage.error(t('talk.error.setFail'));
     });
 };
 
-// 设置说说为公开
+// set talk public
 const setTalkPublic = (id) => {
   updateTalkStatus(id, 1)
     .then((res) => {
       if (res.code === 200) {
-        ElMessage.success("设置为公开成功");
+        ElMessage.success(t('talk.success.setPublic'));
         getTalkListData();
       } else {
-        ElMessage.error(res.msg || "设置失败");
+        ElMessage.error(res.msg || t('talk.error.setFail'));
       }
     })
     .catch((error) => {
-      ElMessage.error("设置失败");
-      console.error("设置失败:", error);
+      ElMessage.error(t('talk.error.setFail'));
     });
 };
 
-// 将说说移到回收站
+// move talk to recycle
 const moveToRecycle = (id) => {
   updateTalkStatus(id, 3)
     .then((res) => {
       if (res.code === 200) {
-        ElMessage.success("已移到回收站");
+        ElMessage.success(t('talk.success.moveToRecycle'));
         getTalkListData();
       } else {
-        ElMessage.error(res.msg || "操作失败");
+        ElMessage.error(res.msg || t('talk.error.operationFail'));
       }
     })
     .catch((error) => {
-      ElMessage.error("操作失败");
-      console.error("操作失败:", error);
+      ElMessage.error(t('talk.error.operationFail'));
     });
 };
 
-// 从回收站恢复
+// recover talk from recycle
 const recoverTalk = (id) => {
   updateTalkStatus(id, 1)
     .then((res) => {
       if (res.code === 200) {
-        ElMessage.success("恢复成功");
+        ElMessage.success(t('talk.success.recover'));
         getTalkListData();
       } else {
-        ElMessage.error(res.msg || "恢复失败");
+        ElMessage.error(res.msg || t('talk.error.recoverFail'));
       }
     })
     .catch((error) => {
-      ElMessage.error("恢复失败");
-      console.error("恢复失败:", error);
+      ElMessage.error(t('talk.error.recoverFail'));
     });
 };
 
-// 彻底删除说说
+// delete talk forever
 const deleteTalkForever = (id) => {
   proxy
-    .$confirm("确定要彻底删除这条说说吗？此操作不可恢复。", "提示", {
-      confirmButtonText: "确定",
-      cancelButtonText: "取消",
+    .$confirm(t('talk.confirm.deleteForever'), t('talk.confirm.title'), {
+      confirmButtonText: t('talk.confirm.ok'),
+      cancelButtonText: t('talk.confirm.cancel'),
       type: "warning",
     })
     .then(() => {
       deleteTalk(id)
         .then((res) => {
           if (res.code === 200) {
-            ElMessage.success("删除成功");
+            ElMessage.success(t('talk.success.delete'));
             getTalkListData();
           } else {
-            ElMessage.error(res.msg || "删除失败");
+            ElMessage.error(res.msg || t('talk.error.deleteFail'));
           }
         })
         .catch((error) => {
-          ElMessage.error("删除失败");
-          console.error("删除失败:", error);
+          ElMessage.error(t('talk.error.deleteFail'));
         });
     })
     .catch(() => {
-      ElMessage.info("已取消删除");
+      ElMessage.info(t('talk.info.cancelDelete'));
     });
 };
 
@@ -447,10 +447,10 @@ const talkList = ref([]);
 const total = ref(0);
 const loading = ref(false);
 
-// 使用 Map 存储 DOM 元素引用（符合 Vue 规范）
+// use Map to store DOM element refs (Vue compliant)
 const talkTextRefsMap = new Map();
 
-// 通过 Vue 的动态 ref 回调收集 DOM 元素引用
+// collect DOM element refs via Vue dynamic ref callback
 const setTalkTextRef = (id, el) => {
   if (el) {
     talkTextRefsMap.set(id, el);
@@ -462,19 +462,19 @@ const setTalkTextRef = (id, el) => {
 const expandedTalks = ref({});
 const overflowTalks = ref({});
 
-// 切换展开/收起状态
+// toggle expand/collapse state
 const toggleExpand = (id) => {
   expandedTalks.value[id] = !expandedTalks.value[id];
 };
 
-// 检测文本是否溢出 - 使用 Vue ref（不直接操作 DOM）
+// detect text overflow - use Vue ref (no direct DOM manipulation)
 const checkOverflow = () => {
   nextTick(() => {
-    // 遍历当前页面所有说说的 ref 引用
+    // iterate through all talk refs on current page
     talkList.value.forEach((talk) => {
       const el = talkTextRefsMap.get(talk.id);
       if (el) {
-        // 通过 Vue 的 ref 获取元素，检查是否溢出
+        // get element via Vue ref and check for overflow
         const spanEl = el.querySelector('span');
         const isOverflow = el.scrollHeight > el.clientHeight ||
                           (spanEl && spanEl.scrollHeight > spanEl.clientHeight);
@@ -484,15 +484,15 @@ const checkOverflow = () => {
   });
 };
 
-// 处理标签页切换
+// handle tab switch
 const handleClick = (tab) => {
-  // 更新状态参数
+  // update status params
   params.value.status = parseInt(tab.props.name);
-  params.value.current = 1; // 切换标签页时重置到第一页
+  params.value.current = 1; // reset to first page when switching tabs
   getTalkListData();
 };
 
-// 获取说说列表数据
+// get talk list data
 const getTalkListData = () => {
   loading.value = true;
   getTalkList(params.value)
@@ -500,42 +500,41 @@ const getTalkListData = () => {
       if (res.code === 200) {
         talkList.value = res.data.records || [];
         total.value = res.data.total || 0;
-        // 重置展开和溢出状态
+        // reset expand and overflow states
         expandedTalks.value = {};
         overflowTalks.value = {};
-        // 清空之前的 ref 缓存（Vue 会重新收集）
+        // clear previous ref cache (Vue will re-collect)
         talkTextRefsMap.clear();
-        // 在DOM更新后检测溢出
+        // detect overflow after DOM update
         nextTick(() => {
           checkOverflow();
         });
       } else {
-        ElMessage.error(res.msg || "获取说说列表失败");
+        ElMessage.error(res.msg || t('talk.error.getListFail'));
       }
     })
     .catch((error) => {
-      ElMessage.error("获取说说列表失败");
-      console.error("获取说说列表失败:", error);
+      ElMessage.error(t('talk.error.getListFail'));
     })
     .finally(() => {
       loading.value = false;
     });
 };
 
-// 分页大小变化处理
+// handle page size change
 const handleSizeChange = (size) => {
   params.value.size = size;
   params.value.current = 1;
   getTalkListData();
 };
 
-// 分页当前页变化处理
+// handle current page change
 const handleCurrentChange = (current) => {
   params.value.current = current;
   getTalkListData();
 };
 
-// 页面加载时获取数据
+// get data on page load
 onMounted(() => {
   getTalkListData();
 });
@@ -583,13 +582,13 @@ overflow-y: auto;
     overflow: hidden;
     text-overflow: ellipsis;
     font-size: 14px;
-   
+
 
     word-break: break-word;
   }
 }
 
-/* 展开状态下的样式 */
+/* expanded state style */
 .talk-text.is-expanded {
 
     height: auto;

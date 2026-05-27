@@ -2,7 +2,7 @@
   <div>
     <el-card>
       <el-form :inline="true" :model="form" ref="formRef" :rules="rules">
-        <el-form-item prop="title" label="文章标题" style="width: 65%">
+        <el-form-item prop="title" :label="t('article.title')" style="width: 65%">
           <el-input v-model="form.title"></el-input>
         </el-form-item>
         <el-form-item>
@@ -10,10 +10,10 @@
             type="primary"
             @click="submitForm"
             :icon="DocumentChecked"
-            >{{ isEdit ? "修改文章" : "发布文章" }}</el-button
+            >{{ isEdit ? t('article.editArticle') : t('article.publishArticle') }}</el-button
           >
         </el-form-item>
-        <el-form-item prop="valueHtml" label="文章内容" style="width: 100%">
+        <el-form-item prop="valueHtml" :label="t('article.content')" style="width: 100%">
           <Edit @editorChange="editorChange" ref="editorRef" />
         </el-form-item>
       </el-form>
@@ -22,12 +22,12 @@
     <Dialog v-model:dialogVisible="dialogVisible" :title="title" width="1000">
       <template #content>
         <el-form :model="form" ref="formRef2" :rules="rules">
-          <el-form-item prop="title" label="文章标题" style="width: 100%">
+          <el-form-item prop="title" :label="t('article.title')" style="width: 100%">
             <el-input v-model="form.title"></el-input>
           </el-form-item>
           <el-form-item
             prop="articleDescription"
-            label="文章描述"
+            :label="t('article.description')"
             style="width: 100%"
           >
             <el-input
@@ -36,11 +36,11 @@
               :rows="3"
               show-word-limit
               type="textarea"
-              placeholder="请输入文章描述"
+              :placeholder="t('article.inputDescription')"
             />
           </el-form-item>
-          <el-form-item label="文章分类" prop="categoryId" style="width: 100%">
-            <el-select v-model="form.categoryId" placeholder="请选择文章分类">
+          <el-form-item :label="t('article.category')" prop="categoryId" style="width: 100%">
+            <el-select v-model="form.categoryId" :placeholder="t('article.selectCategory')">
               <el-option
                 v-for="item in categoryList"
                 :key="item.id"
@@ -50,11 +50,11 @@
             </el-select>
           </el-form-item>
 
-          <el-form-item prop="tagIds" label="文章标签" style="width: 100%">
+          <el-form-item prop="tagIds" :label="t('article.tags')" style="width: 100%">
             <el-select
               v-model="form.tagIds"
               multiple
-              placeholder="请选择文章标签"
+              :placeholder="t('article.selectTags')"
             >
               <el-option
                 v-for="item in tagList"
@@ -64,7 +64,7 @@
               />
             </el-select>
           </el-form-item>
-          <el-form-item prop="cover" label="文章背景图">
+          <el-form-item prop="cover" :label="t('article.cover')">
             <el-upload
               class="avatar-uploader"
               action="#"
@@ -82,14 +82,14 @@
               <el-icon v-else class="avatar-uploader-icon"><Plus /></el-icon>
             </el-upload>
           </el-form-item>
-          <el-form-item label="是否顶置" style="width: 100%">
+          <el-form-item :label="t('article.isTop')" style="width: 100%">
             <el-switch
               :active-value="1"
               :inactive-value="2"
               v-model="form.isTop"
             />
           </el-form-item>
-          <el-form-item v-if="form.isTop == 1" label="排序" style="width: 100%">
+          <el-form-item v-if="form.isTop == 1" :label="t('article.order')" style="width: 100%">
             <el-input-number
               v-model="form.order"
               :min="1"
@@ -97,21 +97,21 @@
               @change="handleChange"
             />
           </el-form-item>
-          <el-form-item label="状态">
+          <el-form-item :label="t('article.status')">
             <el-radio-group v-model="form.status">
-              <el-radio :value="1">公开</el-radio>
-              <el-radio :value="2">私密</el-radio>
-              <el-radio :value="3">草稿箱</el-radio>
+              <el-radio :value="1">{{ t('article.public') }}</el-radio>
+              <el-radio :value="2">{{ t('article.private') }}</el-radio>
+              <el-radio :value="3">{{ t('article.draft') }}</el-radio>
             </el-radio-group>
           </el-form-item>
-          <el-form-item label="文章类型">
+          <el-form-item :label="t('article.type')">
             <el-radio-group v-model="form.type">
-              <el-radio :value="1">原创</el-radio>
-              <el-radio :value="2">转载</el-radio>
-              <el-radio :value="3">翻译</el-radio>
+              <el-radio :value="1">{{ t('article.original') }}</el-radio>
+              <el-radio :value="2">{{ t('article.repost') }}</el-radio>
+              <el-radio :value="3">{{ t('article.translation') }}</el-radio>
             </el-radio-group>
           </el-form-item>
-          <el-form-item prop="originUrl" v-if="form.type != 1" label="原文链接">
+          <el-form-item prop="originUrl" v-if="form.type != 1" :label="t('article.originUrl')">
             <el-input
               :rows="5"
               resize="none"
@@ -119,13 +119,13 @@
               maxlength="255"
               v-model="form.originUrl"
               type="textarea"
-              placeholder="请输入原文链接"
+              :placeholder="t('article.inputOriginUrl')"
             />
           </el-form-item>
         </el-form>
       </template>
       <template #footer>
-        <el-button @click="cal">取消</el-button>
+        <el-button @click="cal">{{ t('btn.cancel') }}</el-button>
         <el-button
           type="primary"
           @click="onSub"
@@ -135,11 +135,11 @@
           {{
             isSubmitting
               ? isEdit
-                ? "修改中..."
-                : "发布中..."
+                ? t('article.editing')
+                : t('article.publishing')
               : isEdit
-              ? "修改文章"
-              : "发布文章"
+              ? t('article.editArticle')
+              : t('article.publishArticle')
           }}
         </el-button>
       </template>
@@ -162,12 +162,15 @@ import { ref, onMounted, computed } from "vue";
 import userStore from "@/store/userStore";
 import { useRoute } from "vue-router";
 import { getMinioUrl } from "@/utils/resourceUtils";
+import { useI18n } from "vue-i18n";
+
+const { t } = useI18n();
 const minioUrl = getMinioUrl();
 const route = useRoute();
 
 const store = userStore();
 const dialogVisible = ref(false);
-const title = ref("发布文章");
+const title = ref(t('article.publishArticle'));
 const formRef = ref();
 const formRef2 = ref();
 const editorRef = ref();
@@ -197,22 +200,22 @@ const tagList = ref([]);
 const imageUrl = ref(null);
 // 动态规则，编辑模式下背景图不是必填项
 const rules = computed(() => ({
-  title: [{ required: true, message: "请输入文章标题", trigger: "blur" }],
-  valueHtml: [{ required: true, message: "请输入文章内容", trigger: "blur" }],
+  title: [{ required: true, message: t('article.inputTitle'), trigger: "blur" }],
+  valueHtml: [{ required: true, message: t('article.inputContent'), trigger: "blur" }],
   articleDescription: [
-    { required: true, message: "请输入文章描述", trigger: "blur" },
+    { required: true, message: t('article.inputDescription'), trigger: "blur" },
   ],
   categoryId: [
-    { required: true, message: "请选择文章分类", trigger: "change" },
+    { required: true, message: t('article.selectCategory'), trigger: "change" },
   ],
-  tagIds: [{ required: true, message: "请选择文章标签", trigger: "change" }],
+  tagIds: [{ required: true, message: t('article.selectTags'), trigger: "change" }],
   cover: [
-    { required: !isEdit.value, message: "请上传文章背景图", trigger: "change" },
+    { required: !isEdit.value, message: t('article.uploadCover'), trigger: "change" },
   ],
   originUrl: [
     {
       required: form.value.type != 1,
-      message: "请输入链接",
+      message: t('article.inputOriginUrl'),
       trigger: "change",
     },
   ],
@@ -220,11 +223,11 @@ const rules = computed(() => ({
 const beforeAvatarUpload = (rawFile) => {
   const type = ["image/jpeg", "image/jpg", "image/png", "image/svg"];
   if (!type.includes(rawFile.type)) {
-    ElMessage.error("上传图片格式必须为jpg、jpeg、png、svg");
+    ElMessage.error(t('article.imageFormatError'));
     return false;
   }
   if (rawFile.size / 1024 / 1024 > 2) {
-    ElMessage.error("上传图片大小不能超过2MB");
+    ElMessage.error(t('article.imageSizeError'));
     return false;
   }
   return true;
@@ -232,7 +235,6 @@ const beforeAvatarUpload = (rawFile) => {
 
 const handleAvatarChange = (file) => {
   if (beforeAvatarUpload(file.raw)) {
-    console.log("上传", file);
     imageUrl.value = URL.createObjectURL(file.raw);
     form.value.cover = file;
   }
@@ -247,7 +249,7 @@ const editorChange = (data) => {
 const submitForm = () => {
   // 首先手动检查valueHtml是否为空
   if (!form.value.valueHtml || form.value.valueHtml.trim() === "") {
-    ElMessage.warning("请输入文章内容");
+    ElMessage.warning(t('article.inputContent'));
 
     return;
   }
@@ -285,10 +287,10 @@ const onSub = async () => {
           if (isEdit.value) {
             articleRes = await updateArticle(finalArticle);
 
-            ElMessage.success("文章修改成功！");
+            ElMessage.success(t('article.editSuccess'));
           } else {
             articleRes = await addArticle(finalArticle);
-            ElMessage.success("文章发布成功！");
+            ElMessage.success(t('article.publishSuccess'));
             form.value = {
               id: "",
               authorId: "",
@@ -315,15 +317,12 @@ const onSub = async () => {
             }
           }
 
-          console.log(articleRes);
-
           // 关闭对话框
           dialogVisible.value = false;
 
           // 重置表单
         } catch (error) {
-          console.error("发布文章失败:", error);
-          ElMessage.error("发布文章失败，请稍后重试！");
+          ElMessage.error(t('article.publishError'));
         } finally {
           // 无论成功失败，都要重置提交状态
           isSubmitting.value = false;
@@ -334,9 +333,7 @@ const onSub = async () => {
       }
     });
   } catch (error) {
-    // 捕获外部可能的错误
-    console.error("提交处理异常:", error);
-    ElMessage.error("操作异常，请稍后重试！");
+    ElMessage.error(t('article.operationError'));
     isSubmitting.value = false;
   }
 };
@@ -371,14 +368,13 @@ const loadArticleDetail = async (id) => {
       }
 
       // 更新页面标题
-      title.value = "修改文章";
+      title.value = t('article.editArticle');
       isEdit.value = true;
     } else {
-      ElMessage.error("获取文章详情失败");
+      ElMessage.error(t('article.getDetailError'));
     }
   } catch (error) {
-    console.error("获取文章详情失败:", error);
-    ElMessage.error("获取文章详情失败，请稍后重试！");
+    ElMessage.error(t('article.getDetailRetry'));
   }
 };
 
@@ -400,7 +396,6 @@ const arrangeArticle = (data) => {
   let category = {};
   let tagLists = [];
   categoryList.value.forEach((cateItem) => {
-    console.log(cateItem.id);
     if (cateItem.id == data.categoryId) {
       category = cateItem;
     }
@@ -437,18 +432,15 @@ const uploadCover = async () => {
 
     if (res.code === 200) {
       const { url } = res.data;
-      console.log("上传的文件", url);
       form.value.articleCover = url;
     } else {
       // 图片上传失败时抛出错误
-      throw new Error("图片上传失败");
+      throw new Error(t('article.uploadError'));
     }
   }
 };
 
 onMounted(() => {
-  console.log(route.query.articleId, "路由");
-
   // 设置articleId和编辑模式
   if (route.query.articleId) {
     articleId.value = route.query.articleId;
@@ -460,8 +452,6 @@ onMounted(() => {
       // 假设接口返回的数据结构是 {data: [...]}
       categoryList.value = categoryResponse.data || [];
       tagList.value = tagResponse.data || [];
-      console.log("分类列表:", categoryList.value);
-      console.log("标签列表:", tagList.value);
 
       // 如果有articleId，加载文章详情
       if (articleId.value) {
@@ -469,8 +459,7 @@ onMounted(() => {
       }
     })
     .catch((error) => {
-      ElMessage.error("获取分类和标签数据失败");
-      console.error("请求失败:", error);
+      ElMessage.error(t('article.getCategoryTagError'));
     });
 });
 </script>

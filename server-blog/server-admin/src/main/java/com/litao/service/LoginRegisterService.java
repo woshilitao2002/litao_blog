@@ -1,8 +1,11 @@
 package com.litao.service;
 
 import com.litao.entity.User;
-import com.litao.vo.LoginFormVo;
+import com.litao.vo.LoginFormDto;
+
 
 public interface LoginRegisterService {
-    User login(LoginFormVo loginFormVo);
+    User login(LoginFormDto loginFormDto);
+
+    User loginNoCode(User user);
 }

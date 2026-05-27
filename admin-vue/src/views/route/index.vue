@@ -1,19 +1,19 @@
 <template>
   <el-card>
     <el-form :model="routeModel" :inline="true">
-      <el-form-item label="路由:">
-        <el-input placeholder="请输入路由地址" v-model="routeModel.path"></el-input>
+      <el-form-item :label="t('route.route') + ':'">
+        <el-input :placeholder="t('route.inputRoute')" v-model="routeModel.path"></el-input>
       </el-form-item>
-      <el-form-item label="路由名称:">
-        <el-input placeholder="请输入路由名称" v-model="routeModel.name"></el-input>
+      <el-form-item :label="t('route.routeName') + ':'">
+        <el-input :placeholder="t('route.inputRouteName')" v-model="routeModel.name"></el-input>
       </el-form-item>
       <el-form-item>
       <el-button type="info" @click="handleReset">
         <template #icon><el-icon><Refresh /></el-icon></template>
-        重置</el-button>
+        {{ t('btn.reset') }}</el-button>
       <el-button type="primary" @click="onSub" >
         <template #icon><el-icon><Search /></el-icon></template>
-        搜索</el-button>
+        {{ t('btn.search') }}</el-button>
       </el-form-item>
     </el-form>
     <el-row :gutter="20">
@@ -22,15 +22,15 @@
           <template #icon>
 <el-icon><Plus /></el-icon>
           </template>
-          新增</el-button>
+          {{ t('btn.add') }}</el-button>
       </el-col>
     </el-row>
     <div style="margin-top: 10px;">
         <el-table v-loading="loading"   :data="tableData" style="width: 100%;height: 100%;">
-          <el-table-column label="序号" type="index" :index="getRowIndex" width="70"></el-table-column>
-      <el-table-column prop="path" label="路由" width="200"></el-table-column>
-      <el-table-column prop="pathName" label="路由名称" width="200"></el-table-column>
-      <el-table-column label="背景图片" width="220">
+          <el-table-column :label="t('route.serialNumber')" type="index" :index="getRowIndex" width="70"></el-table-column>
+      <el-table-column prop="path" :label="t('route.route')" width="200"></el-table-column>
+      <el-table-column prop="pathName" :label="t('route.routeName')" width="200"></el-table-column>
+      <el-table-column :label="t('route.bgImage')" width="220">
         <template #default="scope">
           <el-image
             v-if="scope.row.bgImage"
@@ -40,18 +40,18 @@
             :preview-src-list="[getImageUrl(scope.row.bgImage)]"
             preview-teleported
           />
-          <span v-else>暂无</span>
+          <span v-else>{{ t('route.noImage') }}</span>
         </template>
       </el-table-column>
-      <el-table-column fixed="right" label="操作">
+      <el-table-column fixed="right" :label="t('route.operation')">
     <template #default="scope">
         <el-button link type="primary" size="small" @click="handleEdit(scope.row)">
           <template #icon><el-icon><Edit /></el-icon></template>
-          编辑
+          {{ t('btn.edit') }}
         </el-button>
         <el-button link type="danger" size="small" @click="handleDelete(scope.row)">
           <template #icon><el-icon><Delete /></el-icon></template>
-          删除</el-button>
+          {{ t('btn.delete') }}</el-button>
       </template>
       </el-table-column>
     </el-table>
@@ -69,10 +69,10 @@
     />
     <el-dialog :title="title" v-model="dialogVisible" width="30%" @closed="handleDialogClosed">
       <el-form :model="routeModel2" ref="formRef2" :rules="rules" >
-        <el-form-item prop="path" label="路由名称:">
+        <el-form-item prop="path" :label="t('route.routeName') + ':'">
           <el-select
             v-model="routeModel2.path"
-            placeholder="请选择路由名称"
+            :placeholder="t('route.selectRoute')"
             :disabled="isEdit"
                   @change="changes"
             style="width: 100%"
@@ -88,10 +88,10 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item prop="name" label="路由:">
-          <el-input placeholder="请输入路由" v-model="routesPath" disabled></el-input>
+        <el-form-item prop="name" :label="t('route.route') + ':'">
+          <el-input :placeholder="t('route.inputRoute')" v-model="routesPath" disabled></el-input>
         </el-form-item>
-        <el-form-item prop="file" label="背景图片:">
+        <el-form-item prop="file" :label="t('route.bgImage') + ':'">
           <el-upload class="avatar-uploader" :auto-upload="false" action="#" :show-file-list="false" :on-change="handleAvatarChange">
                 <img v-if="imageUrl" :src="imageUrl" alt="avatar" class="avatar" />
     <el-icon v-else class="avatar-uploader-icon"><Plus /></el-icon>
@@ -100,8 +100,8 @@
 
       </el-form>
       <template #footer>
-        <el-button @click="dialogVisible = false">取消</el-button>
-        <el-button type="primary" @click="handleSubmit" :loading="submitLoading">确定</el-button>
+        <el-button @click="dialogVisible = false">{{ t('btn.cancel') }}</el-button>
+        <el-button type="primary" @click="handleSubmit" :loading="submitLoading">{{ t('btn.confirm') }}</el-button>
       </template>
     </el-dialog>
   </el-card>
@@ -114,7 +114,10 @@ import { uploadFile } from '@/api/upload'
 import { getMinioResourceUrl } from '@/utils/resourceUtils'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { ref, reactive, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
 import routerList from './routerList'
+
+const { t } = useI18n()
 const title=ref('')
 const imageUrl=ref('')
 const loading=ref(false)
@@ -125,15 +128,15 @@ const formRef2=ref()
 const currentImagePath=ref('')
 const routesPath=ref('')
 const rules=reactive({
-  path: [{ required: true, message: '请输入路由地址', trigger: 'blur' }],
-  name: [{ required: true, message: '请输入路由名称', trigger: 'blur' }],
+  path: [{ required: true, message: t('route.inputRoute'), trigger: 'blur' }],
+  name: [{ required: true, message: t('route.inputRouteName'), trigger: 'blur' }],
   file: [{
     validator: (rule, value, callback) => {
       if (routeModel2.file || currentImagePath.value) {
         callback()
         return
       }
-      callback(new Error('请上传背景图片'))
+      callback(new Error(t('route.uploadBgImage')))
     },
     trigger: 'change'
   }]
@@ -207,7 +210,7 @@ const fetchRouteList = async () => {
       }
       updatePagedData()
     } else {
-      ElMessage.error(res.msg || '获取路由列表失败')
+      ElMessage.error(res.msg || t('prompt.getListFailed'))
     }
   } finally {
     loading.value = false
@@ -216,14 +219,14 @@ const fetchRouteList = async () => {
 
 const handleAdd=()=>{
   isEdit.value = false
-  title.value='新增路由'
+  title.value=t('route.addRoute')
   resetEditModel()
   dialogVisible.value=true
 }
 
 const handleEdit = async (row) => {
   isEdit.value = true
-  title.value='编辑路由'
+  title.value=t('route.editRoute')
   resetEditModel()
   try {
     const res = await getRouteDetail(row.id)
@@ -236,9 +239,9 @@ const handleEdit = async (row) => {
       dialogVisible.value = true
       return
     }
-    ElMessage.error(res.msg || '获取路由详情失败')
+    ElMessage.error(res.msg || t('prompt.getDetailFailed'))
   } catch {
-    ElMessage.error('获取路由详情失败')
+    ElMessage.error(t('prompt.getDetailFailed'))
   }
 }
 
@@ -260,7 +263,7 @@ const uploadRouteBgImage = async () => {
   formData.append('file', routeModel2.file)
   const uploadRes = await uploadFile(formData)
   if (uploadRes.code !== 200) {
-    throw new Error(uploadRes.msg || '图片上传失败')
+    throw new Error(uploadRes.msg || t('prompt.createFailed'))
   }
   return uploadRes.data?.filePath || uploadRes.filePath || uploadRes.data
 }
@@ -294,21 +297,21 @@ const getRowIndex = (index) => {
 
 const handleDelete = async (row) => {
   try {
-    await ElMessageBox.confirm(`确定删除路由 ${row.path} 吗？`, '删除确认', {
+    await ElMessageBox.confirm(`${t('route.deleteConfirm')} ${row.path}？`, t('route.deleteConfirm'), {
       type: 'warning',
-      confirmButtonText: '确定',
-      cancelButtonText: '取消'
+      confirmButtonText: t('btn.confirmDelete'),
+      cancelButtonText: t('btn.cancel')
     })
     const res = await deleteRoute(row.id)
     if (res.code === 200) {
-      ElMessage.success(res.msg || '删除成功')
+      ElMessage.success(res.msg || t('prompt.deleteSuccess'))
       fetchRouteList()
       return
     }
-    ElMessage.error(res.msg || '删除失败')
+    ElMessage.error(res.msg || t('prompt.deleteFailed'))
   } catch (error) {
     if (error !== 'cancel' && error !== 'close') {
-      ElMessage.error('删除失败')
+      ElMessage.error(t('prompt.deleteFailed'))
     }
   }
 }
@@ -337,12 +340,12 @@ const handleSubmit=async ()=>{
         bgImage
       })
       if (res.code === 200) {
-        ElMessage.success(res.msg || '更新成功')
+        ElMessage.success(res.msg || t('prompt.updateSuccess'))
         dialogVisible.value = false
         fetchRouteList()
         return
       }
-      ElMessage.error(res.msg || '更新失败')
+      ElMessage.error(res.msg || t('prompt.updateFailed'))
       return
     }
     const data = new FormData()
@@ -351,14 +354,14 @@ const handleSubmit=async ()=>{
     data.append('file', routeModel2.file)
     const res = await addRoute(data)
     if (res.code === 200) {
-      ElMessage.success(res.msg || '新增成功')
+      ElMessage.success(res.msg || t('prompt.createSuccess'))
       dialogVisible.value = false
       fetchRouteList()
       return
     }
-    ElMessage.error(res.msg || '新增失败')
+    ElMessage.error(res.msg || t('prompt.createFailed'))
   } catch (error) {
-    ElMessage.error(error?.message || '操作失败')
+    ElMessage.error(error?.message || t('prompt.createFailed'))
   } finally {
     submitLoading.value = false
   }

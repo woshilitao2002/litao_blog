@@ -1,6 +1,10 @@
 import http from '../utils/api'
 
 export const articleApi = {
+  //根据标签id获取文章
+  getArticleListByTagId: (tagId, params) => {
+    return http.get(`/web/articles/tag/${tagId}`, { params })
+  },
   // 获取文章列表
   getArticleList: (params) => {
     return http.get('/articles/blogWeb/list', { params })
@@ -11,6 +15,13 @@ export const articleApi = {
       ...param
     } })
   },
+  //新增文章访问
+  addArticleView:(id)=>{
+      return http.put(`/web/addArticleViewCount/${id}`)
+  },
+
+
+
   // 获取文章详情（包含推荐文章、上一篇下一篇）
   getArticleDetail: (id) => {
     return http.get(`/web/articles/detail/${id}`)

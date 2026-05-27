@@ -7,10 +7,15 @@ import {useRouter} from 'vue-router'
  const userStore=defineStore('user',()=>{
   const router=useRouter()
   const userInfo=ref('')
+  //语言
+  const language=ref('zh')
   const setUserInfo=(data)=>{
     userInfo.value=data
   }
-
+  //设置语言
+  const setLanguage=(data)=>{
+    language.value=data
+  }
 
 
   const clearUser=()=>{
@@ -22,8 +27,6 @@ import {useRouter} from 'vue-router'
 
     return new Promise((resolve,reject)=>{
         getInfo().then(res=>{
-          console.log("获取用户信息");
-
             userInfo.value=res.data
             resolve(res)
         }).catch(error=>{
@@ -56,7 +59,9 @@ removeRefreshToken()
 
     getInfos,
     clearUser,
-    logoutAll
+    logoutAll,
+    language,
+    setLanguage
   }
 },
     {

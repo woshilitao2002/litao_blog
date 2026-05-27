@@ -67,6 +67,7 @@
       title="上传照片"
       width="600px"
       :before-close="handleUploadDialogClose"
+      class="upload-dialog"
     >
       <el-upload
         class="upload-demo"
@@ -172,6 +173,18 @@
         </div>
       </div>
     </el-dialog>
+
+    <!-- 上传进度弹窗 -->
+    <teleport to="body">
+      <transition name="fade">
+        <div v-if="uploadProgress > 0" class="upload-progress-modal">
+          <div class="upload-progress-content">
+            <el-progress type="circle" :percentage="uploadProgress" :width="90" />
+            <p class="upload-progress-text">{{ uploadProgress < 100 ? '正在上传...' : '上传完成' }}</p>
+          </div>
+        </div>
+      </transition>
+    </teleport>
   </div>
 </template>
 
@@ -214,6 +227,7 @@ const loading = ref(false);
 const isEdit = ref(false);
 const deleting = ref(false);
 const uploading = ref(false);
+const uploadProgress = ref(0);
 const minioUrl = getMinioUrl();
 const uploadDialogVisible = ref(false);
 const uploadFileList = ref([]);
@@ -252,7 +266,6 @@ const fetchPhotoList = async () => {
       ElMessage.error(res.msg || '获取照片列表失败');
     }
   } catch (error) {
-    console.error('获取照片列表失败:', error);
     ElMessage.error('获取照片列表失败');
   } finally {
     loading.value = false;
@@ -278,7 +291,6 @@ const fetchTrashList = async () => {
       ElMessage.error(res.msg || '获取回收站列表失败');
     }
   } catch (error) {
-    console.error('获取回收站列表失败:', error);
     ElMessage.error('获取回收站列表失败');
   } finally {
     loading.value = false;
@@ -358,9 +370,15 @@ const submitUpload = async () => {
     });
     formData.append('albumId', albumInfo.value.albumId);
 
-    const res = await uploadPhotos(formData);
+    uploadProgress.value = 0;
+    const res = await uploadPhotos(formData, (progressEvent) => {
+      if (progressEvent.total) {
+        uploadProgress.value = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+      }
+    });
 
     if (res.code === 200) {
+      uploadProgress.value = 100;
       successCount = uploadFileList.value.length;
       ElMessage.success(`成功上传 ${successCount} 张照片`);
       uploadDialogVisible.value = false;
@@ -369,15 +387,17 @@ const submitUpload = async () => {
       failCount = uploadFileList.value.length;
       failFiles.push(...uploadFileList.value.map(file => file.name));
       ElMessage.error(`${res.msg || '上传失败'}，请重试`);
-      console.error('上传失败:', res.msg);
     }
   } catch (error) {
-    console.error('上传照片失败:', error);
     failCount = uploadFileList.value.length;
     failFiles.push(...uploadFileList.value.map(file => file.name));
     ElMessage.error(`上传照片时发生错误，请重试`);
   } finally {
     uploading.value = false;
+    // 延迟隐藏进度弹窗
+    if (uploadProgress.value === 100) {
+      setTimeout(() => { uploadProgress.value = 0 }, 1000);
+    }
 
     // 如果有失败的文件，显示详细信息
     if (failCount > 0) {
@@ -396,7 +416,6 @@ const submitUpload = async () => {
 // 处理上传进度
 const handleUploadProgress = (event, file, fileList) => {
   // 文件进度会自动更新到file.percentage
-  console.log(`上传进度: ${file.name} - ${file.percentage}%`);
 };
 
 // 处理文件预览
@@ -409,12 +428,10 @@ const handleFilePreview = (file) => {
 
 // 处理上传成功
 const handleUploadSuccess = (response, file) => {
-  console.log('上传成功:', response, file);
 };
 
 // 处理上传失败
 const handleUploadError = (error, file) => {
-  console.error('上传失败:', error, file);
   // 设置错误信息，会在文件列表中显示
   file.errorMsg = error.msg || '上传失败，请重试';
 };
@@ -465,7 +482,6 @@ const handleBatchDelete = async () => {
         ElMessage.error(res.msg || '批量删除照片失败');
       }
     } catch (error) {
-      console.error('批量删除照片失败:', error);
       ElMessage.error('批量删除照片时发生错误，请重试');
     } finally {
       deleting.value = false;
@@ -503,7 +519,6 @@ const handleBatchRestore = async () => {
             successCount++;
           }
         } catch (err) {
-          console.error(`恢复照片ID ${photoId} 失败:`, err);
         }
       }
 
@@ -514,7 +529,6 @@ const handleBatchRestore = async () => {
       }
       fetchTrashList();
     } catch (error) {
-      console.error('批量恢复照片失败:', error);
       ElMessage.error('批量恢复照片时发生错误，请重试');
     } finally {
       deleting.value = false;
@@ -552,7 +566,6 @@ const handlePermanentDelete = async () => {
             successCount++;
           }
         } catch (err) {
-          console.error(`彻底删除照片ID ${photoId} 失败:`, err);
         }
       }
 
@@ -563,7 +576,6 @@ const handlePermanentDelete = async () => {
       }
       fetchTrashList();
     } catch (error) {
-      console.error('批量彻底删除照片失败:', error);
       ElMessage.error('批量彻底删除照片时发生错误，请重试');
     } finally {
       deleting.value = false;
@@ -595,7 +607,6 @@ const handleEmptyTrash = async () => {
         ElMessage.error(res.msg || '清空回收站失败');
       }
     } catch (error) {
-      console.error('清空回收站失败:', error);
       ElMessage.error('清空回收站时发生错误，请重试');
     } finally {
       deleting.value = false;
@@ -964,5 +975,48 @@ onMounted(() => {
       color: var(--el-text-color-regular);
     }
   }
+}
+
+// 上传进度弹窗
+.upload-progress-modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+// 上传弹窗内容区滚动
+.upload-dialog {
+  :deep(.el-dialog__body) {
+    max-height: 50vh;
+    overflow-y: auto;
+    padding: 16px 20px;
+  }
+}
+
+.upload-progress-content {
+  background: #fff;
+  padding: 32px 40px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+
+  .upload-progress-text {
+    margin: 16px 0 0;
+    font-size: 14px;
+    color: #606266;
+  }
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.25s;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
 }
 </style>

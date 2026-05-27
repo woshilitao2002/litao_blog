@@ -24,11 +24,12 @@
         @click="openPreview(index)"
         :style="{ animationDelay: `${index * 0.05}s` }"
       >
+        <!-- 使用封装的懒加载指令 -->
         <img
           v-img-lazy="getPhotoUrl(photo)"
           :alt="photo.title || photo.name || `照片${index + 1}`"
-          loading="lazy"
         />
+
         <!-- 悬停遮罩 -->
         <div class="photo-overlay">
           <span class="photo-index">{{ index + 1 }}</span>
@@ -143,7 +144,7 @@ const getPhotoUrl = (photo) => {
 
 // 获取全尺寸URL（用于预览）
 const getFullUrl = (photo) => {
-  return getPhotoUrl(photo); // 目前使用同一地址，后续可扩展大图接口
+  return getPhotoUrl(photo);
 };
 
 // 获取相册详情（含照片列表）
@@ -157,11 +158,8 @@ const fetchPhotos = async () => {
   try {
     const res = await getAlbumDetail(albumId.value);
 
-    // 后端返回格式: { code: 200, data: { album: {...}, photos: [...] }, msg }
-    // http封装已解包code层
     const data = res?.data || res;
 
-    // 兼容多种返回格式：data.photos / data.records / data.photoList
     photos.value = data?.photos || data?.records || data?.photoList || [];
 
     console.log(`相册 ${albumId.value} 的照片:`, photos.value.length, '张');
@@ -231,7 +229,6 @@ onMounted(() => {
 
   window.addEventListener('keydown', handleKeydown);
 
-  // 组件卸载时移除监听
   return () => {
     window.removeEventListener('keydown', handleKeydown);
   };
@@ -310,7 +307,16 @@ onMounted(() => {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s ease;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+    opacity: 0.6;
+  }
+
+  img.loaded {
+    opacity: 1;
+  }
+
+  img.error {
+    opacity: 0.5;
   }
 
   &:hover {

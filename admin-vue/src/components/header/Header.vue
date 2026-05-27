@@ -18,7 +18,7 @@
             v-if="store.isCollapse == false"
             popper-class="header-popover"
             title=""
-            content="点击折叠"
+            :content="t('header.collapse')"
             placement="right"
           >
             <template #reference>
@@ -33,7 +33,7 @@
             v-else
             popper-class="header-popover"
             title=""
-            content="点击展开"
+            :content="t('header.expand')"
             placement="right"
           >
             <template #reference>
@@ -53,6 +53,19 @@
 
       <!-- 右侧区域 -->
       <div class="header-right">
+        <!-- 语言切换 -->
+        <div class="lang-switch">
+          <el-dropdown @command="changeLang" >
+            <ArtSvgIcon height="30" icon="ri:translate-2" />
+            <template #dropdown>
+              <el-dropdown-menu >
+                <el-dropdown-item command="zh">{{ t('login.langZh') }}</el-dropdown-item>
+                <el-dropdown-item command="en">{{ t('login.langEn') }}</el-dropdown-item>
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
+        </div>
+
         <!-- 主题切换 -->
         <div class="theme-switch">
           <themSwitch @changeThemeEvent="changeTheme" :isDark="isDark" />
@@ -77,9 +90,9 @@
             <template #dropdown>
               <el-dropdown-menu>
                 <el-dropdown-item @click="router.push('/center')"
-                  >个人中心</el-dropdown-item
+                  >{{ t('header.personalCenter') }}</el-dropdown-item
                 >
-                <el-dropdown-item @click="logout">退出</el-dropdown-item>
+                <el-dropdown-item @click="logout">{{ t('btn.logout') }}</el-dropdown-item>
               </el-dropdown-menu>
             </template>
           </el-dropdown>
@@ -108,7 +121,10 @@ import themStore from "@/store/themStore";
 import { ElMessage } from "element-plus";
 import { isModile } from "@/hook/isModile";
 import { getMinioUrl } from '@/utils/resourceUtils';
+import { useI18n } from 'vue-i18n';
+import ArtSvgIcon from '@/components/artsvgicon/ArtSvgIcon.vue';
 
+const { t, locale } = useI18n();
 const minioUrl = getMinioUrl();
 const usestore = useStore();
 const router = useRouter();
@@ -121,8 +137,12 @@ const { isModile: isMobile } = isModile();
 
 // 注入侧边栏切换方法
 const toggleSidebar = inject('toggleSidebar', () => {
-  console.warn('toggleSidebar method not provided');
 });
+
+const changeLang = (lang) => {
+  locale.value = lang;
+  usestore.setLanguage(lang);
+}
 
 const changeTheme = () => {
   const newTheme = themstore.them === "dark" ? null : "dark";
@@ -136,7 +156,7 @@ const setCollapse = () => {
 
 const logout = () => {
   usestore.logoutAll().then(() => {
-    ElMessage.success("退出成功");
+    ElMessage.success(t('prompt.logoutSuccess'));
   });
 };
 </script>
@@ -217,6 +237,13 @@ const logout = () => {
       display: flex;
       align-items: center;
       gap: 16px;
+
+      // 语言切换
+      .lang-switch {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+      }
 
       // 主题切换
       .theme-switch {

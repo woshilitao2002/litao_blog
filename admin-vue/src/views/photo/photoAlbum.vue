@@ -3,22 +3,22 @@
     <el-card class="content-card">
       <!-- 操作区域 -->
       <div class="action-bar">
-        <div class="action-left">
-          <el-button type="primary" @click="handleAddAlbum" :icon="Plus">创建相册</el-button>
-        </div>
-        <div class="action-right">
-          <el-input
-            v-model="searchKeyword"
-            placeholder="搜索相册名称"
-            style="width: 200px"
-            :prefix-icon="Search"
-            clearable
-            @clear="handleSearch"
-            @keyup.enter="handleSearch"
-          />
-          <el-button @click="handleSearch" type="primary" style="margin-left: 10px">搜索</el-button>
-        </div>
+      <div class="action-left">
+        <el-button type="primary" @click="handleAddAlbum" :icon="Plus">{{ t('photo.createAlbum') }}</el-button>
       </div>
+      <div class="action-right">
+        <el-input
+          v-model="searchKeyword"
+          :placeholder="t('photo.searchAlbum')"
+          style="width: 200px"
+          :prefix-icon="Search"
+          clearable
+          @clear="handleSearch"
+          @keyup.enter="handleSearch"
+        />
+        <el-button @click="handleSearch" type="primary" style="margin-left: 10px">{{ t('btn.search') }}</el-button>
+      </div>
+    </div>
 
       <!-- 相册列表 -->
       <div class="album-list">
@@ -29,25 +29,25 @@
           @click="handleViewAlbum(album)"
         >
           <div class="album-cover">
-            <img :src="minioUrl+album.cover || defaultCover" alt="相册封面" />
+            <img :src="minioUrl+album.cover || defaultCover" :alt="t('photo.albumCover')" />
             <div class="album-cover-overlay">
               <el-icon class="view-icon"><View /></el-icon>
-              <span>查看</span>
+              <span>{{ t('photo.view') }}</span>
             </div>
           </div>
           <div class="album-info">
             <h3 class="album-title">{{ album.name }}</h3>
             <div class="album-meta">
-              <span class="photo-count">{{ album.photoCount || 0 }} 张照片</span>
+              <span class="photo-count">{{ album.photoCount || 0 }} {{ t('photo.photoCount') }}</span>
               <span class="create-time">{{ formatDate(album.createTime) }}</span>
             </div>
-            <p class="album-description">{{ album.description || '暂无描述' }}</p>
+            <p class="album-description">{{ album.description || t('photo.noDescription') }}</p>
             <div class="album-actions">
               <el-button type="primary" size="small" @click.stop="handleEditAlbum(album)">
-                <el-icon><Edit /></el-icon>编辑
+                <el-icon><Edit /></el-icon>{{ t('btn.edit') }}
               </el-button>
               <el-button type="danger" size="small" @click.stop="handleDeleteAlbum(album)">
-                <el-icon><Delete /></el-icon>删除
+                <el-icon><Delete /></el-icon>{{ t('btn.delete') }}
               </el-button>
             </div>
           </div>
@@ -56,7 +56,7 @@
         <!-- 空状态 -->
         <el-empty 
           v-if="albumList.length === 0 && !loading" 
-          description="暂无相册，点击上方按钮创建"
+          :description="t('photo.noAlbum')"
           style="margin: 50px 0"
         />
       </div>
@@ -77,23 +77,23 @@
     </el-card>
 
     <!-- 添加/编辑相册对话框 -->
-    <Dialog v-model:dialogVisible="dialogVisible" :title="isEdit ? '编辑相册' : '创建相册'" width="500px">
+    <Dialog v-model:dialogVisible="dialogVisible" :title="isEdit ? t('photo.editAlbum') : t('photo.createAlbum')" width="500px">
       <template #content>
         <el-form :model="albumForm" :rules="albumRules" ref="albumFormRef" label-width="80px">
-          <el-form-item label="相册名称" prop="name">
-            <el-input v-model="albumForm.name" placeholder="请输入相册名称" />
+          <el-form-item :label="t('photo.albumName')" prop="name">
+            <el-input v-model="albumForm.name" :placeholder="t('photo.inputAlbumName')" />
           </el-form-item>
-          <el-form-item label="相册描述" prop="description">
+          <el-form-item :label="t('photo.albumDescription')" prop="description">
             <el-input
               v-model="albumForm.description"
               type="textarea"
               :rows="3"
-              placeholder="请输入相册描述"
+              :placeholder="t('photo.albumDescription')"
               maxlength="200"
               show-word-limit
             />
           </el-form-item>
-          <el-form-item label="相册封面" prop="cover">
+          <el-form-item :label="t('photo.albumCover')" prop="cover">
             <el-upload
               class="cover-uploader"
               action="#"
@@ -105,21 +105,21 @@
               <img v-if="albumForm.coverUrl" :src="albumForm.coverUrl" class="cover" />
               <el-icon v-else class="cover-uploader-icon"><Plus /></el-icon>
             </el-upload>
-            <div class="upload-tip">支持jpg、png格式，文件大小不超过2MB</div>
+            <div class="upload-tip">{{ t('photo.supportFormats') }}</div>
           </el-form-item>
-          <el-form-item label="可见性">
+          <el-form-item :label="t('photo.visibility')">
             <el-radio-group v-model="albumForm.visibility">
-              <el-radio :label="1">公开</el-radio>
-              <el-radio :label="2">私密</el-radio>
+              <el-radio :label="1">{{ t('photo.public') }}</el-radio>
+              <el-radio :label="2">{{ t('photo.private') }}</el-radio>
             </el-radio-group>
           </el-form-item>
         </el-form>
       </template>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="dialogVisible = false">取消</el-button>
+          <el-button @click="dialogVisible = false">{{ t('btn.cancel') }}</el-button>
           <el-button type="primary" @click="handleSubmitAlbum" :loading="submitting">
-            {{ isEdit ? '保存' : '创建' }}
+            {{ isEdit ? t('btn.saveChanges') : t('btn.create') }}
           </el-button>
         </div>
       </template>
@@ -135,8 +135,10 @@ import { Plus, Search, View, Edit, Delete } from '@element-plus/icons-vue';
 import { getMinioUrl } from '@/utils/resourceUtils';
 import { getAlbumList, createAlbum, updateAlbum, deleteAlbum, getAlbumDetail, checkAlbumNameExists } from '@/api/photoAlbum';
 import Dialog from '@/components/dialog/Dialog.vue';
+import { useI18n } from 'vue-i18n';
 
 const router = useRouter();
+const { t } = useI18n();
 
 // 数据状态
 const loading = ref(false);
@@ -168,8 +170,8 @@ const albumForm = reactive({
 // 表单验证规则
 const albumRules = {
   name: [
-    { required: true, message: '请输入相册名称', trigger: 'blur' },
-    { min: 2, max: 20, message: '长度在 2 到 20 个字符', trigger: 'blur' }
+    { required: true, message: t('photo.inputAlbumName'), trigger: 'blur' },
+    { min: 2, max: 20, message: t('photo.lengthBetween'), trigger: 'blur' }
   ],
   cover: [
     { 
@@ -181,7 +183,7 @@ const albumRules = {
         }
         // 新建模式下，必须上传封面
         if (!isEdit.value && !value) {
-          callback(new Error('请上传相册封面'));
+          callback(new Error(t('photo.uploadAlbumCover')));
           return;
         }
         callback();
@@ -207,11 +209,10 @@ const fetchAlbumList = async () => {
       albumList.value = res.data.records || [];
       total.value = res.data.total || 0;
     } else {
-      ElMessage.error(res.msg || '获取相册列表失败');
+      ElMessage.error(res.msg || t('prompt.getListFailed'));
     }
   } catch (error) {
-    console.error('获取相册列表失败:', error);
-    ElMessage.error('获取相册列表失败');
+    ElMessage.error(t('prompt.getListFailed'));
   } finally {
     loading.value = false;
   }
@@ -231,12 +232,11 @@ const fetchAlbumDetail = async (id) => {
       albumForm.visibility = detail.visibility || 1;
       albumForm.cover = null; // 重置文件对象，用户需要重新上传才会更改封面
     } else {
-      ElMessage.error(res.msg || '获取相册详情失败');
+      ElMessage.error(res.msg || t('prompt.getDetailFailed'));
       dialogVisible.value = false;
     }
   } catch (error) {
-    console.error('获取相册详情失败:', error);
-    ElMessage.error('获取相册详情失败');
+    ElMessage.error(t('prompt.getDetailFailed'));
     dialogVisible.value = false;
   }
 };
@@ -289,11 +289,11 @@ const handleEditAlbum = (album) => {
 // 删除相册
 const handleDeleteAlbum = (album) => {
   ElMessageBox.confirm(
-    `确定要删除相册"${album.name}"吗？删除后相册内的所有照片也将被删除。`,
-    '删除确认',
+    `${t('photo.deleteConfirm')}"${album.name}"${t('photo.deleteConfirmSuffix')}`,
+    t('photo.deleteConfirmTitle'),
     {
-      confirmButtonText: '确定',
-      cancelButtonText: '取消',
+      confirmButtonText: t('btn.confirmDelete'),
+      cancelButtonText: t('btn.cancel'),
       type: 'warning'
     }
   ).then(async () => {
@@ -301,14 +301,13 @@ const handleDeleteAlbum = (album) => {
       const res = await deleteAlbum(album.id);
       
       if (res.code === 200) {
-        ElMessage.success('删除成功');
+        ElMessage.success(t('prompt.deleteSuccess'));
         fetchAlbumList();
       } else {
-        ElMessage.error(res.msg || '删除失败');
+        ElMessage.error(res.msg || t('prompt.deleteFailed'));
       }
     } catch (error) {
-      console.error('删除相册失败:', error);
-      ElMessage.error('删除相册失败');
+      ElMessage.error(t('prompt.deleteFailed'));
     }
   }).catch(() => {
     // 用户取消删除
@@ -322,10 +321,10 @@ const beforeCoverUpload = (rawFile) => {
   const isLt2M = rawFile.size / 1024 / 1024 < 2;
 
   if (!isImage) {
-    ElMessage.error('封面只能是 JPG 或 PNG 格式!');
+    ElMessage.error(t('photo.coverFormatError'));
   }
   if (!isLt2M) {
-    ElMessage.error('封面大小不能超过 2MB!');
+    ElMessage.error(t('photo.coverSizeError'));
   }
   return isImage && isLt2M;
 };
@@ -344,7 +343,7 @@ const handleSubmitAlbum = () => {
       try {
         const checkRes = await checkAlbumNameExists(albumForm.name, isEdit.value ? albumForm.id : null);
         if (checkRes.code === 200 && checkRes.data) {
-          ElMessage.error('相册名称已存在，请更换一个名称');
+          ElMessage.error(t('photo.albumNameExists'));
           // 聚焦到名称输入框
           if (albumFormRef.value) {
             albumFormRef.value.validateField('name');
@@ -352,7 +351,6 @@ const handleSubmitAlbum = () => {
           return;
         }
       } catch (error) {
-        console.error('检查相册名失败:', error);
         // 检查失败时，让后端来验证
       }
       
@@ -371,45 +369,44 @@ const handleSubmitAlbum = () => {
           formData.append('id', albumForm.id);
           const res = await updateAlbum(formData);
           if (res.code === 200) {
-            ElMessage.success('相册修改成功');
+            ElMessage.success(t('prompt.updateSuccess'));
             dialogVisible.value = false;
             fetchAlbumList();
           } else {
             // 针对相册名已存在的情况，提供更友好的提示
-            if (res.msg && res.msg.includes('相册名称已存在')) {
-              ElMessage.error('相册名称已存在，请更换一个名称');
+            if (res.msg && (res.msg.includes('相册名称已存在') || res.msg.includes('Album name already exists'))) {
+              ElMessage.error(t('photo.albumNameExists'));
               // 聚焦到名称输入框
               if (albumFormRef.value) {
                 albumFormRef.value.validateField('name');
               }
             } else {
-              ElMessage.error(res.msg || '修改失败');
+              ElMessage.error(res.msg || t('prompt.updateFailed'));
             }
             return;
           }
         } else {
           const res = await createAlbum(formData);
           if (res.code === 200) {
-            ElMessage.success('相册创建成功');
+            ElMessage.success(t('prompt.createSuccess'));
             dialogVisible.value = false;
             fetchAlbumList();
           } else {
             // 针对相册名已存在的情况，提供更友好的提示
-            if (res.msg && res.msg.includes('相册名称已存在')) {
-              ElMessage.error('相册名称已存在，请更换一个名称');
+            if (res.msg && (res.msg.includes('相册名称已存在') || res.msg.includes('Album name already exists'))) {
+              ElMessage.error(t('photo.albumNameExists'));
               // 聚焦到名称输入框
               if (albumFormRef.value) {
                 albumFormRef.value.validateField('name');
               }
             } else {
-              ElMessage.error(res.msg || '创建失败');
+              ElMessage.error(res.msg || t('prompt.createFailed'));
             }
             return;
           }
         }
       } catch (error) {
-        console.error(isEdit.value ? '修改相册失败:' : '创建相册失败:', error);
-        ElMessage.error(isEdit.value ? '修改相册失败' : '创建相册失败');
+        ElMessage.error(isEdit.value ? t('prompt.updateFailed') : t('prompt.createFailed'));
       } finally {
         submitting.value = false;
       }

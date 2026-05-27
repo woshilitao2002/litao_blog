@@ -411,7 +411,6 @@ const initMap = () => {
       getLocationWeather(AMap)
     })
     .catch((e) => {
-      console.log(e);
       error.value = '地图服务初始化失败'
       loading.value = false
     });
@@ -422,7 +421,6 @@ const getLocationWeather = (AMap) => {
     var citySearch = new AMap.CitySearch()
     citySearch.getLocalCity(function (status, result) {
       if (status === 'complete' && result.info === 'OK') {
-        console.log("定位的城市", result);
         getWeather(result.city)
         weatherStore.addCity(result.city)
       } else {
@@ -460,9 +458,6 @@ const getWeather = (city, forceRefresh = false) => {
       const data1 = await res1.json()
       const data2 = await res2.json()
 
-      console.log("今日天气", data1)
-      console.log("未来", data2)
-
       // 检查API返回状态
       if (data1.status === '1' && data1.lives && data1.lives.length > 0) {
         citys.value = data1.lives[0]
@@ -490,7 +485,6 @@ const getWeather = (city, forceRefresh = false) => {
       resolve()
     })
     .catch(err => {
-      console.error("获取天气信息失败:", err)
       error.value = err.message || '获取天气信息失败，请检查城市名称是否正确'
       loading.value = false
       reject(err)

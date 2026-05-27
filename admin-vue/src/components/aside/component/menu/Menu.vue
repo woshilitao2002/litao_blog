@@ -28,7 +28,7 @@ const menu = ref([
   {
     hidden: false,
     meta: {
-      title: "首页",
+      title: "menu.home",
       icon: "icon-index-copy",
     },
     path: "/home",
@@ -38,7 +38,7 @@ const menu = ref([
 
     {
         meta: {
-          title: "路由背景",
+          title: "menu.route",
                     icon: "icon-wenzhangliebiaoxiangqing",
         },
         path:'/route',
@@ -46,29 +46,18 @@ const menu = ref([
         component: () => import("@/views/route/index.vue"),
 
       },
-//   {
-//      hidden: false,
-//          meta: {
-//       title: "天气预报",
-//       icon: "icon-index-copy",
-
-//     },
-//               path: "/weather",
-//     name: "weather",
-// component:''
-//   },
       {
               path: "/system/user/list",
             hidden: false,
             meta: {
-              title: "用户管理",
+              title: "menu.user",
               icon: "icon-wenzhangliebiaoxiangqing",
             },
             component: () => import("@/views/system/user/list.vue"),
     },
   {
     meta: {
-      title: "个人中心",
+      title: "menu.center",
       icon:'icon-gerenzhongxin'
     },
     hidden: false,
@@ -78,7 +67,7 @@ const menu = ref([
   },
   {
         meta: {
-      title: "相册",
+      title: "menu.photoAlbum",
       icon:'icon-gerenzhongxin'
     },
     hidden: false,
@@ -89,7 +78,7 @@ const menu = ref([
   {
     path: "/article",
     meta: {
-      title: "文章",
+      title: "menu.article",
       icon:'icon-wenzhang'
     },
     hidden: false,
@@ -99,7 +88,7 @@ const menu = ref([
         path: "/article/articleList",
         hidden: false,
         meta: {
-          title: "文章列表",
+          title: "menu.articleList",
           icon:'icon-wenzhangliebiaoxiangqing'
         },
         component: () => import("@/views/article/articleList.vue"),
@@ -108,7 +97,7 @@ const menu = ref([
             path: "/article/articleAdd",
         hidden: false,
         meta: {
-          title: "新增文章",
+          title: "menu.articleAdd",
           icon:'icon-wenzhangliebiaoxiangqing'
         },
         component: () => import("@/views/article/articleAdd.vue"),
@@ -117,7 +106,7 @@ const menu = ref([
             path: "/article/labelManagement",
         hidden: false,
         meta: {
-          title: "标签管理",
+          title: "menu.labelManagement",
           icon:'icon-wenzhangliebiaoxiangqing'
         },
         component: () => import("@/views/article/labelManagement.vue"),
@@ -126,7 +115,7 @@ const menu = ref([
             path: "/article/sortManagement",
         hidden: false,
         meta: {
-          title: "分类管理",
+          title: "menu.sortManagement",
           icon:'icon-wenzhangliebiaoxiangqing'
         },
         component: () => import("@/views/article/sortManagement.vue"),
@@ -137,7 +126,7 @@ const menu = ref([
   {
         path: "/talk",
     meta: {
-      title: "说说",
+      title: "menu.talk",
       icon:'icon-wenzhang'
     },
     hidden: false,
@@ -148,7 +137,7 @@ const menu = ref([
         path: "/talk/list",
         hidden: false,
         meta: {
-          title: "说说列表",
+          title: "menu.talkList",
           icon:'icon-wenzhangliebiaoxiangqing'
         },
         component: () => import("@/views/talk/list.vue"),
@@ -159,7 +148,7 @@ const menu = ref([
         path: "/talk/push",
         hidden: false,
         meta: {
-          title: "发布说说",
+          title: "menu.talkPush",
           icon:'icon-wenzhangliebiaoxiangqing'
         },
         component: () => import("@/views/talk/push.vue"),
@@ -171,7 +160,7 @@ const menu = ref([
   {
       path: "/site",
     meta: {
-      title: "网站管理",
+      title: "menu.site",
       icon:'icon-wenzhang'
     },
     hidden: false,
@@ -182,27 +171,17 @@ const menu = ref([
         path: "/site/siteManagement",
         hidden: false,
         meta: {
-          title: "网站信息管理",
+          title: "menu.siteManagement",
           icon:'icon-wenzhangliebiaoxiangqing'
         },
         component: () => import("@/views/site/siteManagement.vue"),
 
       },
-      // {
-
-      //   path: "/site/headerManagement",
-      //   hidden: false,
-      //   meta: {
-      //     title: "背景管理",
-      //     icon:'icon-wenzhangliebiaoxiangqing'
-      //   },
-      //   component: () => import("@/views/site/headerManagement.vue"),
-      // },
       {
           path: "/site/messageManagement",
         hidden: false,
         meta: {
-          title: "留言管理管理",
+          title: "menu.messageManagement",
           icon:'icon-wenzhangliebiaoxiangqing'
         },
         component: () => import("@/views/site/messageManagement.vue"),
@@ -217,7 +196,6 @@ const props = defineProps({
   },
 });
 const handleOpen = (key, keyPath) => {
-  console.log(key, keyPath,"打开");
 };
 
 </script>

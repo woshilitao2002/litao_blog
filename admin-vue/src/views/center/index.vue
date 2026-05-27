@@ -1,58 +1,62 @@
 <template>
-<div class="center">
-  <div class="left"><el-card>
-      <template #header>
-      <div class="card-header">
-        <span>个人信息管理</span>
-      </div>
-    </template>
+<div class="center-page">
+  <div class="layout">
+    <!-- 左侧：个人资料 -->
+    <div class="profile-panel">
+      <CenterUser v-if="userInfo" :userInfos="userInfo" />
+    </div>
 
-      <CenterUser v-if="userInfo" :userInfos="userInfo"  />
-
-  </el-card></div>
-    <div class="right"><el-card>
-
-            <template #header>
-      <div class="card-header">
-        <span>个人密码管理</span>
-      </div>
-    </template>
-    <CenterPwd />
-    </el-card></div>
+    <!-- 右侧：安全设置 -->
+    <div class="security-panel">
+      <CenterPwd />
+    </div>
+  </div>
 </div>
 </template>
 
 <script setup>
 import CenterUser from './component/center-user-manage/index.vue'
 import CenterPwd from './component/center-password-manage/index.vue'
-import {getInfo} from '@/api/Login'
-import {onMounted,ref} from 'vue'
-const userInfo=ref(null)
+import { getInfo } from '@/api/Login'
+import { onMounted, ref } from 'vue'
 
-const getUserInfo=()=>{
-  getInfo().then(res=>{
-       userInfo.value=res.data
+const userInfo = ref(null)
 
-})
-}
-onMounted(()=>{
-getUserInfo()
+onMounted(() => {
+  getInfo().then(res => { userInfo.value = res.data })
 })
 </script>
 
 <style lang="scss" scoped>
-.center{
+.center-page {
+  padding: 24px;
+}
+
+.layout {
   display: flex;
-  justify-content: space-between;
-  height: 100%;
-  div{
-    margin: 0 15px;
+  gap: 20px;
+  align-items: flex-start;
+
+  .profile-panel {
+    flex: 1.2;
+    min-width: 0;
   }
-  .left{
-    flex: 1;
-  }
-  .right{
+
+  .security-panel {
     flex: 0.8;
+    min-width: 320px;
+    max-width: 440px;
+  }
+}
+
+@media (max-width: 860px) {
+  .layout {
+    flex-direction: column;
+
+    .security-panel {
+      max-width: none;
+      min-width: auto;
+    }
   }
 }
 </style>

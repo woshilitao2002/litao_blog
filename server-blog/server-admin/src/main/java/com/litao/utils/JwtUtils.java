@@ -19,14 +19,29 @@ public class JwtUtils {
 //    private static final long ACCESS_TOKEN_EXPIRATION = 10000; // 30分钟
 //
 //    private static final long REFRESH_TOKEN_EXPIRATION =  7 * 24 * 60 * 60 * 1000; // 7天
-    private static final long ACCESS_TOKEN_EXPIRATION = 30 * 60 * 1000; // 30分钟
+    private static final long ACCESS_TOKEN_EXPIRATION = 30 * 60 * 1000; // 30分钟（管理端）
 
-    private static final long REFRESH_TOKEN_EXPIRATION = 7 * 24 * 60 * 60 * 1000; // 7天
+    private static final long REFRESH_TOKEN_EXPIRATION = 7 * 24 * 60 * 60 * 1000; // 7天（管理端刷新token）
 
-    // 生成 Access Token
+    private static final long USER_TOKEN_EXPIRATION = 30L * 24 * 60 * 60 * 1000; // 30天（用户端单token）
+
+    // 生成 Access Token（管理端 - 短期，30分钟）
     public static String  generateAccessToken(Map<String ,Object> claims) {
         Date now = new Date();
         Date expiryDate = new Date(now.getTime() + ACCESS_TOKEN_EXPIRATION);
+
+        return Jwts.builder()
+                .setClaims(claims)
+                .setIssuedAt(new Date())
+                .setExpiration(expiryDate)
+                .signWith(SignatureAlgorithm.HS256,ACCESS_TOKEN_SECRET.getBytes(StandardCharsets.UTF_8))
+                .compact();
+    }
+
+    // 生成用户端 Token（长期，30天）
+    public static String generateUserToken(Map<String ,Object> claims) {
+        Date now = new Date();
+        Date expiryDate = new Date(now.getTime() + USER_TOKEN_EXPIRATION);
 
         return Jwts.builder()
                 .setClaims(claims)

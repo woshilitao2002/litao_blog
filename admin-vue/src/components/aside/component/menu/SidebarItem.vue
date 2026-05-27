@@ -10,13 +10,13 @@
       :index="item.path"
     >
       <el-icon><i :class="['iconfont', item.meta.icon]"></i></el-icon>
-      <template #title>{{ item.meta.title }}</template>
+      <template #title>{{ $t(item.meta.title) }}</template>
     </el-menu-item>
 
     <el-sub-menu v-if="item.children?.length > 0" :index="item.path">
       <template #title>
         <el-icon><i :class="['iconfont', item.meta.icon]"></i></el-icon>
-        <span>{{ item.meta.title }}</span>
+        <span>{{ $t(item.meta.title) }}</span>
       </template>
       <SidebarItem
         v-for="(children, index) in item.children"

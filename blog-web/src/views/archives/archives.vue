@@ -3,51 +3,89 @@
 
   <div class="archives-container">
     <el-card>
-      <div v-for="item in activities" :key="item.year">
-        <span class="year">{{ item.year }}</span>
-        <el-timeline>
-          <el-timeline-item
-            v-for="activity in item.articleList"
-            :key="activity.id"
-            color="#"
-            type="primary"
-            :hollow="true"
-            szie="large"
-          >
-            <div class="el-timeline-item_context_a" @click="toArticle(activity.id)">
-              <div
-                style="
-                  width: 100px;
-                  height: 100px;
-                  margin-right: 10px;
-                  display: flex;
-                  justify-content: center;
-                  align-items: center;
-                "
-                class="img"
+      <!-- 使用骨架屏组件 -->
+      <BaseSkeleton :loading="loading" animated>
+        <template #template>
+          <!-- 自定义时间轴骨架屏模板 -->
+          <div v-for="i in 3" :key="i" class="skeleton-year-group">
+            <el-skeleton-item variant="h3" class="skeleton-year" />
+            <el-timeline>
+              <el-timeline-item
+                v-for="j in 2"
+                :key="j"
+                color="#"
+                type="primary"
+                :hollow="true"
+                size="large"
               >
-                <el-image
-                  class="w-[100%] h-[100%]"
-                  :src="getMinioResourceUrl(activity.articleCover)"
-                  :fit="cover"
-                />
-              </div>
-              <div style="">
-                <div class="timeline-info__title "><span class="articleTitle">{{ activity.articleTitle
- }}</span></div>
-                <div class="timeline-info__title">{{ dateFormatYmd(activity.createTime,"YYYY-MM-DD hh:mm:ss") }}</div>
-              </div>
-            </div>
-            <!-- {{ activity.articleTitle
- }}
- {{ dateFormatYmd(activity.createTime,'YYYY-MM-DD HH:mm:ss') }} -->
-          </el-timeline-item>
-        </el-timeline>
-      </div>
-      <div class="pagination">
-            <el-pagination @current-change="change" v-model:current-page="params.PageNum" v-model:page-size="params.PageSize"  background layout="prev, pager, next" :total="total"  />
-      </div>
-
+                <div class="el-timeline-item_context_a">
+                  <div
+                    style="
+                      width: 100px;
+                      height: 100px;
+                      margin-right: 10px;
+                      display: flex;
+                      justify-content: center;
+                      align-items: center;
+                    "
+                    class="img"
+                  >
+                    <el-skeleton-item variant="image" class="w-[100%] h-[100%]" />
+                  </div>
+                  <div style="flex: 1">
+                    <el-skeleton-item variant="h3" class="skeleton-title" />
+                    <el-skeleton-item variant="text" class="skeleton-date" />
+                  </div>
+                </div>
+              </el-timeline-item>
+            </el-timeline>
+          </div>
+        </template>
+        <template #default>
+          <!-- 实际内容 -->
+          <div v-for="item in activities" :key="item.year">
+            <span class="year">{{ item.year }}</span>
+            <el-timeline>
+              <el-timeline-item
+                v-for="activity in item.articleList"
+                :key="activity.id"
+                color="#"
+                type="primary"
+                :hollow="true"
+                szie="large"
+              >
+                <div class="el-timeline-item_context_a" @click="toArticle(activity.id)">
+                  <div
+                    style="
+                      width: 100px;
+                      height: 100px;
+                      margin-right: 10px;
+                      display: flex;
+                      justify-content: center;
+                      align-items: center;
+                    "
+                    class="img"
+                  >
+                    <el-image
+                      class="w-[100%] h-[100%]"
+                      :src="getMinioResourceUrl(activity.articleCover)"
+                      :fit="cover"
+                    />
+                  </div>
+                  <div style="">
+                    <div class="timeline-info__title "><span class="articleTitle">{{ activity.articleTitle
+  }}</span></div>
+                    <div class="timeline-info__title">{{ dateFormatYmd(activity.createTime,"YYYY-MM-DD hh:mm:ss") }}</div>
+                  </div>
+                </div>
+              </el-timeline-item>
+            </el-timeline>
+          </div>
+          <div class="pagination">
+                <el-pagination @current-change="change" v-model:current-page="params.PageNum" v-model:page-size="params.PageSize"  background layout="prev, pager, next" :total="total"  />
+          </div>
+        </template>
+      </BaseSkeleton>
     </el-card>
   </div>
 </template>
@@ -62,6 +100,7 @@ import { getArchives } from "../../api/archives";
 const activities = ref([]);
 const router=useRouter()
 const total=ref(0)
+const loading = ref(true) // 添加loading状态
 const params=reactive({
   PageNum:1,
   PageSize:4
@@ -76,10 +115,13 @@ const toArticle=(id)=>{
   })
 }
 const fetchArticles = () => {
+  loading.value = true // 开始加载
   getArchives(params).then((res) => {
     console.log(res, "获取时间轴");
     activities.value = res.data.list;
     total.value=res.data.total
+  }).finally(() => {
+    loading.value = false // 加载完成
   });
 };
 
@@ -274,5 +316,27 @@ background-color: rgb(4, 188, 230) ;
 }
 .articleTitle:hover{
   color: red;
+}
+
+/* 骨架屏样式 */
+.skeleton-year-group {
+  margin-bottom: 40px;
+}
+
+.skeleton-year {
+  width: 100px;
+  height: 30px;
+  margin-bottom: 20px;
+}
+
+.skeleton-title {
+  width: 70%;
+  height: 24px;
+  margin-bottom: 10px;
+}
+
+.skeleton-date {
+  width: 40%;
+  height: 16px;
 }
 </style>

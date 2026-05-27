@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite'
+import { defineConfig,loadEnv } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import path from 'path'
 import AutoImport from "unplugin-auto-import/vite"
@@ -6,7 +6,8 @@ import Components from "unplugin-vue-components/vite"
 import { ElementPlusResolver } from "unplugin-vue-components/resolvers"
 
 // https://vitejs.dev/config/
-export default defineConfig({
+export default defineConfig(({mode})=>{
+  return {
   plugins: [
     vue(),
     // 自动导入 Element Plus API（按需）
@@ -64,4 +65,5 @@ export default defineConfig({
     // 压缩选项
     minify: 'esbuild',
   }
+}
 })

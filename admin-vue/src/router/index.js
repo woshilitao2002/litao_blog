@@ -9,7 +9,7 @@ export const routes = [
     children: [
       {
         meta: {
-          title: "首页",
+          title: "menu.home",
         },
         path: "/home",
         name: "home",
@@ -17,7 +17,7 @@ export const routes = [
       },
       {
         meta: {
-          title: "路由背景",
+          title: "menu.route",
         },
         path:'/route',
         name:'route',
@@ -26,7 +26,7 @@ export const routes = [
       },
       {
         meta: {
-          title: "个人中心",
+          title: "menu.center",
         },
         path: "/center",
         name: "center",
@@ -35,7 +35,7 @@ export const routes = [
       {
         path: "/article",
         meta: {
-          title: "文章",
+          title: "menu.article",
         },
         reditect: "/article/articleList",
         children: [
@@ -43,7 +43,7 @@ export const routes = [
         path: "/article/articleList",
         hidden: false,
         meta: {
-          title: "文章列表",
+          title: "menu.articleList",
           icon:'icon-wenzhangliebiaoxiangqing'
         },
         component: () => import("@/views/article/articleList.vue"),
@@ -52,7 +52,7 @@ export const routes = [
                 path: "/article/editArticle",
         hidden: false,
         meta: {
-          title: "编辑文章",
+          title: "menu.articleAdd",
           icon:'icon-wenzhangliebiaoxiangqing'
         },
         component: () => import("@/views/article/articleAdd.vue"),
@@ -61,7 +61,7 @@ export const routes = [
             path: "/article/articleAdd",
         hidden: false,
         meta: {
-          title: "新增文章",
+          title: "menu.articleAdd",
           icon:'icon-wenzhangliebiaoxiangqing'
         },
         component: () => import("@/views/article/articleAdd.vue"),
@@ -70,7 +70,7 @@ export const routes = [
             path: "/article/labelManagement",
         hidden: false,
         meta: {
-          title: "标签管理",
+          title: "menu.labelManagement",
           icon:'icon-wenzhangliebiaoxiangqing'
         },
         component: () => import("@/views/article/labelManagement.vue"),
@@ -79,7 +79,7 @@ export const routes = [
             path: "/article/sortManagement",
         hidden: false,
         meta: {
-          title: "分类管理",
+          title: "menu.sortManagement",
           icon:'icon-wenzhangliebiaoxiangqing'
         },
         component: () => import("@/views/article/sortManagement.vue"),
@@ -90,7 +90,7 @@ export const routes = [
               path: "/system/user/list",
             hidden: false,
             meta: {
-              title: "用户管理",
+              title: "menu.user",
               icon: "icon-wenzhangliebiaoxiangqing",
             },
             component: () => import("@/views/system/user/list.vue"),
@@ -98,7 +98,7 @@ export const routes = [
         {
         path: "/talk",
     meta: {
-      title: "说说",
+      title: "menu.talk",
       icon:'icon-wenzhang'
     },
     hidden: false,
@@ -109,7 +109,7 @@ export const routes = [
         path: "/talk/list",
         hidden: false,
         meta: {
-          title: "说说列表",
+          title: "menu.talkList",
           icon:'icon-wenzhangliebiaoxiangqing'
         },
         component: () => import("@/views/talk/list.vue"),
@@ -120,7 +120,7 @@ export const routes = [
         path: "/talk/push",
         hidden: false,
         meta: {
-          title: "发布说说",
+          title: "menu.talkPush",
           icon:'icon-wenzhangliebiaoxiangqing'
         },
         component: () => import("@/views/talk/push.vue"),
@@ -130,13 +130,13 @@ export const routes = [
   },
   {
         meta: {
-      title: "相册",
+      title: "menu.photoAlbum",
       icon:'icon-gerenzhongxin'
     },
     hidden: false,
     path: "/photo",
     meta: {
-      title: "相册",
+      title: "menu.photoAlbum",
       icon: "icon-xiangceliebiao"
     },
     redirect: "/photo/photoAlbum",
@@ -146,7 +146,7 @@ export const routes = [
         name: "photoAlbum",
         component: () => import("@/views/photo/photoAlbum.vue"),
         meta: {
-          title: "相册管理"
+          title: "photo.albumTitle"
         }
       },
       {
@@ -154,7 +154,7 @@ export const routes = [
         name: "photoList",
         component: () => import("@/views/photo/photoList.vue"),
         meta: {
-          title: "照片列表"
+          title: "photo.photoList"
         }
       }
     ]
@@ -162,7 +162,7 @@ export const routes = [
    {
       path: "/site",
     meta: {
-      title: "网站管理",
+      title: "menu.site",
       icon:'icon-wenzhang'
     },
     hidden: false,
@@ -173,7 +173,7 @@ export const routes = [
         path: "/site/siteManagement",
         hidden: false,
         meta: {
-          title: "网站信息管理",
+          title: "menu.siteManagement",
           icon:'icon-wenzhangliebiaoxiangqing'
         },
         component: () => import("@/views/site/siteManagement.vue"),
@@ -193,7 +193,7 @@ export const routes = [
           path: "/site/messageManagement",
         hidden: false,
         meta: {
-          title: "留言管理管理",
+          title: "menu.messageManagement",
           icon:'icon-wenzhangliebiaoxiangqing'
         },
         component: () => import("@/views/site/messageManagement.vue"),
@@ -217,7 +217,7 @@ export const routes = [
     path: "/login",
     name: "login",
     meta: {
-      title: "登录",
+      title: "login.title",
     },
 
     component: () => import("@/views/login/Login.vue"),

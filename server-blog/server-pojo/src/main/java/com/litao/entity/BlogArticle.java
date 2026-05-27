@@ -47,7 +47,7 @@ public class BlogArticle {
 
     @TableField("update_time")
     private Date updateTime;
-
+    //访问次数
     @TableField("view_times")
     private Integer viewTimes;
 
@@ -62,4 +62,5 @@ public class BlogArticle {
 
     @TableField("article_order")
     private Integer articleOrder;
+
 }

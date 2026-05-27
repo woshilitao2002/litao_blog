@@ -1,7 +1,6 @@
 <template>
-      <HeaderHome />
+  <HeaderHome />
   <div class="home_center_box">
-
     <el-row :gutter="[16, 16]">
       <!-- 左侧文章列表 -->
       <el-col :xs="24" :sm="18">
@@ -36,16 +35,14 @@
         </template>
 
         <div class="pagination-container">
-                <el-pagination
-          v-model:current-page="params.pageNum"
-          v-model:page-size="params.pageSize"
-
-          layout=" prev, pager, next"
-          :total="totalArticles"
-
-          @current-change="change"
-          background
-        ></el-pagination>
+          <el-pagination
+            v-model:current-page="params.pageNum"
+            v-model:page-size="params.pageSize"
+            layout=" prev, pager, next"
+            :total="totalArticles"
+            @current-change="change"
+            background
+          ></el-pagination>
         </div>
       </el-col>
 
@@ -53,7 +50,6 @@
       <el-col :xs="24" :sm="6">
         <!-- 右侧边栏骨架屏，快速显示，不阻塞LCP -->
         <SidebarSkeleton v-if="!isSidebarLoaded" />
-
 
         <!-- 右侧边栏实际内容，延迟加载以优化LCP -->
         <template v-else>
@@ -79,7 +75,7 @@
                 <span class="text">{{ blogConfig.blogName }}</span>
               </div>
               <div class="info-text">{{ blogConfig.personalTagline }}</div>
-              <div class="common-menu">
+              <!-- <div class="common-menu">
                 <ul class="common-menu-list">
                   <li>
                     <p>文章</p>
@@ -94,7 +90,7 @@
                     <p>111</p>
                   </li>
                 </ul>
-              </div>
+              </div> -->
               <div class="git-ee">
                 <span
                   class="button-animated git-ee__item"
@@ -170,22 +166,21 @@
               </div>
               <div>
                 <div class="card-image demo-image__preview">
-      <el-image
-        style="width: 100px; height: 100px"
-        :src="qqImageUrl"
-        :zoom-rate="1.2"
-        :max-scale="7"
-        :min-scale="0.2"
-        :preview-src-list="qqPreviewList"
-        preview-teleported
-        show-progress
-        :initial-index="4"
-        fit="cover"
-      />
+                  <el-image
+                    style="width: 100px; height: 100px"
+                    :src="qqImageUrl"
+                    :zoom-rate="1.2"
+                    :max-scale="7"
+                    :min-scale="0.2"
+                    :preview-src-list="qqPreviewList"
+                    preview-teleported
+                    show-progress
+                    :initial-index="4"
+                    fit="cover"
+                  />
                 </div>
-              </div>
-            </el-card></el-col
-          >
+              </div> </el-card
+          ></el-col>
           <el-col
             ><el-card>
               <div class="card-title">
@@ -212,15 +207,21 @@
               <div class="site-stats-wrap">
                 <div class="site-stat-item">
                   <span class="site-stat-label">文章数目</span>
-                  <span class="site-stat-value">{{ siteStats.articleCount }}</span>
+                  <span class="site-stat-value">{{
+                    siteStats.articleCount
+                  }}</span>
                 </div>
                 <div class="site-stat-item">
                   <span class="site-stat-label">运行时间</span>
-                  <span class="site-stat-value">{{ siteStats.runningDays }} 天</span>
+                  <span class="site-stat-value"
+                    >{{ siteStats.runningDays }} 天</span
+                  >
                 </div>
                 <div class="site-stat-item">
                   <span class="site-stat-label">访问次数</span>
-                  <span class="site-stat-value">{{ siteStats.visitCountW }} 人</span>
+                  <span class="site-stat-value"
+                    >{{ siteStats.visitCountW }} 人</span
+                  >
                 </div>
               </div>
             </el-card></el-col
@@ -228,12 +229,11 @@
         </template>
       </el-col>
     </el-row>
-
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, getCurrentInstance, computed } from "vue";
+import { ref, onMounted, getCurrentInstance, computed,onBeforeUnmount } from "vue";
 import { View } from "@element-plus/icons-vue";
 import HeaderHome from "../../components/HeaderHome/index.vue";
 import skeletonDefalut from "./component/skeletonDefault/index.vue";
@@ -243,14 +243,14 @@ import { articleApi } from "../../api/articleApi";
 import { categoryApi } from "../../api/categoryApi";
 import { tagApi } from "../../api/tagApi";
 import { blogInfo, getSiteStats } from "../../api/blogInfo";
-import {useBlogStore} from '../../stores/blog'
-import {useRouter} from 'vue-router'
-const store=useBlogStore()
-const router=useRouter()
+import { useBlogStore } from "../../stores/blog";
+import { useRouter } from "vue-router";
+const store = useBlogStore();
+const router = useRouter();
 const visible = ref(false);
 const loading = ref(true);
 const showPreview = ref(true);
-const isSidebarLoaded = ref(false);  // 控制右侧边栏是否加载
+const isSidebarLoaded = ref(false); // 控制右侧边栏是否加载
 
 // 文章列表数据
 const articleList = ref([]);
@@ -267,10 +267,10 @@ const totalArticles = ref(0);
 // 分类和标签数据
 const categoryList = ref([]);
 const tagList = ref([]);
-const params=ref({
-  PageNum:1,
-  pageSize:5,
-})
+const params = ref({
+  PageNum: 1,
+  pageSize: 5,
+});
 const { proxy } = getCurrentInstance();
 const qqImageUrl = computed(() => {
   if (!blogConfig.value.qq) {
@@ -334,7 +334,7 @@ const getBlogInfo = async () => {
   const res = await blogInfo();
   console.log(res.data, "博客信息");
   blogConfig.value = res.data;
-  store.setBlogConfig(res.data)
+  store.setBlogConfig(res.data);
 };
 const locations = (giteeUrl) => {
   if (!giteeUrl) {
@@ -346,10 +346,12 @@ const fetchSiteStats = async () => {
   try {
     const res = await getSiteStats();
     if (res && res.data) {
-
       siteStats.value = {
         articleCount: res.data.articleCount ?? 0,
-        runningDays: proxy.daysExact(proxy.dateFormatYmd(blogConfig.value.createTime, "YYYY-MM-DD")) ?? 0,
+        runningDays:
+          proxy.daysExact(
+            proxy.dateFormatYmd(blogConfig.value.createTime, "YYYY-MM-DD")
+          ) ?? 0,
         visitCountW: res.data.visitCountW ?? 0,
       };
     }
@@ -362,42 +364,37 @@ const fetchSiteStats = async () => {
     console.error("获取网站统计失败:", error);
   }
 };
-const toTag=(tag)=>{
-
-router.push({
-  path:'/articleList',
-  query:{
-    id:tag.id,
-    type:'tag',
-    name:tag.tagName
-  }
-})
-}
-const change=(evt)=>{
-
-
-  params.value.PageNum=evt
-  getArticleList()
-}
-// 页面加载时获取数据
+const toTag = (tag) => {
+  router.push({
+    path: "/articleList",
+    query: {
+tagId: tag.id, tagName: tag.tagName, type:'tag'
+    },
+  });
+};
+const change = (evt) => {
+  params.value.PageNum = evt;
+  getArticleList();
+};
 onMounted(async () => {
-  console.log("主页");
 
-  // 关键数据并行加载（影响FCP）- 使用Promise.all并行执行
-  await Promise.all([
-    getArticleList(),
-    getBlogInfo()
-  ]);
+  console.log("主页生命周期");
 
-  // 关键数据加载完成后，再加载右侧边栏（提升LCP）
+
+  await Promise.all([getArticleList(), getBlogInfo()]);
+
+
   isSidebarLoaded.value = true;
 
-  // 非关键数据延后加载（不影响首屏显示）
   setTimeout(() => {
     getTag();
     fetchSiteStats();
   }, 500);
 });
+onBeforeUnmount(()=>{
+  console.log("主页销毁");
+
+})
 </script>
 
 <style scoped lang="scss">

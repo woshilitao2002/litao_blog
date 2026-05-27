@@ -5,6 +5,13 @@
   position: absolute;
   right: 5%;
   top: 15px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+ .el-dropdown{
+  cursor: pointer;
+  margin-top: 5px;
+ }
 }
 .login {
   height: 100%;

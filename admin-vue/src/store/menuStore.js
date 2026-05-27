@@ -4,7 +4,7 @@ const menuStore=defineStore('menu',()=>{
   const tabList=ref([{
     path:'/home',
     meta:{
-      title:"首页"
+      title:"menu.home"
     }
   }  ])
   //添加
@@ -19,7 +19,35 @@ const menuStore=defineStore('menu',()=>{
   const removeTab=(tab)=>{
       tabList.value=tab
   }
-  return {tabList, addTab,removeTab}
+  // 初始化时修复缓存的旧数据
+  const initTabList=()=>{
+    const titleMap={
+      '首页':'menu.home',
+      '路由背景':'menu.route',
+      '用户管理':'menu.user',
+      '个人中心':'menu.center',
+      '相册管理':'photo.albumTitle',
+      '相册':'menu.photoAlbum',
+      '文章':'menu.article',
+      '文章列表':'menu.articleList',
+      '新增文章':'menu.articleAdd',
+      '标签管理':'menu.labelManagement',
+      '分类管理':'menu.sortManagement',
+      '说说':'menu.talk',
+      '说说列表':'menu.talkList',
+      '发布说说':'menu.talkPush',
+      '网站管理':'menu.site',
+      '网站信息管理':'menu.siteManagement',
+      '留言管理':'menu.messageManagement',
+      '留言管理管理':'menu.messageManagement'
+    }
+    tabList.value.forEach(item=>{
+      if(titleMap[item.meta.title]){
+        item.meta.title=titleMap[item.meta.title]
+      }
+    })
+  }
+  return {tabList, addTab,removeTab,initTabList}
 },{
         persist:true
 })

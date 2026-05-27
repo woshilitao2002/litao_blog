@@ -1,7 +1,6 @@
 package com.litao.service.impl;
 
-import com.litao.config.RedisConfig;
-import com.litao.constant.IpConstant;
+import com.litao.constant.RedisConstant;
 import com.litao.mapper.BlogInfoMapper;
 import com.litao.service.VisitCountService;
 import com.litao.utils.RedisUtils;
@@ -24,7 +23,7 @@ public class VisitCountServiceImpl implements VisitCountService {
     private static final long IP_VISIT_EXPIRE_SECONDS = 24 * 60 * 60;
     @Override
     public boolean recordVisit(String ip) {
-        String ipKey= IpConstant.IP_KEY+ip;
+        String ipKey= RedisConstant.IP_KEY+ip;
         // 判断 IP 是否已访问过,如果以及访问返回true
        if(Boolean.TRUE.equals(redisUtils.exists(ipKey))){
            return false;

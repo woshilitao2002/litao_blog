@@ -1,7 +1,7 @@
 <template>
   <el-breadcrumb separator="/">
     <el-breadcrumb-item v-for="(item,index) in tabs" :key="item.path">
-   <span :class="item.path==='/home'?'active':''" @click="to(item,index)"> {{ item.meta.title }}</span>
+   <span :class="item.path==='/home'?'active':''" @click="to(item,index)"> {{ $t(item.meta.title) }}</span>
 
     </el-breadcrumb-item>
 
@@ -22,7 +22,7 @@ const first=matched[0]
 // 判断是否为首页
 if(first.path!=="/home")
 {
-  matched = [{ path: '/home', meta: { title: '首页' } }].concat(matched)
+  matched = [{ path: '/home', meta: { title: 'menu.home' } }].concat(matched)
 }
 
 tabs.value=matched

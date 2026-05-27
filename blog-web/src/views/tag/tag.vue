@@ -15,7 +15,7 @@
           v-for="tag in tags"
           :key="tag.id"
           :style="{ fontSize: `${getTagSize(tag.articleCount)}rem` }"
-          @click="navigateToTag(tag.id)"
+          @click="navigateToTag(tag)"
         >
           {{ tag.tagName }}
           <span class="tag-count">{{ tag.articleCount || 0 }}</span>
@@ -70,8 +70,8 @@ const fetchTags = async () => {
 };
 
 // 跳转到标签文章列表
-const navigateToTag = (tagId) => {
-  router.push({ name: 'ArticleList', query: { tagId } });
+const navigateToTag = (tag) => {
+  router.push({ name: 'ArticleList', query: { tagId: tag.id, tagName: tag.tagName, type:'tag' } });
 };
 
 // 组件挂载时获取标签列表

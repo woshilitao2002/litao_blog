@@ -86,7 +86,6 @@ http.interceptors.response.use(response => {
   if (response) {
     // 401：未授权，直接跳转到登录页
     if (response.status === 401) {
-      console.log("用户登录信息过期");
       removeToken();
       removeRefreshToken();
       userStore().setUserInfo(null);

@@ -1,8 +1,6 @@
 import http from '@/utils/request'
 //文章背景图上传
 export const uploadImage=(formData)=>{
-console.log(formData.get("file"),"上传接口");
-
 return http({
   url:'/articles/upload',
   method:'post',

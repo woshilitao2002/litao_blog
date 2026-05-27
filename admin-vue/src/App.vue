@@ -1,22 +1,37 @@
 <script setup>
 import { ElConfigProvider } from 'element-plus'
 import zhCn from 'element-plus/es/locale/lang/zh-cn'
+import en from 'element-plus/es/locale/lang/en'
 import {watchThem} from './hook/isThem'
-import { onMounted, watch } from 'vue'
+import { onMounted, watch, computed } from 'vue'
 import themStore from '@/store/themStore'
-
+import useStore from '@/store/userStore'
+import {useI18n} from 'vue-i18n'
+import menuStore from '@/store/menuStore'
+const store2=useStore()
+const {locale} = useI18n()
 // 监听主题变化
 watchThem()
 
+// 计算 Element Plus 的 locale
+const elementPlusLocale = computed(() => {
+  return locale.value === 'zh' ? zhCn : en
+})
+
 // 初始化主题
 onMounted(() => {
-  console.log("挂载");
-
   const store = themStore()
   // 设置初始主题
   document.documentElement.setAttribute("theme", store.them || 'light')
   // 为HTML添加主题类名，方便全局样式控制
   document.documentElement.className = store.them === 'dark' ? 'dark-theme' : 'light-theme'
+
+  const lang=store2.language
+  locale.value=lang
+
+  // 初始化标签页列表，修复缓存的旧数据
+  const menu = menuStore()
+  menu.initTabList()
 })
 
 // 监听主题变化，更新HTML类名
@@ -26,7 +41,10 @@ watch(() => themStore().them, (newTheme) => {
 </script>
 
 <template>
-    <el-config-provider :locale="zhCn">
+    <el-config-provider     size="default" :locale="elementPlusLocale"    :z-index="3000"
+    :card="{
+      shadow: 'never'
+    }">
       <router-view v-slot="{ Component }">
         <transition name="fade">
           <component :is="Component" />

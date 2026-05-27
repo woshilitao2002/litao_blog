@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref } from 'vue'
+import { onMounted, ref,h,onBeforeUnmount,nextTick } from 'vue'
 import { getRoutesList } from './api/routes'
 import {addView} from './api/blogInfo'
 import { usePageHeaderStore } from '@/stores/pageHeader'
@@ -21,11 +21,24 @@ const loadConfig = () => {
   ConfigService.loadConfig()
 }
 const init = async () => {
-await  getRouteList()
-await  loadConfig()
-await  addView()
+  try {
+    await getRouteList()
+    await loadConfig()
+    await addView()
+  } catch (e) {
+    console.error('初始化出错:', e)
+  }
+  // open()
 }
+const open=()=>{
+  console.log("aap下显示弹");
 
+    ElNotification({
+    title: 'App',
+    dangerouslyUseHTMLString: true,
+    message: '<strong>This is <i>HTML</i> string</strong>',
+  })
+}
 
 
 onMounted(() => {
@@ -33,6 +46,7 @@ onMounted(() => {
 
   init()
 })
+
 </script>
 
 <template>

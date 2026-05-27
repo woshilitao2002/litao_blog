@@ -110,6 +110,7 @@ const prop = defineProps({
     default: undefined
   }
 })
+console.log("头部111",prop);
 
 const route = useRoute();
 const pageHeaderStore = usePageHeaderStore();

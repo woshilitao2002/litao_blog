@@ -1,9 +1,12 @@
 <template>
-  <div class="skeletonDefault" :style="{
-    'display': 'flex',
-    'gap': '20px',
-    'flex-direction': index % 2 === 0 ? 'row' : 'row-reverse'
-  }">
+  <div
+    class="skeletonDefault"
+    :style="{
+      display: 'flex',
+      gap: '20px',
+      'flex-direction': index % 2 === 0 ? 'row' : 'row-reverse',
+    }"
+  >
     <!-- 左侧图片 - 首张图片使用优先加载（LCP优化） -->
     <div class="left" @click="openRouter">
       <!-- 第一篇文章的封面图：高优先级加载，不懒加载 -->
@@ -30,80 +33,115 @@
     </div>
     <!-- 右侧内容 -->
     <div class="right">
-      <h2 :title="data.blogArticle.articleTitle">{{ data.blogArticle.articleTitle }}</h2>
+      <h2 :title="data.blogArticle.articleTitle">
+        {{ data.blogArticle.articleTitle }}
+      </h2>
 
       <p class="article-description">
         <span v-if="data.blogArticle.isTop === 1">
           <i class="iconfont icon-zhiding-yizhiding"></i> 置顶
         </span>
-        <span v-if="data.blogArticle.isTop === 1" class="article-meta__separator"></span>
-        <span><i class="iconfont icon-shijian1"></i> 发表于 {{ dateFormatYmd(data.blogArticle.createTime, 'YYYY-MM-DD HH:mm:ss') }}</span>
-        <span style="padding-left: 5px;"><i class="iconfont icon-shijian"></i> 更新于 {{ dateFormatYmd(data.blogArticle.updateTime, 'YYYY-MM-DD HH:mm:ss') }}</span>
+        <span
+          v-if="data.blogArticle.isTop === 1"
+          class="article-meta__separator"
+        ></span>
+        <span
+          ><i class="iconfont icon-shijian1"></i> 发表于
+          {{
+            dateFormatYmd(data.blogArticle.createTime, "YYYY-MM-DD HH:mm:ss")
+          }}</span
+        >
+        <span style="padding-left: 5px"
+          ><i class="iconfont icon-shijian"></i> 更新于
+          {{
+            dateFormatYmd(data.blogArticle.updateTime, "YYYY-MM-DD HH:mm:ss")
+          }}</span
+        >
         <span class="article-meta__separator"></span>
-        <span><i class="iconfont icon-fenlei1"></i> {{ data.categoryName }}</span>
+        <span
+          ><i class="iconfont icon-fenlei1"></i> {{ data.categoryName }}</span
+        >
         <span class="article-meta__separator"></span>
-        <span><i class="iconfont icon-biaoqian_o"></i> {{ data.tagNameList.join('、') }}</span>
+        <span
+          ><i class="iconfont icon-biaoqian_o"></i>
+          {{ data.tagNameList.join("、") }}</span
+        >
         <span class="article-meta__separator"></span>
         <!-- 点赞数 -->
-        <span><i class="iconfont icon-icon"></i> <NumberRoll :number="data.likeCount || 0" /></span>
+        <span
+          ><i class="iconfont icon-icon"></i>
+          <NumberRoll :number="data.likeCount || 0"
+        /></span>
         <span class="article-meta__separator"></span>
         <!-- 浏览数 -->
-        <span><i class="iconfont icon-liulan"></i> {{ data.blogArticle.viewTimes ? data.blogArticle.viewTimes : '0' }}</span>
+        <span
+          ><i class="iconfont icon-liulan"></i>
+          {{
+            data.blogArticle.viewTimes ? data.blogArticle.viewTimes : "0"
+          }}</span
+        >
       </p>
-      <p class="article-meta">{{ data.blogArticle.articleDescription }}</p>
+      <el-popover
+        :content="data.blogArticle.articleDescription"
+        placement="top"
+      >
+        <template #reference>
+          <span>{{ data.blogArticle.articleDescription }}</span>
+        </template>
+      </el-popover>
     </div>
   </div>
 </template>
 
 <script setup>
-import { useRouter } from 'vue-router'
-import { computed } from 'vue'
-import NumberRoll from '../NumberRoll.vue'
+import { useRouter } from "vue-router";
+import { computed } from "vue";
+import NumberRoll from "../NumberRoll.vue";
 
 const props = defineProps({
   index: {
     type: Number,
-    required: true
+    required: true,
   },
   data: {
     type: Object,
-    required: true
-  }
-})
+    required: true,
+  },
+});
 
-const router = useRouter()
+const router = useRouter();
 
 // 判断是否是第一篇文章（用于LCP优化）
-const isFirstArticle = computed(() => props.index === 0)
+const isFirstArticle = computed(() => props.index === 0);
 
 // 获取全局方法
 const getMinioResourceUrl = (path) => {
-  const urlConfig = window.__VUE_APP_CONFIG__?.urlConfig || null
-  if (!urlConfig && typeof window !== 'undefined') {
+  const urlConfig = window.__VUE_APP_CONFIG__?.urlConfig || null;
+  if (!urlConfig && typeof window !== "undefined") {
     // fallback: 直接拼接
-    return (import.meta.env.VITE_MINIO_URL || '') + path
+    return (import.meta.env.VITE_MINIO_URL || "") + path;
   }
-  return path ? `${(urlConfig?._minioUrl || '')}${path}` : ''
-}
+  return path ? `${urlConfig?._minioUrl || ""}${path}` : "";
+};
 
 // 从 proxy 获取 dateFormatYmd（组件内可能没有直接访问权限，通过 globalProperties）
 const dateFormatYmd = (data, format) => {
   try {
-    const dayjs = require('dayjs')
-    return dayjs(data).format(format)
+    const dayjs = require("dayjs");
+    return dayjs(data).format(format);
   } catch {
-    return new Date(data).toLocaleString()
+    return new Date(data).toLocaleString();
   }
-}
+};
 
 const openRouter = () => {
   router.push({
-    path: '/article',
+    path: "/article",
     query: {
-      id: props.data.blogArticle.id
-    }
-  })
-}
+      id: props.data.blogArticle.id,
+    },
+  });
+};
 </script>
 
 <style lang="scss" scoped>
@@ -147,7 +185,8 @@ const openRouter = () => {
   gap: 10px;
 }
 
-.article-info, .article-meta {
+.article-info,
+.article-meta {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -158,7 +197,7 @@ const openRouter = () => {
 .article-info el-icon,
 .article-meta el-icon {
   margin-right: 4px;
-  color: #999;
+  color: #aeaeae;
 }
 
 .article-description {
@@ -167,7 +206,7 @@ const openRouter = () => {
   margin: 0;
 
   .icon-zhiding-yizhiding {
-    color: rgb(210, 138, 37);
+    color: rgb(230, 80, 16);
   }
 }
 

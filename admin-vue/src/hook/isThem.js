@@ -4,7 +4,6 @@ import themStore from '@/store/themStore'
 export const watchThem=()=>{
   const store=themStore()
   watch(()=>store.them,(newTheme)=>{
-    console.log("主题切换为:", newTheme);
     
     // 设置HTML主题属性
     document.documentElement.setAttribute("theme", newTheme || 'light')

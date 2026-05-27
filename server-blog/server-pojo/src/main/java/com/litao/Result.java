@@ -21,6 +21,7 @@ public class Result extends HashMap<String,Object> {
         }
     }
 
+
     public static Result sccuess(){
         return new Result(HttpStatus.SUCCESS,"操作成功",null);
     }
@@ -61,6 +62,10 @@ public class Result extends HashMap<String,Object> {
     public Result put(String key, Object value) {
         super.put(key, value);
         return this;
+    }
+    public static Result put2(String key, Object value)
+    {
+        return new Result().put(key,value);
     }
 
 }

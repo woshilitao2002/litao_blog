@@ -3,17 +3,17 @@
       <!-- 搜索区域 -->
       <div class="search-area">
         <el-form :model="form" :inline="true" size="default">
-          <el-form-item label="文章标题:">
+          <el-form-item :label="t('article.articleTitle') + ':'">
             <el-input
               v-model="form.articleTitle"
-              placeholder="搜索文章标题"
+              :placeholder="t('article.searchTitle')"
               style="width: 260px;"
               :prefix-icon="Search"
               clearable
             ></el-input>
           </el-form-item>
-           <el-form-item label="文章分类:">
-            <el-select v-model="form.categoryId" placeholder="选择分类" style="width: 160px;" clearable>
+           <el-form-item :label="t('article.articleCategory') + ':'">
+            <el-select v-model="form.categoryId" :placeholder="t('article.selectCategory')" style="width: 160px;" clearable>
 
               <el-option v-for="item in categoryList" :key="item.id" :label="item.categoryName" :value="item.id">
 
@@ -22,16 +22,16 @@
           </el-form-item>
 
 
-              <el-form-item label="是否顶置:">
-            <el-select v-model="form.isTop" placeholder="是否顶置" style="width: 140px;" clearable>
-              <el-option label="顶置" value="1"></el-option>
-              <el-option label="取消顶置" value="2"></el-option>
+              <el-form-item :label="t('article.isTop') + ':'">
+            <el-select v-model="form.isTop" :placeholder="t('article.isTop')" style="width: 140px;" clearable>
+              <el-option :label="t('article.top')" value="1"></el-option>
+              <el-option :label="t('article.cancelTop')" value="2"></el-option>
 
             </el-select>
           </el-form-item>
           <el-form-item>
-            <el-button @click="search" type="primary">搜索</el-button>
-            <el-button @click="resetSearch" :icon="Refresh">重置</el-button>
+            <el-button @click="search" type="primary">{{ t('btn.search') }}</el-button>
+            <el-button @click="resetSearch" :icon="Refresh">{{ t('btn.reset') }}</el-button>
           </el-form-item>
         </el-form>
       </div>
@@ -46,7 +46,7 @@
             :icon="Delete"
             @click="batchDelete"
           >
-            批量删除 ({{ selectedRows.length }})
+            {{ t('btn.batchDelete') }} ({{ selectedRows.length }})
           </el-button>
         </div>
 
@@ -55,7 +55,7 @@
       <!-- 文章列表表格 -->
       <div class="table-container">
         <el-tabs v-model="activeName" class="demo-tabs" @tab-click="handleClick">
-    <el-tab-pane label="所有文章" :name="0">
+    <el-tab-pane :label="t('article.allArticles')" :name="0">
       <article-list-all
         :table-data="tableData"
         :loading="loading"
@@ -67,7 +67,7 @@
         @top-change="handleTopChange"
       />
     </el-tab-pane>
-    <el-tab-pane label="公开文章" :name="1">
+    <el-tab-pane :label="t('article.publicArticles')" :name="1">
       <article-list-all
         :table-data="tableData"
         :loading="loading"
@@ -79,7 +79,7 @@
         @top-change="handleTopChange"
       />
     </el-tab-pane>
-    <el-tab-pane label="私密文章" :name="2">
+    <el-tab-pane :label="t('article.privateArticles')" :name="2">
       <article-list-all
         :table-data="tableData"
         :loading="loading"
@@ -91,7 +91,7 @@
         @top-change="handleTopChange"
       />
     </el-tab-pane>
-    <el-tab-pane label="草稿箱" :name="3">
+    <el-tab-pane :label="t('article.draft')" :name="3">
       <article-list-all
         :table-data="tableData"
         :loading="loading"
@@ -134,7 +134,9 @@ import { getCategoryDict } from '@/api/ArticleCategory';
 import { getTagDictionary } from '@/api/ArticleTag';
 import { getArticleList, deleteArticle, updateArticleTop } from '@/api/article';
 import { getMinioUrl } from '@/utils/resourceUtils';
+import { useI18n } from 'vue-i18n';
 
+const { t } = useI18n();
 const router = useRouter();
 const minioUrl = getMinioUrl();
 // 数据加载状态
@@ -239,21 +241,20 @@ const update = (row) => {
 // 删除文章
 const handleDelete = (row) => {
   ElMessageBox.confirm(
-    `确定要删除文章「${row.articleTitle}」吗？`,
-    '删除确认',
+    `${t('article.deleteConfirm')}「${row.articleTitle}」？`,
+    t('article.deleteConfirmTitle'),
     {
-      confirmButtonText: '确定',
-      cancelButtonText: '取消',
+      confirmButtonText: t('btn.confirmDelete'),
+      cancelButtonText: t('btn.cancel'),
       type: 'warning'
     }
   ).then(async () => {
     try {
       await deleteArticle(row.id);
-      ElMessage.success('删除成功');
+      ElMessage.success(t('prompt.deleteSuccess'));
       getList();
     } catch (error) {
-      console.error('删除失败:', error);
-      ElMessage.error('删除失败');
+      ElMessage.error(t('prompt.deleteFailed'));
     }
   }).catch(() => {
     // 用户取消删除
@@ -269,11 +270,10 @@ const handleTopChange = async (row) => {
       id: row.id,
       isTop: row.isTop
     });
-    ElMessage.success('更新成功');
+    ElMessage.success(t('prompt.updateSuccess'));
   } catch (error) {
-    console.error('更新置顶状态失败:', error);
     row.isTop = row.isTop === '1' ? '2' : '1'; // 回滚状态
-    ElMessage.error('更新失败');
+    ElMessage.error(t('prompt.updateFailed'));
   }
 };
 
@@ -284,16 +284,13 @@ onMounted( () => {
 getList();
   Promise.all([getCategoryDict(), getTagDictionary()])
     .then(([categoryResponse,tagResponse]) => {
-      // console.log("分类接口返回数据",categoryList);
-      // console.log("标签接口返回数据",tagList);
-
       // 假设接口返回的数据结构是 {data: [...]}
       categoryList.value = categoryResponse.data || [];
       tagList.value = tagResponse.data || [];
 
     })
     .catch(error => {
-      ElMessage.error('获取分类和标签数据失败');
+      ElMessage.error(t('prompt.getListFailed'));
     });
 });
 </script>

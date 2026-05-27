@@ -3,6 +3,7 @@ import { getToken } from "@/utils/Cookie";
 import userStore from "@/store/userStore";
 import NProgress from "nprogress";
 import "nprogress/nprogress.css";
+import i18n from "@/utils/i18n";
 NProgress.configure({ showSpinner: false });
 //前端白名单路由
 const whiteList = ["/login"];
@@ -15,8 +16,6 @@ router.beforeEach((to, from, next) => {
     } else {
       //判断当前用户信息是否存在
       if (store.userInfo === "") {
-        console.log("获取用户信息");
-
         store.getInfos().then(() => {
           next();
         });
@@ -37,13 +36,11 @@ router.beforeEach((to, from, next) => {
 });
 router.afterEach((to) => {
   NProgress.done();
-  console.log(to,"2");
   if(to.meta.title){
-
-document.title=to.meta.title+"-"+document.title;
+    const { t } = i18n.global;
+    document.title = t(to.meta.title) + "-" + document.title;
   }
   else{
-document.title=document.title;
-
+    document.title = document.title;
   }
 });

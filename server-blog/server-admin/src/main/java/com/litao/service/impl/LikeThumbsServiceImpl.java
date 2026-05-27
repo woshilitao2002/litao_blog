@@ -1,9 +1,12 @@
 package com.litao.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.litao.entity.BlogArticle;
 import com.litao.entity.LikeThumbs;
 import com.litao.mapper.LikeThumbsMapper;
+import com.litao.service.ArticleService;
 import com.litao.service.LikeThumbsService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -21,6 +24,8 @@ public class LikeThumbsServiceImpl extends ServiceImpl<LikeThumbsMapper, LikeThu
     
     @Autowired
     private LikeThumbsMapper likeThumbsMapper;
+    @Autowired
+    private ArticleService articleService;
     
     /**
      * 点赞或取消点赞
@@ -59,6 +64,13 @@ public class LikeThumbsServiceImpl extends ServiceImpl<LikeThumbsMapper, LikeThu
         
         // 获取最新点赞数量
         Integer likeCount = getLikeCount(type, forId);
+        
+        // 如果是文章(type=1)，同步更新文章表的thumbs_up_times字段
+        if (type != null && type == 1 && forId != null) {
+            UpdateWrapper<BlogArticle> updateWrapper = new UpdateWrapper<>();
+            updateWrapper.eq("id", forId).set("thumbs_up_times", likeCount);
+            articleService.update(updateWrapper);
+        }
         
         result.put("isLiked", isLiked);
         result.put("likeCount", likeCount);

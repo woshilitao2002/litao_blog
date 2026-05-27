@@ -1,5 +1,7 @@
 <template>
-  留言管理
+  <div class="message-management">
+    留言管理
+  </div>
 </template>
 
 <script>

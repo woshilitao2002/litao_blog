@@ -7,10 +7,9 @@ export const vRole={
       if(binding.value.indexOf(store.userInfo.role)===-1)
       {
 
-        console.log("删除节点");
-
       el.remove()
       }
+
 
   }
 }

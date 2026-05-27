@@ -28,7 +28,7 @@ export const addUserList=(data)=>{
 }
 
 // api/user.js
-export const userInfoUpdate = (data) => {
+export const userInfoUpdate = (data, onProgress) => {
   // 创建 FormData 对象
   const formData = new FormData();
   formData.append('id', data.id);
@@ -49,7 +49,8 @@ export const userInfoUpdate = (data) => {
     data: formData,  // 使用 data
     headers: {
       'Content-Type': 'multipart/form-data'  // 重要：设置正确的 Content-Type
-    }
+    },
+    onUploadProgress: onProgress  // 上传进度回调
   });
 }
 //根据id修改用户

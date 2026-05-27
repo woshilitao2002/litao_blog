@@ -171,7 +171,6 @@ const beforeAvatarUpload = (rawFile) => {
 
 const handleAvatarChange = (file) => {
   if (beforeAvatarUpload(file.raw)) {
-    console.log("上传", file);
     imageUrl.value = URL.createObjectURL(file.raw);
     form.value.cover = file;
   }
@@ -185,7 +184,6 @@ const editorChange = (data) => {
 };
 
 const handleChange = (value) => {
-  console.log(value);
 }
 
 const submitForm = () => {
@@ -228,7 +226,6 @@ const onSub = async () => {
 
           // 发送更新文章请求
           const articleRes = await updateArticle(finalArticle);
-          console.log(articleRes);
 
           // 显示提交成功提示
           ElMessage.success('文章修改成功！');
@@ -237,7 +234,6 @@ const onSub = async () => {
           dialogVisible.value = false;
 
         } catch (error) {
-          console.error('修改文章失败:', error);
           ElMessage.error('修改文章失败，请稍后重试！');
         } finally {
           // 无论成功失败，都要重置提交状态
@@ -249,11 +245,10 @@ const onSub = async () => {
       }
     });
   } catch (error) {
-    // 捕获外部可能的错误
-    console.error('提交处理异常:', error);
-    ElMessage.error('操作异常，请稍后重试！');
-    isSubmitting.value = false;
-  }
+      // 捕获外部可能的错误
+      ElMessage.error('操作异常，请稍后重试！');
+      isSubmitting.value = false;
+    }
 };
 
 // 加载文章详情
@@ -289,9 +284,8 @@ const loadArticleDetail = async (id) => {
       ElMessage.error('获取文章详情失败');
     }
   } catch (error) {
-    console.error('获取文章详情失败:', error);
-    ElMessage.error('获取文章详情失败，请稍后重试！');
-  }
+      ElMessage.error('获取文章详情失败，请稍后重试！');
+    }
 };
 
 const arrangeArticle = (data) => {
@@ -338,7 +332,6 @@ const uploadCover = async () => {
 
     if (res.code === 200) {
       const { url } = res.data;
-      console.log("上传的文件", url);
       form.value.articleCover = url;
     } else {
       // 图片上传失败时抛出错误
@@ -356,8 +349,6 @@ onMounted(() => {
       // 假设接口返回的数据结构是 {data: [...]}
       categoryList.value = categoryResponse.data || [];
       tagList.value = tagResponse.data || [];
-      console.log('分类列表:', categoryList.value);
-      console.log('标签列表:', tagList.value);
       
       // 获取文章详情
       if (articleId.value) {
@@ -366,7 +357,6 @@ onMounted(() => {
     })
     .catch(error => {
       ElMessage.error('获取分类和标签数据失败');
-      console.error('请求失败:', error);
     });
 });
 </script>

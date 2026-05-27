@@ -12,7 +12,7 @@ import java.io.Serializable;
 @ToString
 @NoArgsConstructor
 @AllArgsConstructor
-public class LoginFormVo implements Serializable {
+public class LoginFormDto implements Serializable {
         @NotNull(message ="用户名不能为空" )
         private String username;
     @NotNull(message ="密码不能为空" )

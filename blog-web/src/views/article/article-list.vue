@@ -73,7 +73,7 @@ const router = useRouter();
 const articles = ref([]);
 const loading = ref(false);
 const total = ref(0);
-const pageTitle = ref(`${route.query.type==="tag"?"标签":"分类"} - ${route.query.name}`)
+const pageTitle = ref(`${route.query.type==="tag"?"标签":"分类"} - ${route.query.type==="tag"?route.query.tagName:route.query.type}`)
 const page=reactive({
   pageNum:1,
   pageSize:5,
@@ -103,13 +103,18 @@ const fetchArticles = async () => {
   loading.value=true
 if(route.query.type==='tag')
 {
-
+//根据标签id获取文章
+ const res=await articleApi.getArticleListByTagId(route.query.tagId,page)
+  console.log(res,"文章22222");
+articles.value=res.data.records
+total.value=res.data.total
+loading.value=false
 }else{
 
    const res= await articleApi.getArticleCategoryList(route.query.categoryId,page)
-   console.log(res.list,"文章111");
+   console.log(res,"文章111");
 
-   articles.value=res.list
+   articles.value=res.data
    total.value=res.total
 loading.value=false
 }
@@ -130,7 +135,7 @@ const change = async (e) => {
 
 
 onMounted(() => {
-  // fetchArticles();
+  fetchArticles();
 });
 </script>
 

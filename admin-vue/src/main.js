@@ -18,6 +18,8 @@ import Edit from '@/components/edit/index.vue'
 import {vRole} from '@/directive/roleDirective'
 import {dateFormatYmd} from '@/utils/dateUtils'
 import {msgSuccess} from '@/utils/Message'
+import ArtSvgIcon from '@/components/artsvgicon/ArtSvgIcon.vue'
+import i18n from '@/utils/i18n'
 import {getMinioUrl, getMinioResourceUrl, getDefaultAvatar, getDefaultImage} from '@/utils/resourceUtils'
 
 
@@ -36,8 +38,10 @@ app.directive('role',vRole)
 app.component('themSwitch',themSwitch)
 app.component('Dialog',Dialog)
 app.component('Edit',Edit)
-app.use(router)
+app.component('ArtSvgIcon',ArtSvgIcon)
 app.use(pinia)
+app.use(router)
+app.use(i18n) // 注册 i18n
 app.use(ElementPlus)
 app.use(Particles,{
   init: async (engine) => {

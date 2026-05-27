@@ -5,21 +5,21 @@
         ><el-card>
           <template #header>
             <div class="header">
-              <span>博客信息管理</span>
+              <span>{{ t('site.blogInfo') }}</span>
               <div style="display: flex; align-items: center">
                 <div v-if="types === 'site'">
-                  <el-button @click="edit('')">取消</el-button>
-                  <el-button type="danger" size="mini" @click="submitForm">
-                    保存
+                  <el-button @click="edit('')">{{ t('site.cancel') }}</el-button>
+                  <el-button type="danger" size="small" @click="submitForm">
+                    {{ t('site.save') }}
                   </el-button>
                 </div>
                 <el-button
                   v-else
                   type="primary"
-                  size="mini"
+                  size="small"
                   @click="edit('site')"
                 >
-                  编辑
+                  {{ t('site.edit') }}
                 </el-button>
               </div>
             </div>
@@ -52,7 +52,7 @@
                       :http-request="uploadBlogAvatar"
                     >
                       <el-icon v-if="!form.blogAvatar" class="avatar-icon"><Plus /></el-icon>
-                      <div v-if="!form.blogAvatar" class="upload-hint">点击上传头像</div>
+                      <div v-if="!form.blogAvatar" class="upload-hint">{{ t('site.uploadAvatar') }}</div>
                     </el-upload>
                   </div>
 
@@ -69,45 +69,45 @@
                   </el-upload>
                 </div>
               </el-form-item>
-              <el-form-item label="博客名称" prop="blogName">
+              <el-form-item :label="t('site.blogName')" prop="blogName">
                 <el-input
                   v-if="types === 'site'"
                   v-model="form.blogName"
-                  placeholder="请输入博客名称"
+                  :placeholder="t('site.inputBlogName')"
                 ></el-input>
-                <div v-else>{{ form.blogName || '暂未设置' }}</div>
+                <div v-else>{{ form.blogName || t('site.notSet') }}</div>
               </el-form-item>
-              <el-form-item label="个性标签">
+              <el-form-item :label="t('site.personalTagline')">
                 <el-input
                   v-if="types === 'site'"
                   v-model="form.personalTagline"
-                  placeholder="请输入个性标签"
+                  :placeholder="t('site.inputPersonalTagline')"
                 ></el-input>
-                <div v-else>{{ form.personalTagline || '暂未设置' }}</div>
+                <div v-else>{{ form.personalTagline || t('site.notSet') }}</div>
               </el-form-item>
-              <el-form-item label="码云">
+              <el-form-item :label="t('site.giteeUrl')">
                 <el-input
                   v-if="types === 'site'"
                   v-model="form.giteeUrl"
-                  placeholder="请输入码云地址"
+                  :placeholder="t('site.inputGiteeUrl')"
                 ></el-input>
-                <div v-else>{{ form.giteeUrl || '暂未设置' }}</div>
+                <div v-else>{{ form.giteeUrl || t('site.notSet') }}</div>
               </el-form-item>
-              <el-form-item label="B站">
+              <el-form-item :label="t('site.bilibiliUrl')">
                 <el-input
                   v-if="types === 'site'"
                   v-model="form.bilibiliUrl"
-                  placeholder="请输入B站地址"
+                  :placeholder="t('site.inputBilibiliUrl')"
                 ></el-input>
-                <div v-else>{{ form.bilibiliUrl || '暂未设置' }}</div>
+                <div v-else>{{ form.bilibiliUrl || t('site.notSet') }}</div>
               </el-form-item>
-              <el-form-item label="Github">
+              <el-form-item :label="t('site.githubUrl')">
                 <el-input
                   v-if="types === 'site'"
                   v-model="form.githubUrl"
-                  placeholder="请输入Github地址"
+                  :placeholder="t('site.inputGithubUrl')"
                 ></el-input>
-                <div v-else>{{ form.githubUrl || '暂未设置' }}</div>
+                <div v-else>{{ form.githubUrl || t('site.notSet') }}</div>
               </el-form-item>
             </el-form>
           </template>
@@ -116,7 +116,7 @@
       <el-col :xs="24" :sm="12"
         ><el-card>
           <el-form :model="form" v-role="['1']">
-            <el-form-item label="企鹅">
+            <el-form-item :label="t('site.qq')">
               <div class="contact-uploader" :style="{
                 backgroundImage: form.qq ? `url(${form.qq})` : 'none',
                 backgroundColor: !form.qq ? '#f5f7fa' : 'transparent'
@@ -133,11 +133,11 @@
                 </el-upload>
                 <div v-if="!form.qq" class="no-image-hint">
                   <el-icon class="upload-icon"><Plus /></el-icon>
-                  <span>点击上传企鹅号</span>
+                  <span>{{ t('site.uploadQq') }}</span>
                 </div>
               </div>
             </el-form-item>
-            <el-form-item label="微信">
+            <el-form-item :label="t('site.wechat')">
               <div class="contact-uploader" :style="{
                 backgroundImage: form.wechat ? `url(${form.wechat})` : 'none',
                 backgroundColor: !form.wechat ? '#f5f7fa' : 'transparent'
@@ -154,19 +154,19 @@
                 </el-upload>
                 <div v-if="!form.wechat" class="no-image-hint">
                   <el-icon class="upload-icon"><Plus /></el-icon>
-                  <span>点击上传微信号</span>
+                  <span>{{ t('site.uploadWechat') }}</span>
                 </div>
               </div>
             </el-form-item>
-            <el-form-item label="群组号">
+            <el-form-item :label="t('site.groupChat')">
               <el-input
                 v-if="types === 'site'"
                 v-model="form.groupChat"
-                placeholder="请输入群组号"
+                :placeholder="t('site.inputGroupChat')"
               ></el-input>
-              <div v-else>{{ form.groupChat || '暂未设置' }}</div>
+              <div v-else>{{ form.groupChat || t('site.notSet') }}</div>
             </el-form-item>
-            <el-form-item label="博客公告">
+            <el-form-item :label="t('site.blogAccount')">
               <el-input
                 v-if="types === 'site'"
                 v-model="form.blogAccount"
@@ -174,9 +174,9 @@
                 :rows="4"
                 :maxlength="255"
                 show-word-limit
-                placeholder="请输入博客公告"
+                :placeholder="t('site.inputBlogAccount')"
               ></el-input>
-              <div v-else>{{ form.blogAccount || '暂未设置' }}</div>
+              <div v-else>{{ form.blogAccount || t('site.notSet') }}</div>
             </el-form-item>
           </el-form>
         </el-card></el-col
@@ -192,6 +192,9 @@ import { ElMessage } from "element-plus";
 import { getBlogSiteInfo, updateBlogSiteInfo } from "@/api/blogSite";
 import { uploadFile } from "@/api/upload";
 import { getMinioResourceUrl } from "@/utils/resourceUtils";
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const form = ref({
   id: null,
@@ -231,7 +234,6 @@ const getBlogSite = async () => {
       }
     }
   } catch (error) {
-    console.error("获取博客信息失败:", error);
   }
 };
 
@@ -259,11 +261,10 @@ const submitForm = async () => {
     }
 
     await updateBlogSiteInfo(submitData);
-    ElMessage.success("保存成功");
+    ElMessage.success(t('site.saveSuccess'));
     types.value = "";
   } catch (error) {
-    console.error("保存失败:", error);
-    ElMessage.error("保存失败");
+    ElMessage.error(t('site.saveFailed'));
   }
 };
 
@@ -273,11 +274,11 @@ const beforeBlogAvatarUpload = (file) => {
   const isLt2M = file.size / 1024 / 1024 < 2;
 
   if (!isJpgOrPng) {
-    ElMessage.error('上传头像图片只能是 JPG/PNG 格式!');
+    ElMessage.error(t('site.uploadFormatError'));
     return false;
   }
   if (!isLt2M) {
-    ElMessage.error('上传头像图片大小不能超过 2MB!');
+    ElMessage.error(t('site.avatarSizeError'));
     return false;
   }
   return true;
@@ -295,11 +296,10 @@ const uploadBlogAvatar = async (options) => {
       const filePath = res.data?.filePath || res.filePath || res.data;
       // 拼接完整的MinIO地址
       form.value.blogAvatar = filePath.startsWith('http') ? filePath : getMinioResourceUrl(filePath);
-      ElMessage.success('头像上传成功');
+      ElMessage.success(t('site.avatarUploadSuccess'));
     }
   } catch (error) {
-    console.error('头像上传失败:', error);
-    ElMessage.error('头像上传失败');
+    ElMessage.error(t('site.saveFailed'));
   }
 };
 
@@ -309,11 +309,11 @@ const beforeAvatarBgUpload = (file) => {
   const isLt5M = file.size / 1024 / 1024 < 5;
 
   if (!isJpgOrPng) {
-    ElMessage.error('上传背景图片只能是 JPG/PNG 格式!');
+    ElMessage.error(t('site.uploadFormatError'));
     return false;
   }
   if (!isLt5M) {
-    ElMessage.error('上传背景图片大小不能超过 5MB!');
+    ElMessage.error(t('site.bgSizeError'));
     return false;
   }
   return true;
@@ -331,11 +331,10 @@ const uploadAvatarBg = async (options) => {
       const filePath = res.data?.filePath || res.filePath || res.data;
       // 拼接完整的MinIO地址
       form.value.avatarBg = filePath.startsWith('http') ? filePath : getMinioResourceUrl(filePath);
-      ElMessage.success('背景上传成功');
+      ElMessage.success(t('site.bgUploadSuccess'));
     }
   } catch (error) {
-    console.error('背景上传失败:', error);
-    ElMessage.error('背景上传失败');
+    ElMessage.error(t('site.saveFailed'));
   }
 };
 
@@ -345,11 +344,11 @@ const beforeQqUpload = (file) => {
   const isLt2M = file.size / 1024 / 1024 < 2;
 
   if (!isJpgOrPng) {
-    ElMessage.error('上传图片只能是 JPG/PNG 格式!');
+    ElMessage.error(t('site.uploadFormatError'));
     return false;
   }
   if (!isLt2M) {
-    ElMessage.error('上传图片大小不能超过 2MB!');
+    ElMessage.error(t('site.avatarSizeError'));
     return false;
   }
   return true;
@@ -365,11 +364,10 @@ const uploadQq = async (options) => {
     if (res && (res.data || res.filePath)) {
       const filePath = res.data?.filePath || res.filePath || res.data;
       form.value.qq = filePath.startsWith('http') ? filePath : getMinioResourceUrl(filePath);
-      ElMessage.success('企鹅号上传成功');
+      ElMessage.success(t('site.qqUploadSuccess'));
     }
   } catch (error) {
-    console.error('企鹅号上传失败:', error);
-    ElMessage.error('企鹅号上传失败');
+    ElMessage.error(t('site.saveFailed'));
   }
 };
 
@@ -379,11 +377,11 @@ const beforeWechatUpload = (file) => {
   const isLt2M = file.size / 1024 / 1024 < 2;
 
   if (!isJpgOrPng) {
-    ElMessage.error('上传图片只能是 JPG/PNG 格式!');
+    ElMessage.error(t('site.uploadFormatError'));
     return false;
   }
   if (!isLt2M) {
-    ElMessage.error('上传图片大小不能超过 2MB!');
+    ElMessage.error(t('site.avatarSizeError'));
     return false;
   }
   return true;
@@ -399,11 +397,10 @@ const uploadWechat = async (options) => {
     if (res && (res.data || res.filePath)) {
       const filePath = res.data?.filePath || res.filePath || res.data;
       form.value.wechat = filePath.startsWith('http') ? filePath : getMinioResourceUrl(filePath);
-      ElMessage.success('微信号上传成功');
+      ElMessage.success(t('site.wechatUploadSuccess'));
     }
   } catch (error) {
-    console.error('微信号上传失败:', error);
-    ElMessage.error('微信号上传失败');
+    ElMessage.error(t('site.saveFailed'));
   }
 };
 

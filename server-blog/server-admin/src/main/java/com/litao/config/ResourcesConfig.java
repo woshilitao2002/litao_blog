@@ -41,7 +41,7 @@ public class ResourcesConfig implements WebMvcConfigurer {
                         // 基础接口
                         "/captcha/img", "/login", "/user/refresh/**", "/logout", "/error", "/upload/**",
                         "/articles/blogWeb/list","/articles/blogWeb/detail/**","/web/**",
-                        "/comments/**"  // 评论接口放行
+                        "/comments/**","/login/noCode"  // 评论接口放行
                 );
         // 2. 注册访问统计拦截器
         // 只拦截前台 /web 开头的接口

@@ -3,7 +3,7 @@
 
 
 <div  v-for="item in store.tabList" :key="item.path" @click="qh(item)" :class="{'active':item.path===activerouter}" >
- <span v-show="item.path===activerouter && item.path!=='/home'" class="sq"></span><span>{{ item.meta.title }}</span><span @click.stop="removes(item)"  v-show="item.path===activerouter && item.path!=='/home'"  class="close"><el-icon><Close /></el-icon></span>
+ <span v-show="item.path===activerouter && item.path!=='/home'" class="sq"></span><span>{{ $t(item.meta.title) }}</span><span @click.stop="removes(item)"  v-show="item.path===activerouter && item.path!=='/home'"  class="close"><el-icon><Close /></el-icon></span>
 </div>
 
 </div>
@@ -40,7 +40,6 @@ const qh=(item)=>{
 }
 //删除路由
 const removes=(item)=>{
-  console.log(item,"删除");
   //获取所有激活路由信息
   const tabs= store.tabList
   //获取当前激活路由路径

@@ -16,5 +16,7 @@ public class BlogArticleVo  {
   private List<String> tagNameList;
   /** 点赞数 */
   private Integer likeCount;
+  /** 真实访问量（MySQL + Redis） */
+  private Integer viewCount;
 
 }

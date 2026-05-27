@@ -51,7 +51,7 @@
                 <button class="action-btn play-btn-small" @click.stop="showSongPopup(song)" title="播放">
                   <i class="iconfont icon-bofang"></i>
                 </button>
-         
+
               </div>
             </div>
             <!-- 加载状态 / 底部提示 -->
@@ -1059,7 +1059,7 @@ onMounted(() => {
   display: flex;
   align-items: center;
   overflow: hidden;
- 
+
   box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
 
   // 悬浮时展开
@@ -1099,7 +1099,7 @@ onMounted(() => {
     left: 4px;
     right: 4px;
     bottom: 4px;
- 
+
     border-radius: 50%;
     z-index: 1;
   }
@@ -1462,11 +1462,12 @@ onMounted(() => {
 
   .toplist {
     display: flex;
-    gap: 10px;
+    gap: 20px;
     flex-wrap: wrap;
     max-height: 500px;
     overflow-x: hidden;
-    justify-content: space-between;
+    justify-content: flex-start;
+
 
     div {
       width: 80px;
@@ -1608,7 +1609,7 @@ onMounted(() => {
           transition: all 0.3s ease;
 
           &.play-btn-small {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #10a6d7 0%, #0a20c4 100%);
             color: white;
 
             &:hover {
@@ -1766,7 +1767,7 @@ onMounted(() => {
         width: 50px;
         height: 50px;
         border-radius: 50%;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+     background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%); // 蓝色已播放
         background-size: cover;
         background-position: center;
         display: flex;
@@ -1774,7 +1775,7 @@ onMounted(() => {
         justify-content: center;
         flex-shrink: 0;
         border: 3px solid #f0f0f0;
-    
+
 
         &.is-playing {
           animation-play-state: running;
@@ -1848,7 +1849,7 @@ onMounted(() => {
         &.play-main {
           width: 52px;
           height: 52px;
-          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+           background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%); // 蓝色已播放
           box-shadow: 0 4px 12px rgba(102, 126, 234, 0.35);
 
           .iconfont {
@@ -1992,7 +1993,7 @@ onMounted(() => {
       align-items: center;
       justify-content: space-between;
       padding: 16px 20px;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, #0cd477 0%, #8bc10f 100%);
       color: #fff;
 
       .head-left {
@@ -2940,7 +2941,7 @@ onMounted(() => {
           align-items: center;
           justify-content: space-between;
           padding: 22px 16px 10px;
-          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          background: linear-gradient(135deg, #0cd477 0%, #8bc10f 100%);
 
           .head-left {
             display: flex;
@@ -3307,7 +3308,7 @@ onMounted(() => {
     height: 75vh;
     min-height: 480px;
     max-height: 80vh;
-    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%);
+    background: linear-gradient(135deg, #1bbfdc 0%, #083fd4 40%, #0875fa 100%);
     border-radius: 16px;
     box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
     display: flex;
@@ -3320,7 +3321,7 @@ onMounted(() => {
       display: flex;
       overflow: hidden;
       padding: 30px 28px 10px;
-      
+
 
       // ---- 左侧：封面 + 歌名 ----
       .lyric-left {
@@ -3338,14 +3339,14 @@ onMounted(() => {
           border-radius: 50%;
           background-size: cover;
           background-position: center;
-  
+
           cursor: pointer;
           transition: transform 0.3s ease;
           animation: cover-rotate 8s linear infinite paused;
           position: relative;
           flex-shrink: 0;
 
-     
+
 
           &.is-playing {
             animation-play-state: running;
@@ -3420,7 +3421,7 @@ onMounted(() => {
           .lyric-line {
             font-size: 15.5px;
             line-height: 1.9;
-            color: rgba(255, 255, 255, 0.35);
+            color: white;
             text-align: center;
             padding: 4px 20px;
             cursor: default;
@@ -3430,7 +3431,7 @@ onMounted(() => {
             &.active {
               font-size: 18px;
               font-weight: 700;
-              color: #667eea;
+              color: red;
               text-shadow: 0 0 20px rgba(102, 126, 234, 0.5), 0 0 40px rgba(102, 126, 234, 0.2);
               transform: scale(1.05);
             }
@@ -3469,7 +3470,7 @@ onMounted(() => {
           .cover-full-display {
             width: 100%;
             height: 100%;
- 
+
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -3477,7 +3478,7 @@ onMounted(() => {
             background-size: cover;
             background-position: center;
             box-shadow: 0 12px 48px rgba(102, 126, 234, 0.35);
-            
+
 
             &.is-playing {
               animation-play-state: running;
@@ -3549,7 +3550,7 @@ onMounted(() => {
         &.play-main-btn {
           width: 54px;
           height: 54px;
-          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%); // 蓝色已播放
           box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4);
 
           .iconfont {

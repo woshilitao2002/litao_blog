@@ -36,11 +36,13 @@
               <div class="article-author-info" v-if="article.author">
                 <div class="author-avatar">
                   <img v-if="article.author.avatar" v-img-lazy="getImageUrl(article.author.avatar)"
-                    :alt="article.author.nickname" />
+                    :alt="article.author.username
+" />
                   <i v-else class="iconfont icon-yonghu"></i>
                 </div>
                 <div class="author-details">
-                  <div class="author-name">{{ article.author.nickname || '匿名作者' }}</div>
+                  <div class="author-name">{{ article.author.username
+ || '匿名作者' }}</div>
                   <div class="author-bio" v-if="article.author.intro">{{ article.author.intro }}</div>
                 </div>
               </div>
@@ -87,6 +89,44 @@
               </div>
             </div>
 
+
+<div class="comment">
+  <div class="comment-header">
+<div class="total-value">评论</div>
+<span class="more">发布</span>
+  </div>
+  <div>
+    <div class="comment-input-wrapper">
+      <div class="comment-input">
+        <div
+          ref="commentInputRef"
+          class="input-inputText"
+          placeholder="期待能留下你的脚印~"
+          :contenteditable="true"
+          @focus="isCommentFocused = true"
+          @blur="handleCommentBlur"
+          @input="handleCommentInput"
+        ></div>
+      </div>
+      <!-- 聚焦后显示工具栏，且聚焦期间不会因内部点击而消失 -->
+      <div v-show="isCommentFocused" class="comment-toolbar" @mousedown.prevent>
+        <span class="emoji-btn" @click.stop="toggleEmojiPicker">😊</span>
+        <!-- 表情面板 -->
+        <div v-show="showEmojiPicker" class="emoji-picker" @mousedown.prevent>
+          <div class="emoji-grid">
+            <span v-for="emoji in emojiList" :key="emoji" class="emoji-item" @click="insertEmoji(emoji)">{{ emoji }}</span>
+          </div>
+        </div>
+        <!-- 有内容时显示按钮 -->
+        <template v-if="hasCommentContent">
+          <button class="btn-clear" @click="clearComment">清空</button>
+          <button class="btn-submit" @click="submitComment">发布</button>
+        </template>
+      </div>
+    </div>
+    <div class="comment-list"></div>
+  </div>
+</div>
           </div>
 
           <!-- 推荐文章侧边栏 -->
@@ -115,7 +155,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, computed } from 'vue';
+import { ref, onMounted, computed, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { articleApi } from '../../api/articleApi';
 import { toggleLike, getLikeStatus } from '../../api/likeApi';
@@ -126,8 +166,9 @@ import HeaderHome from '@/components/HeaderHome/index.vue';
 import { useEditorThemeStore } from '@/stores/editorTheme.js';
 import urlConfig from '@/utils/urlConfig.js';
 import { ElMessage } from 'element-plus';
+import {useUserStore} from '@/stores/user.js'
 import CommentItem from '@/components/CommentItem.vue';
-
+const userStore=useUserStore()
 const route = useRoute();
 const router = useRouter();
 const article = ref(null);
@@ -164,7 +205,9 @@ const formattedArticle = computed(() => {
     createdAt: formatDate(article.value.createTime),
     updatedAt: formatDate(article.value.updateTime),
     categoryName: article.value.category?.categoryName || '未分类',
-    tagNameList: article.value.tagLists?.map(tag => tag.tagName) || []
+    tagNameList: article.value.tagLists?.map(tag => tag.tagName) || [],
+    thumbsUpTimes:article.value.thumbsUpTimes,
+    viewTimes:article.value.viewTimes
   };
 });
 
@@ -200,12 +243,27 @@ const fetchArticleDetail = async () => {
     loading.value = false;
   }
 };
-
+const text=ref('')
 // 评论相关函数
 const commentContent = ref('');
 const replyContent = ref('');
 const replyingTo = ref(null);
 const comments = ref([]);
+
+// 评论输入框相关
+const commentInputRef = ref(null);
+const isCommentFocused = ref(false);
+const showEmojiPicker = ref(false);
+const hasCommentContent = computed(() => {
+  return commentContent.value.trim().length > 0;
+});
+
+const emojiList = [
+  '😀','😃','😄','😁','😅','😂','🤣','😊','🥰','😍',
+  '🤔','😎','🥳','😢','😭','😡','👍','👎','❤️','💔',
+  '🎉','🔥','✨','🌟','💯','🙏','👏','🤝','💪','👀'
+];
+console.log("用户",userStore.userInfo);
 
 // 模拟用户信息，实际应该从store获取
 const userInfo = ref({
@@ -217,7 +275,7 @@ const userInfo = ref({
 // 获取评论列表
 const fetchComments = async () => {
   if (!article.value?.id) return;
-  
+
   try {
     const response = await getComments(article.value.id);
     if (response?.code === 200) {
@@ -231,7 +289,7 @@ const fetchComments = async () => {
 // 发表评论
 const submitComment = async () => {
   if (!commentContent.value.trim() || !article.value?.id) return;
-  
+
   const comment = {
     parentId: null,
     type: 1,
@@ -245,17 +303,65 @@ const submitComment = async () => {
     content: commentContent.value,
     thumbsUp: 0
   };
-  
-  try {
-    const response = await addComment(comment);
-    if (response?.code === 200) {
-      comments.value.unshift(response.data);
-      commentContent.value = '';
-      ElMessage.success('评论发表成功');
-    }
-  } catch (error) {
-    console.error('发表评论失败:', error);
-    ElMessage.error('发表评论失败');
+console.log(comment,"发布")
+  // try {
+  //   const response = await addComment(comment);
+  //   if (response?.code === 200) {
+  //     comments.value.unshift(response.data);
+  //     commentContent.value = '';
+  //     ElMessage.success('评论发表成功');
+  //   }
+  // } catch (error) {
+  //   console.error('发表评论失败:', error);
+  //   ElMessage.error('发表评论失败');
+  // }
+};
+
+// 评论输入框失焦（工具栏已用 @mousedown.prevent 阻止了内部点击触发 blur）
+const handleCommentBlur = () => {
+  isCommentFocused.value = false;
+  showEmojiPicker.value = false;
+};
+
+const handleCommentInput = () => {
+  // 直接读取元素文本内容，支持所有输入方式（打字/粘贴/删减）
+  commentContent.value = commentInputRef.value?.innerText?.trim() || '';
+  console.log(commentInputRef.value);
+
+};
+
+// 表情面板
+const toggleEmojiPicker = () => {
+  showEmojiPicker.value = !showEmojiPicker.value;
+};
+
+const insertEmoji = (emoji) => {
+  const el = commentInputRef.value;
+  if (!el) return;
+
+  if (window.getSelection) {
+    console.log("选择",window.getSelection());
+
+    const selection = window.getSelection();
+    if (!selection.rangeCount) return;
+    selection.deleteFromDocument();
+    const range = selection.getRangeAt(0);
+    console.log("range", range);
+
+    range.insertNode(document.createTextNode(emoji));
+    selection.collapseToEnd();
+  } else {
+    console.log("我不能触发");
+
+    el.innerText += emoji;
+  }
+  showEmojiPicker.value = false;
+  el.focus();
+};
+
+const clearComment = () => {
+  if (commentInputRef.value) {
+    commentInputRef.value.innerText = '';
   }
 };
 
@@ -274,7 +380,7 @@ const handleReply = (replyData) => {
 // 提交回复
 const submitReply = async (replyData) => {
   if (!replyContent.value.trim() && !replyData.content) return;
-  
+
   const reply = {
     parentId: replyData.parentId,
     type: 1,
@@ -288,7 +394,7 @@ const submitReply = async (replyData) => {
     content: replyContent.value || replyData.content,
     thumbsUp: 0
   };
-  
+
   try {
     const response = await replyComment(reply);
     if (response?.code === 200) {
@@ -315,7 +421,7 @@ const likeComment = async (comment) => {
   try {
     const userId = userInfo.value.id; // 从用户信息获取
     const response = await toggleLike(4, comment.id, userId); // type=4 表示评论
-    
+
     if (response?.code === 200) {
       comment.thumbsUp = response.data.likeCount;
       comment.isLike = response.data.isLiked;
@@ -332,9 +438,9 @@ const toggleArticleLike = async () => {
   try {
     const userId = userInfo.value.id;
     const articleId = article.value.id;
-    
+
     const response = await toggleLike(1, articleId, userId); // type=1 表示文章
-    
+
     if (response?.code === 200) {
       articleLikeStatus.value.isLiked = response.data.isLiked;
       articleLikeStatus.value.likeCount = response.data.likeCount;
@@ -349,11 +455,11 @@ const toggleArticleLike = async () => {
 // 获取文章点赞状态
 const fetchArticleLikeStatus = async () => {
   if (!article.value?.id) return;
-  
+
   try {
     const userId = userInfo.value.id;
     const response = await getLikeStatus(1, article.value.id, userId);
-    
+
     if (response?.code === 200) {
       articleLikeStatus.value.isLiked = response.data.isLiked;
       articleLikeStatus.value.likeCount = response.data.likeCount;
@@ -362,16 +468,132 @@ const fetchArticleLikeStatus = async () => {
     console.error('获取文章点赞状态失败:', error);
   }
 };
+//新增文章访问量
+const addAricleView=async ()=>{
+  await articleApi.addArticleView(route.query.id)
+}
+watch(() => route.query.id, () => {
+  fetchArticleDetail().then(() => {
+    fetchComments();
+    fetchArticleLikeStatus();
+  });
+  addAricleView()
+});
 
 onMounted(() => {
   fetchArticleDetail().then(() => {
     fetchComments();
     fetchArticleLikeStatus();
   });
+  addAricleView()
 });
 </script>
-
+<!-- .input-inputText[data-placeholder]:empty:before {
+  content: attr(data-placeholder);
+  color: #999;
+  pointer-events: none;
+} -->
 <style lang="scss" scoped>
+.input-inputText{
+      background-color: rgba(255, 255, 255, .5);
+    border-radius: 8px;
+    padding: 12px;
+    box-sizing: border-box;
+    color: #4b4948;
+    font-size: 1.2rem;
+    font-weight: 700;
+    transition: all .3s;
+    word-break: break-all;
+    box-shadow: 0 3px 6px 3px #07111b0f;
+     /* 固定行和列，不可调整大小 */
+     width: 100%;
+
+    min-height: 90px;
+     resize: none;
+     line-height: 30px;
+  &:focus{
+    outline: none;
+  }
+  &[placeholder]:empty::before{
+    content: attr(placeholder);
+    color: #999;
+    pointer-events: none;
+  }
+
+
+}
+
+/* 评论输入框容器 */
+.comment-input-wrapper {
+  position: relative;
+}
+
+/* 工具栏：表情 + 按钮 */
+.comment-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding-left: 4px;
+}
+
+.emoji-btn {
+  font-size: 22px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform .2s;
+  &:hover { transform: scale(1.2); }
+}
+
+.emoji-picker {
+  position: absolute;
+  bottom: 100%;
+  left: 4px;
+  margin-bottom: 8px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.15);
+  padding: 12px;
+  z-index: 100;
+}
+
+.emoji-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+}
+
+.emoji-item {
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  cursor: pointer;
+  border-radius: 6px;
+  &:hover { background: #f0f0f0; }
+}
+
+/* 清空/发布按钮 */
+.btn-clear,
+.btn-submit {
+  padding: 5px 18px;
+  border: none;
+  border-radius: 20px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all .25s;
+  margin-left: auto;
+}
+.btn-clear {
+  color: #ff69b4;
+  background: rgba(255,105,180,.1);
+  &:hover { background: rgba(255,105,180,.2); }
+}
+.btn-submit {
+  color: #409eff;
+  background: rgba(64,158,255,.1);
+  &:hover { background: rgba(64,158,255,.25); }
+}
+
 .article-page {
   width: 100%;
 }
@@ -386,7 +608,9 @@ onMounted(() => {
   display: flex;
   gap: 30px;
 }
-
+.comment{
+  padding-top: 20px;
+}
 .comment-header {
   display: flex;
   justify-content: space-between;
@@ -1424,7 +1648,7 @@ onMounted(() => {
         display: inline-block;
           transition:all 0.3s ease-in-out;
         &:hover{
-     
+
           transform: scale(1.3);
         }
   }

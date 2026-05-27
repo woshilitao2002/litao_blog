@@ -18,16 +18,62 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import { MdEditor, config } from 'md-editor-v3'
 import 'md-editor-v3/lib/style.css'
 import { uploadFile } from '@/api/upload'
 import { ElMessage } from 'element-plus'
 
-// 编辑器配置
+// 导入本地依赖库
+import screenfull from 'screenfull'
+import hljs from 'highlight.js'
+import katex from 'katex'
+import mermaid from 'mermaid'
+import prettier from 'prettier/standalone'
+import prettierMarkdown from 'prettier/plugins/markdown'
+import * as echarts from 'echarts'
+import Cropper from 'cropperjs'
+
+// 导入样式
+import 'highlight.js/styles/atom-one-dark.css'
+import 'katex/dist/katex.min.css'
+
+// 配置编辑器使用本地库，覆盖CDN配置
 config({
-  editorConfig: {
-    // 自定义编辑器配置
+  editorExtensions: {
+    screenfull: {
+      js: '',
+      instance: screenfull
+    },
+    highlight: {
+      js: '',
+      css: '',
+      instance: hljs
+    },
+    katex: {
+      js: '',
+      css: '',
+      instance: katex
+    },
+    mermaid: {
+      js: '',
+      instance: mermaid,
+      enableZoom: true
+    },
+    prettier: {
+      standaloneJs: '',
+      parserMarkdownJs: '',
+      instance: prettier,
+      parser: prettierMarkdown
+    },
+    echarts: {
+      js: '',
+      instance: echarts
+    },
+    cropper: {
+      js: '',
+      instance: Cropper
+    }
   }
 })
 
@@ -109,7 +155,6 @@ const onUploadImg = async (files, callback) => {
     })))
   } catch (error) {
     ElMessage.error('图片上传失败')
-    console.error('图片上传错误:', error)
   }
 }
 
@@ -141,10 +186,10 @@ const getHtml = () => {
 const emit = defineEmits(['editorChange'])
 
 // 暴露方法给父组件
-defineExpose({ 
-  clearContent, 
+defineExpose({
+  clearContent,
   setHtml,
   getMarkdown,
-  getHtml 
+  getHtml
 })
 </script>

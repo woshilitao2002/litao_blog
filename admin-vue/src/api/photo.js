@@ -10,14 +10,15 @@ export const getPhotoList = (params) => {
 }
 
 // 上传照片
-export const uploadPhotos = (data) => {
+export const uploadPhotos = (data, onProgress) => {
   return http({
     url: '/photos/upload',
     method: 'post',
     data,
     headers: {
       'Content-Type': 'multipart/form-data'
-    }
+    },
+    onUploadProgress: onProgress
   })
 }
 

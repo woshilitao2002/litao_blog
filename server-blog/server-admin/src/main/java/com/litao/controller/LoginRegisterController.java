@@ -5,7 +5,7 @@ import com.litao.context.BaseContext;
 import com.litao.entity.User;
 import com.litao.service.LoginRegisterService;
 import com.litao.utils.JwtUtils;
-import com.litao.vo.LoginFormVo;
+import com.litao.vo.LoginFormDto;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -21,8 +21,8 @@ public class LoginRegisterController {
     @Autowired
     private LoginRegisterService loginRegisterServices;
     @PostMapping("/login")
-    public Result loginCode(@RequestBody @Valid  LoginFormVo loginFormVo){
-        User user = loginRegisterServices.login(loginFormVo);
+    public Result loginCode(@RequestBody @Valid  LoginFormDto loginFormDto){
+        User user = loginRegisterServices.login(loginFormDto);
         if(user == null){
             return Result.error("登录失败");
         }
@@ -35,6 +35,20 @@ public class LoginRegisterController {
         String refreshToken=JwtUtils.generateRefreshToken(map);
 
         return Result.sccuess("登录成功").put("token",token).put("refreshToken",refreshToken);
+    }
+    //无验证码登录（用户端 - 单token，有效期30天）
+    @PostMapping("/login/noCode")
+    public Result loginNoCode(@RequestBody User user){
+        User user1 = loginRegisterServices.loginNoCode(user);
+        if(user1==null)
+        {
+            return Result.error("登录失败");
+        }
+        Map<String,Object> map=new HashMap<>();
+        map.put("userId",user1.getId());
+        //生成用户端长期token（30天）
+        String token = JwtUtils.generateUserToken(map);
+        return Result.sccuess("登录成功").put("token",token);
     }
     @GetMapping("/logout")
     public Result logout(){
