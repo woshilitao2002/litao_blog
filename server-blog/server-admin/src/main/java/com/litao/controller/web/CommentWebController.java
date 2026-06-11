@@ -1,10 +1,13 @@
 package com.litao.controller.web;
 
 import com.litao.Result;
+import com.litao.annotation.RateLimiter;
 import com.litao.entity.Comment;
 import com.litao.service.CommentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+
+import javax.validation.Valid;
 
 @RestController
 @RequestMapping("/comments")
@@ -18,8 +21,9 @@ public class CommentWebController extends BaseWebController {
         return commentService.getCommentsByArticleId(articleId);
     }
     
+    @RateLimiter(max = 5, time = 1, message = "评论过于频繁，请稍后再试")
     @PostMapping
-    public Result addComment(@RequestBody Comment comment) {
+    public Result addComment(@Valid @RequestBody Comment comment) {
         return commentService.addComment(comment);
     }
     

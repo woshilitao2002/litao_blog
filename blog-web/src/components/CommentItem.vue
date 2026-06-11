@@ -5,15 +5,15 @@
       <!-- 评论头部 -->
       <div class="comment-header">
         <div class="comment-avatar">
-          <img v-if="comment.from_avatar" v-img-lazy="getImageUrl(comment.from_avatar)" :alt="comment.from_name" />
+          <img v-if="comment.fromAvatar" v-img-lazy="getImageUrl(comment.fromAvatar)" :alt="comment.fromName" />
           <i v-else class="iconfont icon-yonghu"></i>
         </div>
         <div class="comment-meta">
           <div class="comment-author">
-            {{ comment.from_name }}
-            <span class="author-badge" v-if="comment.from_id === articleAuthorId">作者</span>
+            {{ comment.fromName }}
+            <span class="author-badge" v-if="comment.fromId === 1">作者</span>
           </div>
-          <div class="comment-time">{{ comment.createdAt }}</div>
+          <div class="comment-time">{{ formatTime(comment.createdAt) }}</div>
           <div class="comment-location" v-if="comment.ipAddress">
             <i class="iconfont icon-dingwei"></i> {{ comment.ipAddress }}
           </div>
@@ -21,34 +21,34 @@
         <div class="comment-actions">
           <button 
             class="action-btn reply-btn"
-            @click="toggleReply"
+            @click="toggleReplyForm"
           >
-            {{ replyingTo === comment.id ? '取消' : '回复' }}
+            {{ showReplyForm ? '取消' : '回复' }}
           </button>
           <button 
             class="action-btn like-btn"
             @click="$emit('like', comment)"
             :class="{ 'is-liked': comment.isLike }"
           >
-            <i class="iconfont" :class="comment.isLike ? 'icon-icon' : 'icon-like'"></i> {{ comment.thumbsUp || comment.thumbs_up || 0 }}
+            <i class="iconfont" :class="comment.isLike ? 'icon-icon' : 'icon-like'"></i> {{ comment.thumbsUp || 0 }}
           </button>
         </div>
       </div>
 
       <!-- 评论内容 -->
       <div class="comment-content">
-        <div v-if="comment.to_name" class="reply-info">
-          @{{ comment.to_name }}
+        <div v-if="comment.toName" class="reply-info">
+          回复 @{{ comment.toName }}
         </div>
-        <div class="comment-text" v-html="comment.content"></div>
+        <div class="comment-text">{{ comment.content }}</div>
       </div>
 
       <!-- 回复表单 -->
-      <div v-if="replyingTo === comment.id" class="reply-form">
+      <div v-if="showReplyForm" class="reply-form">
         <div class="reply-input-wrapper">
           <textarea 
             v-model="replyContent" 
-            :placeholder="`回复 ${comment.from_name}...`"
+            :placeholder="`回复 ${comment.fromName}...`"
             rows="2"
             class="reply-input"
           ></textarea>
@@ -77,16 +77,14 @@
       </div>
     </div>
 
-    <!-- 回复列表 -->
+    <!-- 回复列表（递归渲染） -->
     <div v-if="showReplies && comment.replyList && comment.replyList.length > 0" class="reply-list">
       <CommentItem
         v-for="reply in comment.replyList"
         :key="reply.id"
         :comment="reply"
-        :article-author-id="articleAuthorId"
         :user-info="userInfo"
-        :replying-to="replyingTo"
-        @reply="onReply"
+        @reply="handleChildReply"
         @like="$emit('like', $event)"
         class="reply-item"
       />
@@ -95,25 +93,18 @@
 </template>
 
 <script setup>
-import { ref, watch } from 'vue';
+import { ref } from 'vue';
 import urlConfig from '@/utils/urlConfig.js';
+import dayjs from 'dayjs';
 
 const props = defineProps({
   comment: {
     type: Object,
     required: true
   },
-  articleAuthorId: {
-    type: Number,
-    default: null
-  },
   userInfo: {
     type: Object,
     default: () => ({ id: 0, name: '', avatar: '' })
-  },
-  replyingTo: {
-    type: Number,
-    default: null
   }
 });
 
@@ -121,53 +112,47 @@ const emit = defineEmits(['reply', 'like']);
 
 const replyContent = ref('');
 const showReplies = ref(true);
+const showReplyForm = ref(false);
 
-// 监听replyingTo变化，关闭其他回复表单
-watch(() => props.replyingTo, (newVal) => {
-  if (newVal !== props.comment.id) {
-    replyContent.value = '';
-  }
-});
+const formatTime = (dateStr) => {
+  if (!dateStr) return '';
+  return dayjs(dateStr).format('YYYY-MM-DD HH:mm');
+};
 
 const getImageUrl = (url) => {
   if (!url) return '';
   return urlConfig.getUrl(url);
 };
 
-const toggleReply = () => {
-  if (props.replyingTo === props.comment.id) {
-    emit('reply', null);
-  } else {
-    emit('reply', props.comment.id);
+const toggleReplyForm = () => {
+  showReplyForm.value = !showReplyForm.value;
+  if (!showReplyForm.value) {
+    replyContent.value = '';
   }
 };
 
 const cancelReply = () => {
   replyContent.value = '';
-  emit('reply', null);
+  showReplyForm.value = false;
 };
 
 const submitReply = () => {
   if (!replyContent.value.trim()) return;
-  
-  const replyData = {
+
+  emit('reply', {
     parentId: props.comment.id,
-    toId: props.comment.from_id,
-    toName: props.comment.from_name,
-    toAvatar: props.comment.from_avatar,
+    toId: props.comment.fromId,
+    toName: props.comment.fromName,
+    toAvatar: props.comment.fromAvatar,
     content: replyContent.value
-  };
-  
-  emit('reply', replyData);
-  replyContent.value = '';
+  });
 };
 
 const toggleReplies = () => {
   showReplies.value = !showReplies.value;
 };
 
-// 处理子回复
-const onReply = (replyData) => {
+const handleChildReply = (replyData) => {
   emit('reply', replyData);
 };
 </script>

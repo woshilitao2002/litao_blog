@@ -44,11 +44,12 @@ http.interceptors.request.use(config => {
 // 刷新token
 const refreshTokens = async () => {
   try {
+    //获取短token
     const refreshToken = getRefreshToken();
     if (!refreshToken) {
       throw new Error('无刷新令牌');
     }
-
+//后端开始刷新新的token生成一个短token和一个长token
     const res = await http.get(`/user/refresh/${refreshToken}`);
     if (res.code === 200) {
       // 更新token和refreshToken

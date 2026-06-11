@@ -43,7 +43,6 @@ app.config.globalProperties.urlConfig = urlConfig
 // 注册全局组件
 app.component('BaseSkeleton', BaseSkeleton)
 
-// 注册指令和插件（顺序影响性能，路由放最后）
 app.use(directivesPlugin)
 app.use(pinia)
 app.use(router)

@@ -10,13 +10,13 @@ export default defineConfig(({mode})=>{
   return {
   plugins: [
     vue(),
-    // 自动导入 Element Plus API（按需）
+    // 自动导入 Element Plus API（按需，含 CSS）
     AutoImport({
-      resolvers: [ElementPlusResolver()],
+      resolvers: [ElementPlusResolver({ importStyle: 'css' })],
     }),
-    // 自动导入组件（按需）
+    // 自动导入组件（按需，含 CSS）
     Components({
-      resolvers: [ElementPlusResolver()],
+      resolvers: [ElementPlusResolver({ importStyle: 'css' })],
     }),
   ],
   resolve: {

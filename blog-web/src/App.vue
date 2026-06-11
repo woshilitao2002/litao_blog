@@ -28,15 +28,15 @@ const init = async () => {
   } catch (e) {
     console.error('初始化出错:', e)
   }
-  // open()
+  open()
 }
 const open=()=>{
   console.log("aap下显示弹");
 
     ElNotification({
-    title: 'App',
+    title: '欢迎',
     dangerouslyUseHTMLString: true,
-    message: '<strong>This is <i>HTML</i> string</strong>',
+    message: '<strong>这个是<i>李韬</i> 的个人博客</strong>',
   })
 }
 
