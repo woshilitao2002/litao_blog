@@ -94,7 +94,7 @@
 <script setup>
 import titleIcon from '@/assets/svg/title.svg?component'
 import { onMounted, ref, reactive, onBeforeUnmount,watch } from "vue";
-import {setToken,setRefreshToken} from '@/utils/Cookie'
+import {setToken} from '@/utils/Cookie'
 import { ElMessage, ElLoading  } from 'element-plus'
 import {useRouter} from 'vue-router'
 import {setEncrypt,decrypt} from '@/utils/jsencrypt'
@@ -159,9 +159,11 @@ const login = () => {
       loading.value = true;
         Login(form.value).then(res=>{
             // 添加状态判断，确保登录真正成功
-            if(res && res.code === 200 && res.token && res.refreshToken) {
+            if(res && res.code === 200 && res.token) {
                 setToken(res.token)
-                setRefreshToken(res.refreshToken)
+                // 保存权限信息
+                userstore.setPermissions(res.permissions || [])
+                userstore.setRoles(res.roles || [])
 
                 ElMessage({
                     message: t('prompt.loginSuccess'),

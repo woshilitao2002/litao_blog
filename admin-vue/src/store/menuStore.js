@@ -25,6 +25,8 @@ const menuStore=defineStore('menu',()=>{
       '首页':'menu.home',
       '路由背景':'menu.route',
       '用户管理':'menu.user',
+      '角色管理':'menu.role',
+      '菜单管理':'menu.menu',
       '个人中心':'menu.center',
       '相册管理':'photo.albumTitle',
       '相册':'menu.photoAlbum',

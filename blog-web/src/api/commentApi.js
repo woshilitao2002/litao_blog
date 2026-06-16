@@ -5,8 +5,8 @@ import http from '../utils/api'
  */
 
 // 获取评论列表
-export const getComments = (articleId) => {
-  return http.get(`/comments/${articleId}`)
+export const getComments = (forId, type = 1) => {
+  return http.get(`/comments/${forId}`, { params: { type } })
 }
 
 // 发表评论

@@ -1,6 +1,10 @@
 <template>
   <div class="comment-input-wrapper">
     <div class="comment-input">
+      <div class="ci-avatar">
+        <img v-if="userAvatar" :src="userAvatar" alt="" />
+        <span v-else class="avatar-placeholder">{{ (userName || '?')[0] }}</span>
+      </div>
       <div
         ref="inputRef"
         class="input-inputText"
@@ -29,6 +33,10 @@
 <script setup>
 import { ref, computed } from 'vue'
 
+const props = defineProps({
+  userAvatar: { type: String, default: '' },
+  userName: { type: String, default: '' }
+})
 const emit = defineEmits(['submit'])
 
 const inputRef = ref(null)
@@ -87,10 +95,19 @@ defineExpose({ clear, content })
 </script>
 
 <style lang="scss" scoped>
+.comment-input { display: flex; gap: 12px; align-items: flex-start; }
+.ci-avatar {
+  width: 40px; height: 40px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+.avatar-placeholder {
+  width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+  background: var(--el-fill-color); color: var(--el-text-color-secondary); font-size: 16px; font-weight: 600;
+}
 .input-inputText {
   background-color:rgba(255,255,255,.5); border-radius:8px; padding:12px; box-sizing:border-box;
   color:#4b4948; font-size:1.2rem; font-weight:700; transition:all .3s; word-break:break-all;
-  box-shadow:0 3px 6px 3px #07111b0f; width:100%; min-height:90px; resize:none; line-height:30px;
+  box-shadow:0 3px 6px 3px #07111b0f; flex:1; min-height:90px; resize:none; line-height:30px;
   &:focus { outline:none }
   &[placeholder]:empty::before { content:attr(placeholder); color:#999; pointer-events:none }
 }

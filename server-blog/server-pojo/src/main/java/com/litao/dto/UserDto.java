@@ -8,6 +8,7 @@ import lombok.ToString;
 @ToString
 public class UserDto extends Page {
     private String username;
-    private Character role;
+    // 改为 String，用于 sys_role.role_code 匹配
+    private String role;
 
 }

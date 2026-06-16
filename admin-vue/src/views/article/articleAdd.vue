@@ -158,7 +158,8 @@ import {
 } from "@/api/article";
 import { getCategoryDict } from "@/api/ArticleCategory";
 import { getTagDictionary } from "@/api/ArticleTag";
-import { ref, onMounted, computed } from "vue";
+import { ref, computed, onMounted } from "vue";
+import { onBeforeRouteUpdate } from "vue-router";
 import userStore from "@/store/userStore";
 import { useRoute } from "vue-router";
 import { getMinioUrl } from "@/utils/resourceUtils";
@@ -440,28 +441,29 @@ const uploadCover = async () => {
   }
 };
 
-onMounted(() => {
-  // 设置articleId和编辑模式
-  if (route.query.articleId) {
-    articleId.value = route.query.articleId;
-  }
+const resetForm = () => {
+  form.value = { id: '', authorId: '', title: '', valueHtml: '', articleDescription: '', categoryId: '', tagIds: [], articleCover: '', cover: '', isTop: 2, order: 1, status: 1, originUrl: '', type: 1 }
+}
 
-  // 使用Promise.all同时调用分类和标签接口
-  Promise.all([getCategoryDict(), getTagDictionary()])
-    .then(([categoryResponse, tagResponse]) => {
-      // 假设接口返回的数据结构是 {data: [...]}
-      categoryList.value = categoryResponse.data || [];
-      tagList.value = tagResponse.data || [];
-
-      // 如果有articleId，加载文章详情
-      if (articleId.value) {
-        loadArticleDetail(articleId.value);
-      }
+const init = (isEditMode) => {
+  isEdit.value = isEditMode
+  articleId.value = isEditMode ? route.query.articleId : null
+  if (isEditMode) {
+    Promise.all([getCategoryDict(), getTagDictionary()]).then(([cr, tr]) => {
+      categoryList.value = cr.data || []; tagList.value = tr.data || []
+      loadArticleDetail(articleId.value)
     })
-    .catch((error) => {
-      ElMessage.error(t('article.getCategoryTagError'));
-    });
-});
+  } else {
+    resetForm()
+    editorRef.value?.clearContent()
+    Promise.all([getCategoryDict(), getTagDictionary()]).then(([cr, tr]) => {
+      categoryList.value = cr.data || []; tagList.value = tr.data || []
+    })
+  }
+}
+
+onMounted(() => { init(!!route.query.articleId) })
+onBeforeRouteUpdate((to) => { init(!!to.query.articleId) })
 </script>
 
 <style lang="scss" scoped>

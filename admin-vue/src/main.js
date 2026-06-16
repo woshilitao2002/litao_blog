@@ -8,6 +8,7 @@ import './per'
 import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 import './assets/style/index.scss'
 import './assets/style/dark-theme.scss'
+import './assets/font/font_5054723_zkvklqv0v5q/iconfont.css'
 
 import ElementPlus from 'element-plus'
 import 'element-plus/dist/index.css'
@@ -15,7 +16,8 @@ import 'element-plus/dist/index.css'
 import themSwitch from '@/components/switch/themSwitch.vue'
 import Dialog from '@/components/dialog/Dialog.vue'
 import Edit from '@/components/edit/index.vue'
-import {vRole} from '@/directive/roleDirective'
+import { vRole } from '@/directive/permissionDirective'
+import { vPermission } from '@/directive/permissionDirective'
 import {dateFormatYmd} from '@/utils/dateUtils'
 import {msgSuccess} from '@/utils/Message'
 import ArtSvgIcon from '@/components/artsvgicon/ArtSvgIcon.vue'
@@ -34,7 +36,8 @@ app.config.globalProperties.getMinioUrl=getMinioUrl
 app.config.globalProperties.getMinioResourceUrl=getMinioResourceUrl
 app.config.globalProperties.getDefaultAvatar=getDefaultAvatar
 app.config.globalProperties.getDefaultImage=getDefaultImage
-app.directive('role',vRole)
+app.directive('role', vRole)
+app.directive('permission', vPermission)
 app.component('themSwitch',themSwitch)
 app.component('Dialog',Dialog)
 app.component('Edit',Edit)

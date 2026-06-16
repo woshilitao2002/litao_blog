@@ -7,6 +7,7 @@ export const useUserStore = defineStore('user', () => {
   const token = ref('')
   const userInfo = ref(null)
   const loading = ref(false)
+  const loginDialogVisible = ref(false)
 
   // ====== 计算属性 ======
   const isLogin = computed(() => !!token.value)
@@ -79,6 +80,9 @@ export const useUserStore = defineStore('user', () => {
     }
   }
 
+  /** 打开登录弹窗 */
+  const openLoginDialog = () => { loginDialogVisible.value = true }
+
   /** 清除状态 */
   const clearUserState = () => {
     token.value = ''
@@ -90,6 +94,7 @@ export const useUserStore = defineStore('user', () => {
     token,
     userInfo,
     loading,
+    loginDialogVisible,
     // 计算属性
     isLogin,
     nickname,
@@ -98,6 +103,7 @@ export const useUserStore = defineStore('user', () => {
     register,
     fetchUserInfo,
     logout,
+    openLoginDialog,
     clearUserState,
   }
 }, {

@@ -9,6 +9,10 @@ export const articleApi = {
   getArticleList: (params) => {
     return http.get('/articles/blogWeb/list', { params })
   },
+  // 搜索文章
+  searchArticles: (params) => {
+    return http.get('/articles/blogWeb/search', { params })
+  },
   //根据分类获取分章列表
   getArticleCategoryList:(id,param)=>{
     return http.get(`/web/articles/category/${id}`, { params:{

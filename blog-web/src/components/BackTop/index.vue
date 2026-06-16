@@ -69,7 +69,7 @@ onUnmounted(() => {
   background: linear-gradient(135deg, #8B4513 0%, #A0522D 50%, #CD853F 100%);
   border-radius: 50%;
   cursor: pointer;
-  z-index: 1000;
+  z-index: 500;
   box-shadow: 0 4px 15px rgba(139, 69, 19, 0.4);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;

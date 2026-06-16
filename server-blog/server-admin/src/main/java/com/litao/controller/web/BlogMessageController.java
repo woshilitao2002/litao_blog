@@ -1,16 +1,15 @@
 package com.litao.controller.web;
 
+import cn.dev33.satoken.stp.StpUtil;
 import com.litao.Result;
 import com.litao.service.MessageService;
-import com.litao.utils.JwtUtils;
-import io.jsonwebtoken.Claims;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 
 /**
  * SSE 消息推送控制器（薄层，业务逻辑委托给 MessageService）
@@ -36,8 +35,8 @@ public class BlogMessageController extends BaseWebController {
     @GetMapping("/sse/connect")
     public SseEmitter sseConnect(@RequestParam String token) {
         try {
-            Claims claims = JwtUtils.parseAccessToken(token);
-            Long userId = ((Number) claims.get("userId")).longValue();
+            Object loginId = StpUtil.getLoginIdByToken(token);
+            Long userId = Long.valueOf(loginId.toString());
             log.info("[SSE] 用户端通过 token 连接, userId={}", userId);
             return messageService.createSseUser(userId);
         } catch (Exception e) {
@@ -78,8 +77,8 @@ public class BlogMessageController extends BaseWebController {
     public Result markRead(@RequestParam String token,
                            @RequestParam Long articleId) {
         try {
-            Claims claims = JwtUtils.parseAccessToken(token);
-            Long userId = ((Number) claims.get("userId")).longValue();
+            Object loginId = StpUtil.getLoginIdByToken(token);
+            Long userId = Long.valueOf(loginId.toString());
             return messageService.markRead(userId, articleId);
         } catch (Exception e) {
             log.warn("[SSE] markRead token 解析失败: {}", e.getMessage());

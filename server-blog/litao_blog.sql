@@ -141,6 +141,34 @@ INSERT INTO `blog_comment` VALUES (10, 4, 1, 18, 1, '访客', 'http://mrzym.top/
 INSERT INTO `blog_comment` VALUES (11, 2, 1, 18, 1, '访客', 'http://mrzym.top/online/9bb507f4bd065759a3d093d04.webp', 1, '访客', 'http://mrzym.top/online/9bb507f4bd065759a3d093d04.webp', '123', 0, '0:0:0:0:0:0:0:1', NULL, '2026-04-05 14:46:28', '2026-04-05 14:46:28');
 
 -- ----------------------------
+-- Table structure for blog_message
+-- ----------------------------
+DROP TABLE IF EXISTS `blog_message`;
+CREATE TABLE `blog_message` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '留言ID',
+  `user_id` bigint NULL DEFAULT NULL COMMENT '用户ID（游客为null）',
+  `nick_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT '游客' COMMENT '昵称',
+  `avatar` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT '' COMMENT '头像URL',
+  `message` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '留言内容',
+  `tag` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '标签',
+  `bg_color` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT 'transparent' COMMENT '背景色',
+  `bg_url` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT '' COMMENT '背景图片URL',
+  `color` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT '#676767' COMMENT '文字颜色',
+  `font_size` int NULL DEFAULT 16 COMMENT '字体大小',
+  `font_weight` int NULL DEFAULT 500 COMMENT '字体粗细',
+  `like_times` int NULL DEFAULT 0 COMMENT '点赞数',
+  `ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT 'IP地址',
+  `ip_address` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT 'IP所在地',
+  `status` int NOT NULL DEFAULT 1 COMMENT '状态：1-正常 2-隐藏 3-删除',
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  INDEX `idx_user_id`(`user_id` ASC) USING BTREE,
+  INDEX `idx_status`(`status` ASC) USING BTREE,
+  INDEX `idx_created_at`(`created_at` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 3695 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '留言板' ROW_FORMAT = Dynamic;
+
+-- ----------------------------
 -- Table structure for blog_config
 -- ----------------------------
 DROP TABLE IF EXISTS `blog_config`;

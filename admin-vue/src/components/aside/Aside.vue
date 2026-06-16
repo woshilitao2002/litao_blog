@@ -1,208 +1,115 @@
-
-
-
 <template>
-  <div class="sidebar-container">
-    <!-- 移动端侧边栏 -->
-    <transition name="slide">
-      <el-aside
-        v-if="!isModile.isModile || sidebarVisible"
-        id="aside"
-        :width="store.isCollapse?'54px':'200px'"
-        :class="{ 'mobile-sidebar': isModile.isModile }"
-      >
-        <div class="header">
-          <span class="sidebar-title"> 李韬的个人博客 </span>
-          <!-- 移动端关闭按钮 -->
-          <el-icon
-            v-if="isModile.isModile"
-            @click="toggleSidebar"
-            class="close-btn iconfont icon-close"
-          ></el-icon>
-        </div>
-        <div class="menu">
-          <keep-alive>
-            <Menu :isCollapse="store.isCollapse" />
-          </keep-alive>
-        </div>
-        <div class="container" v-if="!isModile.isModile">
-          <el-popover
-            v-if="store.isCollapse==false"
-            popper-class="popover"
-            title=""
-            content="点击折叠"
-            placement="right"
-          >
-            <template #reference>
-              <el-icon @click="setCollapse" class="iconfont icon-zhedie1"></el-icon>
-            </template>
-          </el-popover>
-
-          <el-popover
-            v-else
-            popper-class="popover"
-            title=""
-            content="点击展开"
-            placement="right"
-          >
-            <template #reference>
-              <el-icon @click="setCollapse" class="iconfont icon-zhedie2"></el-icon>
-            </template>
-          </el-popover>
-        </div>
-      </el-aside>
-    </transition>
-
-    <!-- 移动端遮罩层 -->
-    <transition name="fade">
-      <div
-        v-if="isModile.isModile && sidebarVisible"
-        class="sidebar-mask"
-        @click="toggleSidebar"
-      ></div>
-    </transition>
+  <div v-if="!isMobile" class="sidebar" :class="{ collapsed: store.isCollapse }">
+    <div class="logo-area">
+      <span class="logo-icon">LT</span>
+      <h1 v-show="!store.isCollapse" class="logo-title">李韬博客</h1>
+    </div>
+    <div class="menu-scroll">
+      <Menu :isCollapse="store.isCollapse" />
+    </div>
   </div>
+
+  <teleport to="body">
+    <transition name="fade">
+      <div v-if="isMobile && mobileOpen" class="mobile-mask" @click="closeMobile" />
+    </transition>
+    <transition name="slide">
+      <aside v-if="isMobile && mobileOpen" class="mobile-drawer">
+        <div class="mobile-logo">
+          <span class="logo-icon">LT</span>
+          <span>李韬博客</span>
+          <i class="iconfont icon-guanbi close-icon" @click="closeMobile" />
+        </div>
+        <Menu :isCollapse="false" />
+      </aside>
+    </transition>
+  </teleport>
 </template>
 
-<script  setup>
+<script setup>
 import Menu from './component/menu/Menu.vue'
+import { ref, onMounted, onUnmounted } from 'vue'
 import asideStore from '@/store/asideStore'
-import { ref, watch } from 'vue'
-import { isModile } from '@/hook/isModile'
 
 const store = asideStore()
-const { isModile: isMobile } = isModile()
-const sidebarVisible = ref(!isMobile.value) // 默认在非移动端显示侧边栏
+const isMobile = ref(false)
+const mobileOpen = ref(false)
 
-// 监听窗口大小变化，在变为桌面端时自动显示侧边栏
-watch(() => isMobile.value, (newVal) => {
-  if (!newVal) {
-    sidebarVisible.value = true
-  } else {
-    sidebarVisible.value = false
-  }
-})
-
-// 切换侧边栏显示/隐藏
-const toggleSidebar = () => {
-  sidebarVisible.value = !sidebarVisible.value
+const onResize = () => {
+  isMobile.value = window.innerWidth < 768
+  if (!isMobile.value) mobileOpen.value = false
 }
+const toggleSidebar = () => { store.setIsCollapse() }
+const openMobile = () => { mobileOpen.value = true }
+const closeMobile = () => { mobileOpen.value = false }
 
-// 切换折叠状态
-const setCollapse = () => {
-  store.setIsCollapse()
-}
-
-// 暴露toggleSidebar方法给父组件
-defineExpose({
-  toggleSidebar
-})
+onMounted(() => { onResize(); window.addEventListener('resize', onResize) })
+onUnmounted(() => window.removeEventListener('resize', onResize))
+defineExpose({ toggleSidebar, openMobile })
 </script>
 
-<style lang="scss"  scoped>
-.sidebar-container {
-  position: relative;
-  height: 100%;
-}
-
-.header {
-  height: 68px;
-
-  position: relative;
-  text-align: center;
-  line-height: 68px;
-  width: 100%;
-  background-color: var(--sidebar-logo-container-color);
-  .sidebar-title {
-    color: #1890ff;
-    display: block;
-    font-family: Avenir, Helvetica Neue, Arial, Helvetica, sans-serif;
-    font-size: 20px;
-    font-weight: 600;
-
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .close-btn {
-    position: absolute;
-    right: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #fff;
-    cursor: pointer;
-    font-size: 18px;
-  }
-}
-
-.icon-zhedie1, .icon-zhedie2 {
-  color: #409EFF;
-}
-
-.el-aside {
-  overflow: hidden;
-  background-color: var(--aside-bg-colors);
-  position: relative;
-  height: 100%;
-}
-
-// 移动端侧边栏样式
-.mobile-sidebar {
-  position: fixed !important;
-  z-index: 1001;
-  top: 0;
-  left: 0;
+<style scoped>
+.sidebar {
+  width: 220px;
+  min-width: 220px;
   height: 100vh;
-  box-shadow: var(--el-box-shadow-light);
+  background: var(--aside-bg-colors);
+  border-right: 1px solid var(--aside-border);
+  display: flex;
+  flex-direction: column;
+  transition: width .2s, min-width .2s;
+  overflow: hidden;
 }
+.sidebar.collapsed { width: 64px; min-width: 64px; }
 
-.menu {
-  height: calc(100% - 68px - 40px);
-
-  overflow-x: hidden;
+.logo-area {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  background: var(--aside-bg-colors);
+  border-bottom: 1px solid var(--aside-border);
+  gap: 10px;
+  flex-shrink: 0;
 }
-
-.container {
-  bottom: 0;
-  height: 40px;
-  line-height: 40px;
-  width: 100%;
-  position: absolute;
-  text-align: center;
-  border-top: 1px solid var(--el-border-color-light);
+.logo-icon {
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  background: var(--theme-primary, #00a870);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  flex-shrink: 0;
 }
-
-// 移动端遮罩层样式
-.sidebar-mask {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
-  z-index: 1000;
-
-  [theme="dark"] & {
-    background-color: rgba(255, 255, 255, 0.1);
-  }
+.logo-title {
+  font-size: 16px; font-weight: 600;
+  color: var(--color-font);
+  white-space: nowrap;
+  margin: 0;
 }
+.collapsed .logo-area { padding: 0 18px; }
+.menu-scroll { flex: 1; overflow: hidden auto; }
 
-// 过渡动画
-.slide-enter-active,
-.slide-leave-active {
-  transition: transform 0.3s ease;
+.mobile-mask { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 998; }
+.mobile-drawer {
+  position: fixed; left: 0; top: 0;
+  width: 260px; height: 100%;
+  background: var(--aside-bg-colors);
+  z-index: 999;
+  display: flex; flex-direction: column;
 }
+.mobile-logo {
+  height: 56px; display: flex; align-items: center;
+  padding: 0 20px;
+  background: var(--aside-bg-colors);
+  border-bottom: 1px solid var(--aside-border);
+  gap: 10px; color: var(--color-font); font-size: 16px; font-weight: 600;
+}
+.close-icon { margin-left: auto; cursor: pointer; font-size: 18px; opacity: .7; }
+.close-icon:hover { opacity: 1; }
 
-.slide-enter-from {
-  transform: translateX(-100%);
-}
-
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.3s ease;
-}
-
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
-}
+.fade-enter-active, .fade-leave-active { transition: opacity .25s; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+.slide-enter-active, .slide-leave-active { transition: transform .25s; }
+.slide-enter-from, .slide-leave-to { transform: translateX(-100%); }
 </style>

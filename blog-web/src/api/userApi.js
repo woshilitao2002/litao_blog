@@ -13,7 +13,7 @@ export const loginApi = (data) => {
 export const registerApi = (data) => {
     return http({
         method: 'post',
-        url: '/user/register',
+        url: '/register',
         data
     })
 }

@@ -3,6 +3,8 @@ export default {
     home: '首页',
     route: '路由背景',
     user: '用户管理',
+    role: '角色管理',
+    menu: '菜单管理',
     center: '个人中心',
     photoAlbum: '相册',
     article: '文章',

@@ -179,12 +179,10 @@ const form = reactive({
 // 获取文章列表
 const getList = async () => {
   loading.value = true;
-const res = await getArticleList(form);
-
-
-    total.value = res.data.total || 0;
-    tableData.value = res.data.records || [];
-     loading.value = false;
+  const res = await getArticleList({ ...form });
+  total.value = res.data?.total || 0;
+  tableData.value = res.data?.records || [];
+  loading.value = false;
 };
 
 // 搜索
@@ -214,6 +212,7 @@ const handleSelectionChange = (selection) => {
 
 // 分页大小变化
 const handleSizeChange = (size) => {
+  form.pageNum = 1;
   form.pageSize = size;
   getList();
 };
@@ -233,9 +232,9 @@ const view = (row) => {
   router.push(`/article/articleView/${row.id}`);
 };
 
-// 编辑文章
+// 编辑文章（与新增共享 articleAdd.vue，articleId 存在时自动切换编辑模式）
 const update = (row) => {
-  router.push(`/article/editArticle/?articleId=${row.id}`);
+  router.push(`/article/articleAdd?articleId=${row.id}`);
 };
 
 // 删除文章

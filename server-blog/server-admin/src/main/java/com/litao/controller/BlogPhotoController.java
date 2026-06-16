@@ -2,14 +2,21 @@ package com.litao.controller;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.litao.Result;
-import com.litao.dto.PhotoDto;
-import com.litao.entity.BlogPhoto;
-import com.litao.service.BlogPhotoService;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import com.litao.Result;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+import com.litao.dto.PhotoDto;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+import com.litao.entity.BlogPhoto;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+import com.litao.service.BlogPhotoService;
+import lombok.extern.slf4j.Slf4j;
+import cn.dev33.satoken.annotation.SaCheckRole;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.HashMap;
 import java.util.List;
@@ -19,6 +26,7 @@ import java.util.Map;
  * 照片管理控制器
  */
 @RestController
+@SaCheckRole("admin")
 @RequestMapping("/photos")
 @Slf4j
 public class BlogPhotoController {

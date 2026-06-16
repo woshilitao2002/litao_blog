@@ -21,6 +21,7 @@ import com.litao.service.UserInfoService;
 import com.litao.utils.MinioUtil;
 import com.litao.vo.BlogArticleVo;
 import lombok.extern.slf4j.Slf4j;
+import cn.dev33.satoken.annotation.SaCheckPermission;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
@@ -94,17 +95,48 @@ public class ArticleController {
         return Result.sccuess("获取前台文章列表", result);
     }
 
-    /** 用户端文章详情 */
-    @GetMapping("/blogWeb/detail/{id}")
-    public Result getBlogArticleDetail(@PathVariable Integer id) {
-        log.info("获取用户端文章详情: {}", id);
-        // TODO: 实现详情逻辑
-        return Result.sccuess("获取成功");
+    /** 前台文章搜索（标题模糊匹配） */
+    @GetMapping("/blogWeb/search")
+    public Result searchBlogArticles(
+            @RequestParam String keyword,
+            @RequestParam(defaultValue = "1") Integer pageNum,
+            @RequestParam(defaultValue = "10") Integer pageSize) {
+        if (keyword == null || keyword.trim().isEmpty()) {
+            return Result.sccuess("请输入关键词", java.util.Collections.emptyMap());
+        }
+
+        QueryWrapper<BlogArticle> qw = new QueryWrapper<>();
+        qw.eq("status", 1)
+          .like("article_title", keyword.trim())
+          .orderByDesc("create_time");
+
+        IPage<BlogArticle> articlePage = articleService.page(new Page<>(pageNum, pageSize), qw);
+
+        List<Map<String, Object>> records = articlePage.getRecords().stream().map(article -> {
+            Map<String, Object> map = new LinkedHashMap<>();
+            map.put("id", article.getId());
+            map.put("title", article.getArticleTitle());
+            map.put("description", article.getArticleDescription() != null ? article.getArticleDescription() : "");
+            map.put("cover", article.getArticleCover());
+            map.put("createTime", article.getCreateTime());
+            map.put("categoryId", article.getCategoryId());
+            if (article.getCategoryId() != null) {
+                BlogCategory c = articleCategoryService.getById(article.getCategoryId());
+                map.put("categoryName", c != null ? c.getCategoryName() : "");
+            }
+            return map;
+        }).collect(Collectors.toList());
+
+        Map<String, Object> result = new HashMap<>();
+        result.put("total", articlePage.getTotal());
+        result.put("records", records);
+        return Result.sccuess(result);
     }
 
     // ==================== 后台 CRUD ====================
 
     /** 上传文章背景图 */
+    @SaCheckPermission("article:add")
     @PostMapping("/upload")
     public Result upload(MultipartFile file) {
         log.info("上传的文件: {}", file);
@@ -115,6 +147,7 @@ public class ArticleController {
     }
 
     /** 新增文章 */
+    @SaCheckPermission("article:add")
     @PostMapping("/add")
     @Idempotent(timeout = 1)
     @Transactional(rollbackFor = Exception.class)
@@ -139,10 +172,11 @@ public class ArticleController {
         // 4. 保存文章-标签关联
         saveArticleTagRelations(article.getId(), tags);
 
-        // 5. 推送 SSE 消息
-        messageService.sendGroupMessage(String.format(
-                "{\"articleId\":%d,\"title\":\"%s\"}",
-                article.getId(), article.getArticleTitle() != null ? article.getArticleTitle() : "未知文章"));
+        // 5. 推送 SSE 消息（用 FastJSON 序列化，防止标题特殊字符破坏 JSON）
+        com.alibaba.fastjson.JSONObject msg = new com.alibaba.fastjson.JSONObject();
+        msg.put("articleId", article.getId());
+        msg.put("title", article.getArticleTitle() != null ? article.getArticleTitle() : "未知文章");
+        messageService.sendGroupMessage(msg.toJSONString());
 
         return Result.sccuess("新增成功");
     }
@@ -189,6 +223,7 @@ public class ArticleController {
     }
 
     /** 删除文章 */
+    @SaCheckPermission("article:delete")
     @DeleteMapping("/delete/{id}")
     @Transactional(rollbackFor = Exception.class)
     public Result deleteArticle(@PathVariable Integer id) {

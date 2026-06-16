@@ -42,18 +42,18 @@
 
 | 分类 | 技术 | 说明 |
 |------|------|------|
-| 核心框架 | **Spring Boot 2.7.6** + **Java 8** | Maven 多模块 |
-| ORM | **MyBatis-Plus 3.3** | 雪花算法 ID + 代码生成器 |
+| 核心框架 | **Spring Boot 3.2.5** + **Java 17** | Jakarta EE 9+ |
+| ORM | **MyBatis-Plus 3.5.5** | 雪花算法 ID + 代码生成器 |
 | 数据库 | **MySQL 8.0** | 关系型数据存储 |
 | 缓存 | **Redis**（Lettuce 连接池） + **Redisson 3.23** | 分布式锁 + 文章缓存 |
-| 认证鉴权 | **Spring Security** + **JWT（JJWT 0.9）** | 双 Token 刷新 + 角色权限 |
+| 认证鉴权 | **Sa-Token 1.44** + **RBAC** | 双 Token + 注解鉴权 + 角色权限 |
 | 消息队列 | **RabbitMQ**（AMQP） | 文章访问量异步统计 |
 | 对象存储 | **MinIO 8.5** | 图片/文件上传存储 |
 | 限流 | **自定义 @RateLimiter 注解 + AOP + Redis** | IP + 方法维度限流 |
 | 防重 | **自定义 @Idempotent 注解 + Redisson RLock** | 分布式锁防重复提交 |
 | 实时推送 | **SSE（Server-Sent Events）** | 站内消息推送 |
 | 图形验证码 | **Kaptcha** | 登录验证码 |
-| 工具库 | **Hutool 5.4** / **Lombok** / **Fastjson** | 开发效率 |
+| 工具库 | **Hutool 5.8** / **Lombok** / **Fastjson** | 开发效率 |
 
 ---
 

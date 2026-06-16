@@ -7,7 +7,7 @@ import com.litao.service.CommentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/comments")
@@ -16,9 +16,10 @@ public class CommentWebController extends BaseWebController {
     @Autowired
     private CommentService commentService;
     
-    @GetMapping("/{articleId}")
-    public Result getComments(@PathVariable("articleId") Long articleId) {
-        return commentService.getCommentsByArticleId(articleId);
+    @GetMapping("/{forId}")
+    public Result getComments(@PathVariable("forId") Long forId,
+                              @RequestParam(defaultValue = "1") Integer type) {
+        return commentService.getCommentsByForId(forId, type);
     }
     
     @RateLimiter(max = 5, time = 1, message = "评论过于频繁，请稍后再试")

@@ -54,6 +54,7 @@ onMounted(() => {
     <router-view />
     <Music />
     <BackTop />
+    <ChatWidget />
 
   </div>
 </template>

@@ -1,21 +1,25 @@
 package com.litao.controller;
 
-import com.litao.Result;
-import com.litao.dto.BlogRoutesDto;
-import com.litao.service.RouterService;
-import lombok.extern.slf4j.Slf4j;
-import lombok.var;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-import org.springframework.util.StringUtils;
+import com.litao.Result;
+import org.springframework.web.bind.annotation.*;
+import com.litao.dto.BlogRoutesDto;
+import org.springframework.web.bind.annotation.*;
 
+import com.litao.service.RouterService;
+import lombok.extern.slf4j.Slf4j;
+
+import cn.dev33.satoken.annotation.SaCheckRole;
+import org.springframework.beans.factory.annotation.Autowired;
 import java.util.Map;
 
 /**
  * 路由背景
  * */
 @RestController
+@SaCheckRole("admin")
 @RequestMapping("/route")
 @Slf4j
 public class RouterController {

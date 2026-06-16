@@ -33,11 +33,12 @@
                 <span class="comment-count" v-if="comments.length">{{ comments.length }} 条</span>
               </div>
 
-              <CommentInput ref="commentInputRef" @submit="onCommentSubmit" />
+              <CommentInput v-if="isLogin" ref="commentInputRef" :user-avatar="avatarUrl" :user-name="userInfo.name" @submit="onCommentSubmit" />
+              <div v-else class="comment-login-tip" @click="doLogin">💬 请先 <a>登录</a> 后再发表评论</div>
 
-              <div class="comment-list" v-if="comments.length > 0">
+              <div class="comment-list" v-if="comments.length > 0" v-loading="loadingComments">
                 <CommentItem
-                  v-for="c in comments" :key="c.id" :comment="c" :user-info="userInfo"
+                  v-for="c in comments" :key="c.id" :comment="c" :author-id="commentAuthorId"
                   @reply="r => handleReply(r, article.id)" @like="handleCommentLike"
                 />
               </div>
@@ -68,15 +69,27 @@ import ArticleMeta from './components/ArticleMeta.vue'
 import ArticleNav from './components/ArticleNav.vue'
 import ArticleSidebar from './components/ArticleSidebar.vue'
 import { useEditorThemeStore } from '@/stores/editorTheme'
+import { useUserStore } from '@/stores/user'
 import { useArticle } from '@/composables/useArticle'
 import { useComment } from '@/composables/useComment'
+
+const userStore = useUserStore()
+const isLogin = computed(() => userStore.isLogin)
+const doLogin = () => userStore.openLoginDialog()
 
 const editorThemeStore = useEditorThemeStore()
 const previewTheme = computed(() => editorThemeStore.previewTheme)
 const codeTheme = computed(() => editorThemeStore.codeTheme)
 
 const { article, authorArticles, prevArticle, nextArticle, loading, articleLikeStatus, formattedArticle, goToArticle, fetchArticleLikeStatus, toggleArticleLike } = useArticle()
-const { comments, commentContent, userInfo, fetchComments, submitComment, handleReply, handleCommentLike } = useComment()
+const { comments, commentContent, userInfo, loadingComments, fetchComments, submitComment, handleReply, handleCommentLike } = useComment()
+const commentAuthorId = computed(() => article.value?.authorId ?? null)
+const avatarUrl = computed(() => {
+  const a = userInfo.value?.avatar
+  if (!a) return ''
+  if (a.startsWith('http')) return a
+  return (import.meta.env.VITE_MINIO_URL || '') + a
+})
 
 // 文章加载完成后初始化评论和点赞
 const commentInputRef = ref(null)
@@ -106,6 +119,7 @@ const onCommentSubmit = async (content) => {
 .comment-count { font-size:13px; color:#999; background:#f5f5f5; padding:2px 10px; border-radius:12px }
 .comment-list { margin-top:20px; display:flex; flex-direction:column; gap:16px }
 .comment-empty { margin-top:30px; text-align:center; padding:40px; color:#999; font-size:14px; p { margin:0 } }
+.comment-login-tip { text-align:center; padding:16px; color:var(--el-text-color-secondary); font-size:14px; a { color:#409eff; cursor:pointer; &:hover{text-decoration:underline} } }
 .article-like { text-align:center;
   .icon-dianzan { font-size:25px; display:inline-block; transition:all .3s ease-in-out; &:hover { transform:scale(1.3) } }
   i,span { cursor:pointer }

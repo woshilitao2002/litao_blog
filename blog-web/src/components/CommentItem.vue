@@ -1,378 +1,176 @@
 <template>
-  <div class="comment-item">
-    <!-- 主评论 -->
-    <div class="comment-main">
-      <!-- 评论头部 -->
-      <div class="comment-header">
-        <div class="comment-avatar">
-          <img v-if="comment.fromAvatar" v-img-lazy="getImageUrl(comment.fromAvatar)" :alt="comment.fromName" />
-          <i v-else class="iconfont icon-yonghu"></i>
-        </div>
-        <div class="comment-meta">
-          <div class="comment-author">
-            {{ comment.fromName }}
-            <span class="author-badge" v-if="comment.fromId === 1">作者</span>
-          </div>
-          <div class="comment-time">{{ formatTime(comment.createdAt) }}</div>
-          <div class="comment-location" v-if="comment.ipAddress">
-            <i class="iconfont icon-dingwei"></i> {{ comment.ipAddress }}
-          </div>
-        </div>
-        <div class="comment-actions">
-          <button 
-            class="action-btn reply-btn"
-            @click="toggleReplyForm"
-          >
-            {{ showReplyForm ? '取消' : '回复' }}
-          </button>
-          <button 
-            class="action-btn like-btn"
-            @click="$emit('like', comment)"
-            :class="{ 'is-liked': comment.isLike }"
-          >
-            <i class="iconfont" :class="comment.isLike ? 'icon-icon' : 'icon-like'"></i> {{ comment.thumbsUp || 0 }}
-          </button>
-        </div>
+  <div class="comment-item" :class="{ 'is-child': depth > 0 }">
+    <!-- 主评论区 -->
+    <div class="comment-body">
+      <div class="cb-avatar">
+        <img v-if="comment.fromAvatar" :src="getAvatar(comment.fromAvatar)" :alt="comment.fromName" />
+        <span v-else class="avatar-placeholder">{{ (comment.fromName || '?')[0] }}</span>
       </div>
-
-      <!-- 评论内容 -->
-      <div class="comment-content">
-        <div v-if="comment.toName" class="reply-info">
-          回复 @{{ comment.toName }}
+      <div class="cb-main">
+        <!-- 顶部信息 -->
+        <div class="cb-header">
+          <span class="cb-name">{{ comment.fromName }}</span>
+          <span class="cb-badge" v-if="comment.fromId && comment.fromId === authorId">作者</span>
+          <span v-if="comment.toName" class="cb-reply-to">
+            回复 <span class="cb-to-name">@{{ comment.toName }}</span>
+          </span>
+          <span class="cb-time">{{ timeAgo(comment.createdAt) }}</span>
+          <span class="cb-ip" v-if="comment.ipAddress">{{ comment.ipAddress }}</span>
         </div>
-        <div class="comment-text">{{ comment.content }}</div>
-      </div>
 
-      <!-- 回复表单 -->
-      <div v-if="showReplyForm" class="reply-form">
-        <div class="reply-input-wrapper">
-          <textarea 
-            v-model="replyContent" 
-            :placeholder="`回复 ${comment.fromName}...`"
-            rows="2"
-            class="reply-input"
-          ></textarea>
-          <div class="reply-actions">
-            <button class="cancel-btn" @click="cancelReply">取消</button>
-            <button 
-              class="submit-btn"
-              @click="submitReply"
-              :disabled="!replyContent.trim()"
-            >
-              回复
-            </button>
+        <!-- 内容 -->
+        <div class="cb-content">{{ comment.content }}</div>
+
+        <!-- 操作栏 -->
+        <div class="cb-actions">
+          <span class="cb-act" :class="{ liked: comment.isLike }" @click="$emit('like', comment)">
+            <i class="iconfont icon-dianzan"></i>
+            <span v-if="comment.thumbsUp" class="act-num">{{ comment.thumbsUp }}</span>
+          </span>
+          <span class="cb-act" @click="showForm = !showForm">
+            <i class="iconfont icon-pingjia-copy"></i>
+            <span v-if="comment.replyList?.length" class="act-num">{{ comment.replyList.length }}</span>
+            <span class="act-text">{{ showForm ? '收起' : '回复' }}</span>
+          </span>
+        </div>
+
+        <!-- 回复输入框 -->
+        <div v-if="showForm" class="cb-form">
+          <textarea v-model="replyContent" :placeholder="`回复 ${comment.fromName}：`" rows="3" class="cb-textarea" ref="textareaRef" />
+          <div class="cb-form-bar">
+            <el-tooltip content="支持 Markdown 语法" placement="top"><span class="cb-tip">😊</span></el-tooltip>
+            <div class="cb-form-btns">
+              <span class="cb-cancel" @click="cancelReply">取消</span>
+              <el-button type="primary" size="small" :disabled="!replyContent.trim()" @click="doReply">回复</el-button>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- 展开/收起回复 -->
-      <div v-if="comment.replyList && comment.replyList.length > 0" class="comment-footer">
-        <button 
-          class="expand-btn"
-          @click="toggleReplies"
-        >
-          <i class="iconfont" :class="showReplies ? 'icon-arrow-up' : 'icon-arrow-down'"></i>
-          {{ showReplies ? '收起' : '展开' }} {{ comment.replyList.length }} 条回复
-        </button>
+        <!-- 子回复列表 -->
+        <div v-if="comment.replyList?.length" class="cb-replies">
+          <span class="cb-toggle" v-if="!showReplies" @click="showReplies = true">
+            展开 {{ comment.replyList.length }} 条回复 ↓
+          </span>
+          <template v-else>
+            <CommentItem
+              v-for="r in comment.replyList" :key="r.id"
+              :comment="r" :depth="depth + 1" :author-id="authorId"
+              @reply="d => $emit('reply', d)" @like="d => $emit('like', d)"
+            />
+            <span class="cb-toggle" @click="showReplies = false">收起回复 ↑</span>
+          </template>
+        </div>
       </div>
-    </div>
-
-    <!-- 回复列表（递归渲染） -->
-    <div v-if="showReplies && comment.replyList && comment.replyList.length > 0" class="reply-list">
-      <CommentItem
-        v-for="reply in comment.replyList"
-        :key="reply.id"
-        :comment="reply"
-        :user-info="userInfo"
-        @reply="handleChildReply"
-        @like="$emit('like', $event)"
-        class="reply-item"
-      />
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref } from 'vue';
-import urlConfig from '@/utils/urlConfig.js';
-import dayjs from 'dayjs';
+import { ref, nextTick } from 'vue'
 
 const props = defineProps({
-  comment: {
-    type: Object,
-    required: true
-  },
-  userInfo: {
-    type: Object,
-    default: () => ({ id: 0, name: '', avatar: '' })
-  }
-});
+  comment: { type: Object, required: true },
+  depth: { type: Number, default: 0 },
+  authorId: { type: Number, default: null }
+})
+const emit = defineEmits(['reply', 'like'])
 
-const emit = defineEmits(['reply', 'like']);
+const replyContent = ref('')
+const showForm = ref(false)
+const showReplies = ref(false)
+const textareaRef = ref(null)
 
-const replyContent = ref('');
-const showReplies = ref(true);
-const showReplyForm = ref(false);
+const getAvatar = (url) => {
+  if (!url) return ''
+  if (url.startsWith('http')) return url
+  return (import.meta.env.VITE_MINIO_URL || '') + url
+}
 
-const formatTime = (dateStr) => {
-  if (!dateStr) return '';
-  return dayjs(dateStr).format('YYYY-MM-DD HH:mm');
-};
+const timeAgo = (t) => {
+  if (!t) return ''
+  const now = Date.now()
+  const d = new Date(t).getTime()
+  const diff = Math.floor((now - d) / 1000)
+  if (diff < 60) return '刚刚'
+  if (diff < 3600) return Math.floor(diff / 60) + '分钟前'
+  if (diff < 86400) return Math.floor(diff / 3600) + '小时前'
+  if (diff < 2592000) return Math.floor(diff / 86400) + '天前'
+  return new Date(t).toLocaleDateString()
+}
 
-const getImageUrl = (url) => {
-  if (!url) return '';
-  return urlConfig.getUrl(url);
-};
-
-const toggleReplyForm = () => {
-  showReplyForm.value = !showReplyForm.value;
-  if (!showReplyForm.value) {
-    replyContent.value = '';
-  }
-};
-
-const cancelReply = () => {
-  replyContent.value = '';
-  showReplyForm.value = false;
-};
-
-const submitReply = () => {
-  if (!replyContent.value.trim()) return;
-
+const doReply = () => {
+  if (!replyContent.value.trim()) return
   emit('reply', {
     parentId: props.comment.id,
     toId: props.comment.fromId,
     toName: props.comment.fromName,
     toAvatar: props.comment.fromAvatar,
     content: replyContent.value
-  });
-};
+  })
+  replyContent.value = ''
+  showForm.value = false
+}
 
-const toggleReplies = () => {
-  showReplies.value = !showReplies.value;
-};
+const cancelReply = () => {
+  replyContent.value = ''
+  showForm.value = false
+}
 
-const handleChildReply = (replyData) => {
-  emit('reply', replyData);
-};
+defineExpose({ focusInput: () => { showForm.value = true; nextTick(() => textareaRef.value?.focus()) } })
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
 .comment-item {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
+  .comment-body { display: flex; gap: 12px; padding: 16px 0;
+    & + & { border-top: 1px solid var(--el-border-color-lighter); }
+  }
+  &.is-child {
+    border: none;
+    .comment-body { padding: 12px 0 12px 16px; margin-left: 44px; border-left: 2px solid var(--el-border-color-lighter); }
+  }
 }
-
-.comment-main {
-  padding: 20px;
-  background: #f8f9fa;
-  border-radius: 8px;
-  transition: all 0.3s ease;
+.cb-avatar {
+  width: 36px; height: 36px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+  img { width: 100%; height: 100%; object-fit: cover; }
 }
-
-.comment-main:hover {
-  background: #f0f2f5;
+.avatar-placeholder {
+  width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+  background: var(--el-fill-color); color: var(--el-text-color-secondary); font-size: 14px; font-weight: 600;
 }
-
-.reply-item {
-  background: #fff;
-  border-left: 3px solid #409eff;
-  padding: 15px;
-  border-radius: 6px;
-  margin-left: 60px;
-}
-
-.comment-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.comment-avatar {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  overflow: hidden;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #e8e8e8;
-}
-
-.comment-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.comment-avatar i {
-  font-size: 18px;
-  color: #999;
-}
-
-.comment-meta {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.comment-author {
-  font-size: 14px;
-  font-weight: 600;
-  color: #333;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.author-badge {
-  font-size: 11px;
-  color: #fff;
-  background: #409eff;
-  padding: 2px 6px;
-  border-radius: 10px;
-  font-weight: 500;
-}
-
-.comment-time {
-  font-size: 12px;
-  color: #999;
-}
-
-.comment-location {
-  font-size: 12px;
-  color: #999;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.comment-actions {
-  display: flex;
-  gap: 8px;
-}
-
-.action-btn {
-  background: none;
-  border: none;
-  color: #999;
-  cursor: pointer;
+.cb-main { flex: 1; min-width: 0; }
+.cb-header {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;
   font-size: 13px;
-  padding: 4px 8px;
-  border-radius: 4px;
-  transition: all 0.3s ease;
 }
-
-.action-btn:hover {
-  color: #409eff;
-  background: rgba(64, 158, 255, 0.1);
+.cb-name { font-weight: 600; color: #eb7340; }
+.cb-badge {
+  font-size: 11px; background: var(--theme-primary, #00a870); color: #fff;
+  padding: 1px 6px; border-radius: 10px;
 }
+.cb-reply-to { color: var(--el-text-color-secondary); }
+.cb-to-name { color: #409eff; }
+.cb-time, .cb-ip { color: var(--el-text-color-placeholder); font-size: 12px; }
+.cb-content { font-size: 14px; color: var(--el-text-color-primary); line-height: 1.7; word-break: break-word; margin-bottom: 8px; }
+.cb-actions { display: flex; gap: 20px; }
+.cb-act { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; font-size: 13px; color: var(--el-text-color-secondary); user-select: none; &:hover { color: var(--theme-primary, #00a870); } &.liked { color: #e74c3c; } }
+.act-num { font-size: 12px; }
+.act-text { font-size: 12px; }
 
-.like-btn.is-liked {
-  color: #409eff;
+.cb-form { margin-top: 10px; }
+.cb-textarea {
+  width: 100%; padding: 10px; border: 1px solid var(--el-border-color); border-radius: 6px;
+  font-size: 13px; font-family: inherit; resize: vertical; background: var(--el-bg-color);
+  color: var(--el-text-color-primary);
+  &:focus { outline: none; border-color: var(--theme-primary, #00a870); box-shadow: 0 0 0 2px rgba(0,168,112,.1); }
 }
+.cb-form-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+.cb-tip { font-size: 16px; }
+.cb-form-btns { display: flex; align-items: center; gap: 10px; }
+.cb-cancel { font-size: 13px; color: var(--el-text-color-secondary); cursor: pointer; &:hover { color: var(--el-text-color-primary); } }
 
-.comment-content {
-  margin-left: 48px;
-}
-
-.reply-info {
-  font-size: 12px;
-  color: #409eff;
-  margin-bottom: 4px;
-  font-weight: 500;
-}
-
-.comment-text {
-  font-size: 14px;
-  color: #444;
-  line-height: 1.6;
-  word-wrap: break-word;
-}
-
-/* 回复表单 */
-.reply-form {
-  margin-left: 48px;
-  margin-top: 15px;
-  padding: 15px;
-  background: white;
-  border-radius: 6px;
-  border: 1px solid #e8e8e8;
-}
-
-.reply-input-wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.reply-input {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #e8e8e8;
-  border-radius: 6px;
-  resize: vertical;
-  font-size: 13px;
-  font-family: inherit;
-  transition: all 0.3s ease;
-}
-
-.reply-input:focus {
-  outline: none;
-  border-color: #409eff;
-  box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.1);
-}
-
-.reply-actions {
-  display: flex;
-  gap: 10px;
-  justify-content: flex-end;
-}
-
-.cancel-btn {
-  background: #f5f5f5;
-  color: #666;
-  border: none;
-  padding: 6px 16px;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 13px;
-  transition: all 0.3s ease;
-}
-
-.cancel-btn:hover {
-  background: #e8e8e8;
-}
-
-.comment-footer {
-  margin-top: 15px;
-  margin-left: 48px;
-}
-
-.expand-btn {
-  background: none;
-  border: none;
-  color: #999;
-  cursor: pointer;
-  font-size: 13px;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  transition: all 0.3s ease;
-}
-
-.expand-btn:hover {
-  color: #409eff;
-}
-
-.reply-list {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
+.cb-toggle {
+  display: inline-block; font-size: 13px; color: var(--theme-primary, #00a870); cursor: pointer;
+  padding: 6px 0; user-select: none;
+  &:hover { text-decoration: underline; }
 }
 </style>

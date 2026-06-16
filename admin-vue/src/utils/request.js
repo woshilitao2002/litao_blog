@@ -31,9 +31,9 @@ http.interceptors.request.use(config => {
   const token = getToken();
   const url = config.url;
 
-  // 如果有token且不是刷新token的请求，则添加Authorization头
-  if (token && !url.includes("/user/refresh")) {
-    config.headers.Authorization = `Bearer ${token}`;
+  // Sa-Token 格式：直接传原始 Token，不拼 Bearer 前缀
+  if (token) {
+    config.headers.Authorization = token;
   }
 
   return config;

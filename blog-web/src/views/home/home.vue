@@ -268,7 +268,7 @@ const totalArticles = ref(0);
 const categoryList = ref([]);
 const tagList = ref([]);
 const params = ref({
-  PageNum: 1,
+  pageNum: 1,
   pageSize: 5,
 });
 const { proxy } = getCurrentInstance();
@@ -317,12 +317,10 @@ const getTag = async () => {
 const getArticleList = async () => {
   try {
     loading.value = true;
-
-    const response = await articleApi.getArticleList(params.value);
-    articleList.value = response.data.records;
-    console.log(response.data.records);
-
-    totalArticles.value = response.data.total;
+    const query = { pageNum: params.value.pageNum, pageSize: params.value.pageSize };
+    const response = await articleApi.getArticleList(query);
+    articleList.value = response?.data?.records || [];
+    totalArticles.value = response?.data?.total || 0;
   } catch (error) {
     console.error("获取文章列表失败:", error);
   } finally {
@@ -373,7 +371,7 @@ tagId: tag.id, tagName: tag.tagName, type:'tag'
   });
 };
 const change = (evt) => {
-  params.value.PageNum = evt;
+  params.value.pageNum = evt;
   getArticleList();
 };
 onMounted(async () => {

@@ -1,17 +1,23 @@
 package com.litao.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import com.litao.Result;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import com.litao.entity.BlogConfig;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import com.litao.service.BlogSiteManagementService;
 import lombok.extern.slf4j.Slf4j;
+import cn.dev33.satoken.annotation.SaCheckRole;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.parameters.P;
-import org.springframework.web.bind.annotation.*;
 /**
  * 网站信息管理
  * */
 @RestController
+@SaCheckRole("admin")
 @RequestMapping("/blogSiteManagement")
 @Slf4j
 public class BlogSiteManagementController {

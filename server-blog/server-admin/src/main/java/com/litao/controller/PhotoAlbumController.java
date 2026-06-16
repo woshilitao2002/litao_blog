@@ -2,20 +2,30 @@ package com.litao.controller;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.litao.Result;
-import com.litao.annotation.Idempotent;
-import com.litao.dto.PhotoAlbumDto;
-import com.litao.entity.BlogPhotoAlbum;
-import com.litao.service.PhotoAlbumService;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import com.litao.Result;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+import com.litao.annotation.Idempotent;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+import com.litao.dto.PhotoAlbumDto;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+import com.litao.entity.BlogPhotoAlbum;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+import com.litao.service.PhotoAlbumService;
+import lombok.extern.slf4j.Slf4j;
+import cn.dev33.satoken.annotation.SaCheckRole;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.HashMap;
 import java.util.Map;
 
 @RestController
+@SaCheckRole("admin")
 @RequestMapping("/albums")
 @Slf4j
 public class PhotoAlbumController {

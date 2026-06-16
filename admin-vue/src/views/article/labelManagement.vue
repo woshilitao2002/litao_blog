@@ -17,10 +17,10 @@
       </div>
       <el-row :gutter="10">
         <el-col :span="2" :xs="12" :sm="6" :md="3" :lg="2" :xl="1">
-          <el-button v-role="['1']" @click="add" :icon="Plus" type="primary" plain>{{ t('btn.add') }}</el-button>
+          <el-button v-permission="'tag:manage'" @click="add" :icon="Plus" type="primary" plain>{{ t('btn.add') }}</el-button>
         </el-col>
         <el-col :span="2" :xs="12" :sm="6" :md="3" :lg="2" :xl="1">
-            <el-button v-role="['1']" @click="batchDelete" type="danger" plain :disabled="selectedRows.length === 0" :icon="Delete">{{ t('tag.batchDelete') }}</el-button>
+            <el-button v-permission="'tag:delete'" @click="batchDelete" type="danger" plain :disabled="selectedRows.length === 0" :icon="Delete">{{ t('tag.batchDelete') }}</el-button>
           </el-col>
       </el-row>
       <div style="margin-top: 15px;">
@@ -39,7 +39,7 @@
              {{ scope.row.updateTime && dateFormatYmd(scope.row.updateTime, 'YYYY-MM-DD HH:mm:ss') }}
             </template>
           </el-table-column>
-          <el-table-column align="center" v-role="['1']" fixed="right" :label="t('article.operation')" width="120">
+          <el-table-column align="center" v-permission="'tag:delete'" fixed="right" :label="t('article.operation')" width="120">
             <template #default="scope">
               <el-button link @click="update(scope.row)" size="small" style="margin-right: 5px;" :icon="Edit">
                 {{ t('btn.edit') }}

@@ -8,7 +8,7 @@
         <div v-if="isMobile" class="mobile-menu-btn">
           <el-icon
             @click="toggleSidebar"
-            class="iconfont icon-caidan"
+            class="iconfont icon-zhedie1"
           ></el-icon>
         </div>
 
@@ -76,14 +76,8 @@
           <el-dropdown>
             <span class="user-avatar">
               <el-avatar
-                v-if="!usestore.userInfo.avatar"
                 :size="32"
-                src="https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png"
-              />
-              <el-avatar
-                v-else
-                :size="32"
-                :src="minioUrl + usestore.userInfo.avatar"
+                :src="usestore.userInfo?.avatar ? (minioUrl || '') + usestore.userInfo.avatar : 'https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png'"
               />
             </span>
 
@@ -97,7 +91,7 @@
             </template>
           </el-dropdown>
           <span class="username">{{
-            usestore.userInfo && usestore.userInfo.username ? usestore.userInfo.username : ''
+            usestore.userInfo?.nickname || usestore.userInfo?.username || ''
           }}</span>
         </div>
       </div>
@@ -219,7 +213,7 @@ const logout = () => {
           background-color: var(--el-fill-color-light);
         }
 
-        .icon-caidan {
+        .icon-zhedie1 {
           font-size: 20px;
           color: var(--breadcrumb-active);
         }

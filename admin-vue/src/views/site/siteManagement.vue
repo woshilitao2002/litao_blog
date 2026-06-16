@@ -25,7 +25,7 @@
             </div>
           </template>
           <template #default>
-            <el-form :model="form" v-role="['1']">
+            <el-form :model="form" v-permission="'site:manage'">
 
               <el-form-item style="height: 195px;">
                 <div class="blog_avatar" :style="{
@@ -115,7 +115,7 @@
       >
       <el-col :xs="24" :sm="12"
         ><el-card>
-          <el-form :model="form" v-role="['1']">
+          <el-form :model="form" v-permission="'site:manage'">
             <el-form-item :label="t('site.qq')">
               <div class="contact-uploader" :style="{
                 backgroundImage: form.qq ? `url(${form.qq})` : 'none',

@@ -164,9 +164,14 @@ const addMessage = (type, rawContent) => {
   }
 }
 
-/** 打开弹窗时标记所有为已读 */
-const markAllRead = () => {
+/** 打开弹窗时标记所有为已读（本地 + 后端 Redis） */
+const markAllRead = async () => {
   messages.value.forEach(m => m.read = true)
+  // 通知后端标记已读，防止刷新后重复推送
+  const articleIds = [...new Set(messages.value.filter(m => m.articleId).map(m => m.articleId))]
+  for (const id of articleIds) {
+    await markMessageRead(id).catch(() => {})
+  }
 }
 
 /**

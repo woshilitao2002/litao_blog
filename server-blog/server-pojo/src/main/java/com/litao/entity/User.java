@@ -1,14 +1,10 @@
 package com.litao.entity;
 
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
-
 import java.util.Date;
 
 @Data
@@ -25,8 +21,6 @@ public class User {
     private String password;
     @TableField("phone")
     private String phone;
-    @TableField("role")
-    private Character role;
     @TableField("sex")
     private Character sex;
     @TableField("avatar")
@@ -42,5 +36,11 @@ public class User {
     @TableField("update_time")
     private Date updateTime;
 
-
+    // 非数据库字段，从 sys_role 关联查询
+    @TableField(exist = false)
+    private String roleCode;
+    @TableField(exist = false)
+    private String roleName;
+    @TableField(exist = false)
+    private Long roleId;
 }
