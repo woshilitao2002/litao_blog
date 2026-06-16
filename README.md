@@ -118,6 +118,11 @@
 mysql -u root -p litao_blog < litao_blog.sql
 ```
 
+> 新增表（需手动执行）：
+> - `blog_message` — 留言板
+> - `blog_link` — 友链
+> - `blog_chat_message` — 聊天消息
+
 ### 2. 后端
 
 ```bash
