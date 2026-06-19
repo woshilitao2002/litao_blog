@@ -5,7 +5,12 @@ import cn.dev33.satoken.stp.StpUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.litao.Result;
 import com.litao.entity.*;
-import com.litao.service.*;
+import com.litao.listener.OnlineUserListener;
+import com.litao.service.ArticleService;
+import com.litao.service.CommentService;
+import com.litao.service.SysMenuService;
+import com.litao.service.SysRoleService;
+import com.litao.service.UserInfoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -28,7 +33,6 @@ public class DashboardController {
     @Autowired private SysRoleService sysRoleService;
     @Autowired private SysMenuService sysMenuService;
     @Autowired private CommentService commentService;
-    @Autowired private MessageService messageService;
 
     /**
      * 首页核心统计数据
@@ -57,7 +61,7 @@ public class DashboardController {
         data.put("commentCount", commentCount);
         data.put("messageCount", commentCount);
 
-        int onlineCount = messageService.getOnlineCount();
+        int onlineCount = OnlineUserListener.getOnlineUsers().size();
         data.put("onlineCount", onlineCount);
 
         return Result.sccuess(data);

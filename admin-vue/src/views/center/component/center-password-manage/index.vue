@@ -52,8 +52,7 @@
 
 <script setup>
 import { ref } from 'vue'
-import { ElMessage } from 'element-plus'
-import { Lock } from '@element-plus/icons-vue'
+
 import { putUserPassword } from '@/api/user'
 import userStore from '@/store/userStore'
 import { useI18n } from 'vue-i18n'

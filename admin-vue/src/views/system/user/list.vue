@@ -12,15 +12,15 @@
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-button @click="search" type="primary" :icon="Search">{{ t('btn.search') }}</el-button>
-          <el-button @click="cSearch" :icon="Refresh">{{ t('btn.reset') }}</el-button>
+          <el-button @click="search" type="primary"><template #icon><i-ep-search /></template>{{ t('btn.search') }}</el-button>
+          <el-button @click="cSearch"><template #icon><i-ep-refresh /></template>{{ t('btn.reset') }}</el-button>
         </el-form-item>
       </el-form>
     </div>
 
     <!-- 操作按钮 -->
     <div class="action-row">
-      <el-button v-permission="'system:user:add'" @click="add" :icon="Plus" type="primary" plain>{{ t('btn.add') }}</el-button>
+      <el-button v-permission="'system:user:add'" @click="add" type="primary" plain><template #icon><i-ep-plus /></template>{{ t('btn.add') }}</el-button>
     </div>
 
     <!-- 表格 -->
@@ -63,13 +63,13 @@
           <template #default="scope">
             <template v-if="scope.row.id !== 1">
               <el-tooltip effect="dark" :content="t('btn.edit')" placement="top">
-                <el-button v-permission="'system:user:edit'" @click="update(scope.row)" :icon="Edit" link type="primary" size="small" />
+                <el-button v-permission="'system:user:edit'" @click="update(scope.row)" link type="primary" size="small"><template #icon><i-ep-edit /></template></el-button>
               </el-tooltip>
               <el-tooltip effect="dark" :content="t('user.resetPassword')" placement="top">
-                <el-button v-permission="'system:user:resetPwd'" @click="openResetPwd(scope.row)" :icon="Key" link type="warning" size="small" />
+                <el-button v-permission="'system:user:resetPwd'" @click="openResetPwd(scope.row)" link type="warning" size="small"><template #icon><i-ep-key /></template></el-button>
               </el-tooltip>
               <el-tooltip effect="dark" :content="t('btn.delete')" placement="top">
-                <el-button v-permission="'system:user:delete'" @click="handleClick(scope.row)" :icon="Delete" link type="danger" size="small" />
+                <el-button v-permission="'system:user:delete'" @click="handleClick(scope.row)" link type="danger" size="small"><template #icon><i-ep-delete /></template></el-button>
               </el-tooltip>
               <el-tooltip v-if="scope.row.delFlag === '1'" v-permission="'system:user:delete'" effect="dark" :content="t('btn.recover')" placement="top">
                 <el-button @click="onsubhf(scope.row)" :icon="hf" link type="success" size="small" />
@@ -128,9 +128,8 @@
 </template>
 
 <script setup>
-import { Search, Refresh, Plus, Edit, Delete, Key } from '@element-plus/icons-vue'
+
 import hf from '@/assets/svg/hf.svg?component'
-import { ElMessageBox } from 'element-plus'
 import { getUser, getUserById, addUserList, updateUser, deleteUser, putUserE } from '@/api/user'
 import http from '@/utils/request'
 import { ref, onMounted, getCurrentInstance, reactive } from 'vue'

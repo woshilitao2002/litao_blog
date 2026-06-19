@@ -234,7 +234,7 @@
 
 <script setup>
 import { ref, onMounted, getCurrentInstance, computed,onBeforeUnmount } from "vue";
-import { View } from "@element-plus/icons-vue";
+
 import HeaderHome from "../../components/HeaderHome/index.vue";
 import skeletonDefalut from "./component/skeletonDefault/index.vue";
 import skeleteonTemplate from "./component/skeletonTemplate/index.vue";

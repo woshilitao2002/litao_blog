@@ -37,7 +37,7 @@
           </div>
           <div class="message-actions">
             <el-icon class="delete-btn" @click.stop="handleDelete(msg, index)" title="删除消息">
-              <Delete />
+              <i-ep-delete />
             </el-icon>
           </div>
         </div>
@@ -54,7 +54,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { Delete } from '@element-plus/icons-vue'
+
 import { useSSE, markMessageRead } from '@/composables/useSse'
 import { useUserStore } from '@/stores/user'
 

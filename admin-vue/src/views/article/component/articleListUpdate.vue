@@ -105,8 +105,7 @@
 </template>
 
 <script setup>
-import { DocumentChecked, Plus } from "@element-plus/icons-vue";
-import { ElMessage } from "element-plus";
+
 import { uploadImage, getArticleDetail, updateArticle } from '@/api/article';
 import { getCategoryDict } from '@/api/ArticleCategory';
 import { getTagDictionary } from '@/api/ArticleTag';

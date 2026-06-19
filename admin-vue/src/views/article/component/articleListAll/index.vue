@@ -159,7 +159,7 @@
 </template>
 
 <script setup>
-import { View, Star, StarFilled, Picture } from '@element-plus/icons-vue';
+
 import { ref, onMounted } from 'vue';
 
 const props = defineProps({

@@ -72,8 +72,18 @@ export default {
     requiredUsername: '请输入您的账号',
     requiredPassword: '请输入您的密码',
     requiredCode: '请输入验证码',
+    loading: '加载中',
     langZh: '中文简体',
-    langEn: 'English'
+    langEn: 'English',
+    slogan: '记录思考，分享生活',
+    subtitle: '每一篇文章，都是一次心灵的对话',
+    feature1: '原创文章管理，轻松发布与编辑',
+    feature2: '简洁高效的后台，专注于内容创作',
+    feature3: '留言互动，连接每一位读者',
+    welcomeBack: '欢迎回来',
+    welcomeDesc: '请使用您的账号登录系统',
+    layoutCard: '经典分栏',
+    layoutFull: '全屏分栏'
   },
   header: {
     collapse: '点击折叠',
@@ -405,5 +415,11 @@ export default {
     uploadFormatError: '上传图片只能是 JPG/PNG 格式!',
     avatarSizeError: '上传头像图片大小不能超过 2MB!',
     bgSizeError: '上传背景图片大小不能超过 5MB!'
-  }
+  },
+  // 菜单名（中文直译，消除 i18n 警告）
+  '路由背景': '路由背景',
+  '友链管理': '友链管理',
+  '评论管理': '评论管理',
+  '在线用户': '在线用户',
+  '系统监控': '系统监控'
 }

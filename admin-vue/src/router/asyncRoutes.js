@@ -1,8 +1,8 @@
 import router from './index'
 import http from '@/utils/request'
 import { getToken } from '@/utils/Cookie'
+import userStore from '@/store/userStore'
 
-// 路径 → 组件映射表（所有可动态加载的页面）
 const componentMap = {
   '/home': () => import('@/views/home/index.vue'),
   '/route': () => import('@/views/route/index.vue'),
@@ -22,30 +22,21 @@ const componentMap = {
   '/system/user/list': () => import('@/views/system/user/list.vue'),
   '/system/role': () => import('@/views/system/role/index.vue'),
   '/system/menu': () => import('@/views/system/menu/index.vue'),
+  '/monitor/online': () => import('@/views/monitor/online/index.vue'),
 }
 
-// 已加载标记
 let menuLoaded = false
 
-/**
- * 将后端菜单树转为 Vue Router 路由
- */
 function menuTreeToRoutes(menuTree) {
   return menuTree
     .map(item => {
-      // 如果数据库有 component 字段就用它，否则用 componentMap
       const comp = item.component || componentMap[item.path]
-      if (!comp && !item.children?.length) return null // 跳过无组件又无子菜单的
-
+      if (!comp && !item.children?.length) return null
       const route = { path: item.path, meta: { title: item.menuName, icon: item.icon || '' } }
       if (comp) route.component = comp
-
       if (item.children?.length) {
         const children = menuTreeToRoutes(item.children).filter(Boolean)
-        if (children.length > 0) {
-          route.children = children
-          route.redirect = children[0].path
-        }
+        if (children.length > 0) { route.children = children; route.redirect = children[0].path }
         if (!comp && children.length === 0) return null
       }
       return route
@@ -53,45 +44,51 @@ function menuTreeToRoutes(menuTree) {
     .filter(Boolean)
 }
 
-/**
- * 从后端加载菜单并动态注入路由（登录后调用一次）
- */
+function registerRoutes(menuData) {
+  const dynamicRoutes = menuTreeToRoutes(menuData)
+  dynamicRoutes.forEach(route => router.addRoute('layout', route))
+  // 未在菜单表中但需要动态访问的路由（如相册详情）
+  router.addRoute('layout', {
+    path: '/photo/photoList/:albumId',
+    component: () => import('@/views/photo/photoList.vue'),
+    meta: { title: 'photoAlbum', hidden: true }
+  })
+  router.addRoute('layout', {
+    path: '/:matchPath(.*)',
+    name: '404',
+    component: () => import('@/views/notfound/404.vue'),
+    meta: { hidden: true }
+  })
+  menuLoaded = true
+}
+
 export async function loadDynamicRoutes() {
+  // 标记路由是否加载完毕，加载完毕直接返回true
   if (menuLoaded) return true
+  //如果token不存在，返回false
   if (!getToken()) return false
 
+  const store = userStore()
+
+  // 1. Pinia localStorage 缓存（跨会话持久化）
+  const cached = store.getMenuCache()
+  if (cached) { registerRoutes(cached); return true }
+
+  // 2. 请求后端
   try {
     const res = await http.get('/menu/userTree')
     if (res.code !== 200 || !res.data?.length) return false
-
-    const dynamicRoutes = menuTreeToRoutes(res.data)
-
-    // 全部挂到 layout 下
-    dynamicRoutes.forEach(route => {
-      router.addRoute('layout', route)
-    })
-
-    // 404 必须最后添加
-    router.addRoute('layout', {
-      path: '/:matchPath(.*)',
-      name: '404',
-      component: () => import('@/views/notfound/404.vue'),
-      meta: { hidden: true }
-    })
-
-    menuLoaded = true
+    store.setMenuCache(res.data)
+    registerRoutes(res.data)
     return true
   } catch {
     return false
   }
 }
 
-/**
- * 重置（退出登录时调用）
- */
 export function resetDynamicRoutes() {
   menuLoaded = false
-  // 重新加载页面来清除路由
+  userStore().clearMenuCache()
   location.reload()
 }
 

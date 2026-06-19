@@ -186,9 +186,8 @@
 </template>
 
 <script setup>
-import { Plus } from "@element-plus/icons-vue";
+
 import { ref, onMounted } from "vue";
-import { ElMessage } from "element-plus";
 import { getBlogSiteInfo, updateBlogSiteInfo } from "@/api/blogSite";
 import { uploadFile } from "@/api/upload";
 import { getMinioResourceUrl } from "@/utils/resourceUtils";

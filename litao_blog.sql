@@ -11,7 +11,7 @@
  Target Server Version : 80042 (8.0.42)
  File Encoding         : 65001
 
- Date: 16/06/2026 12:58:32
+ Date: 18/06/2026 12:00:25
 */
 
 SET NAMES utf8mb4;
@@ -39,7 +39,8 @@ CREATE TABLE `blog_article`  (
   `thumbs_up_times` int NULL DEFAULT NULL COMMENT '文章点赞次数',
   `reading_duration` double NULL DEFAULT NULL COMMENT '文章阅览时长',
   `article_order` int NULL DEFAULT NULL COMMENT '排序 1 最大 往后越小 用于置顶文章的排序',
-  PRIMARY KEY (`id`) USING BTREE
+  PRIMARY KEY (`id`) USING BTREE,
+  INDEX `idx_status_time`(`status` ASC, `create_time` ASC) USING BTREE
 ) ENGINE = InnoDB AUTO_INCREMENT = 47 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_bin ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -49,14 +50,14 @@ INSERT INTO `blog_article` VALUES (18, '博客开发记录......持续更新', 1
 INSERT INTO `blog_article` VALUES (19, 'Vue3动态渲染组件$t动态切换时更新失效', 1, 11, '<h2 style=\"text-align: start;\">bug还原</h2><p style=\"text-align: start;\">我们在项目内编写高级组件时，会定义好一个schema，比如很多UI库的表格，可以通过传入columns来进行渲染表格列。<br>我封装的组件则是以以下的配置形式来动态渲染表单</p><p style=\"text-align: start;\">ts 复制代码 </p><pre><code class=\"language-ts\">{\n  name: {\n    key: \'name\',\n    label: $t(\'page.manage.dept.name\'),\n    type: \'Input\',\n    required: true,\n    props: {\n      maxlength: 20,\n      \'show-count\': true,\n      placeholder: $t(\'common.pleaseEnter\') + $t(\'page.manage.dept.name\')\n    }\n  },\n  order: {\n    key: \'order\',\n    label: $t(\'page.manage.common.order\'),\n    type: \'InputNumber\',\n    props: {\n      min: 1,\n      max: 9999,\n      placeholder: $t(\'common.pleaseEnter\') + $t(\'page.manage.common.order\')\n    }\n  },\n}</code></pre><p style=\"text-align: start;\">那么我们在使用这个schema时，通常是以对象的形式定义为响应式的对象，这样的话，我可以实时的修改配置，组件内也会随之更新，但是国际化切换却有问题，切换中英文的时候，组件的label并没有实时切换，那么这个问题出现的原因就是我们传入的列在传入到下一个组件后 $t 响应式失效了。</p><h2 style=\"text-align: start;\">如何解决</h2><p style=\"text-align: start;\">那么，如何解决呢？<br>其实很简单，很多表格的源码里，传入的schema都是使用箭头函数来传入的，也就是使用schema之前，会使用hooks来传入参数，然后再返回，这里我们既可以对列表进行类型限制(传入泛型)，也可以传入箭头函数，通过计算属性来获得有响应式的 schema ，如果说只是需要解决国际化响应式的问题，那么我们在传入列表schema，使用箭头函数来传入就好了，这样就能保持$t的响应式。</p><p style=\"text-align: start;\">代码如下，组件内也对箭头函数的返回值进行获取就可以了</p><p style=\"text-align: start;\">ts 复制代码 </p><pre><code class=\"language-ts\">() =&gt; ({\n  name: {\n    key: \'name\',\n    label: $t(\'page.manage.dept.name\'),\n    type: \'Input\',\n    required: true,\n    props: {\n      maxlength: 20,\n      \'show-count\': true,\n      placeholder: $t(\'common.pleaseEnter\') + $t(\'page.manage.dept.name\')\n    }\n  },\n  order: {\n    key: \'order\',\n    label: $t(\'page.manage.common.order\'),\n    type: \'InputNumber\',\n    props: {\n      min: 1,\n      max: 9999,\n      placeholder: $t(\'common.pleaseEnter\') + $t(\'page.manage.common.order\')\n    }\n  })\n}</code></pre><h2 style=\"text-align: start;\">进阶一些的问题</h2><p style=\"text-align: start;\">那么我们顺利的解决了响应式的问题，但是又出现了一个新的情况，就是我的组件内一些选项可能是动态渲染的，比如我要获取人员选择呀、菜单选择之类的，箭头函数的话是不能修改内部的值的，那么我们应该如解决呢？<br>这里我的解决方式是使用 hooks 代码如下</p><p style=\"text-align: start;\">ts 复制代码 </p><pre><code class=\"language-ts\">import type { Reactive } from \'vue\';\nimport { computed, reactive } from \'vue\';\nimport type { ConfigFormObjectType, Recordable } from \'@/components/advanced/config-form/config-form-type\';\n\ntype FieldsFn&lt;T extends Recordable = Recordable&gt; = () =&gt; ConfigFormObjectType&lt;T&gt;;\n\nfunction useConfigForm&lt;T extends Recordable = Recordable&gt;(fields: FieldsFn&lt;T&gt;) {\n  // 既要 响应式(reactive) 又要 国际化的响应式(箭头函数 + computed)\n  const formFields = computed&lt;Reactive&lt;ConfigFormObjectType&lt;T&gt;&gt;&gt;(() =&gt; reactive(fields()));\n  return formFields;\n}\n\nexport { useConfigForm };</code></pre><p style=\"text-align: start;\">hooks 使用方式</p><p style=\"text-align: start;\">ts 复制代码 </p><pre><code class=\"language-ts\">const formFields = useConfigForm&lt;Model&gt;(() =&gt; ({\n  name: {\n    key: \'name\',\n    label: $t(\'page.manage.dept.name\'),\n    type: \'Input\',\n    required: true,\n    props: {\n      maxlength: 20,\n      \'show-count\': true,\n      placeholder: $t(\'common.pleaseEnter\') + $t(\'page.manage.dept.name\')\n    }\n  },\n  order: {\n    key: \'order\',\n    label: $t(\'page.manage.common.order\'),\n    type: \'InputNumber\',\n    props: {\n      min: 1,\n      max: 9999,\n      placeholder: $t(\'common.pleaseEnter\') + $t(\'page.manage.common.order\')\n    }\n  },\n})</code></pre><p style=\"text-align: start;\">这样即对用户传入的箭头函数进行了计算属性，也保持了原来schema的响应式，完美的解决了schema的响应式问题和国际化$t的响应式问题。<br>这里返回的是响应式的 formFields，可以实时的对formFields内的数据进行修改，修改后也能响应式的更新到组件内部。</p><p style=\"text-align: start;\">你们还有更好的解决方式吗？欢迎评论</p><p><br></p>', '/litao/99fa8d64-8828-4ef4-8d94-90fb9fd7a379.jpg', 1, 1, 1, '', '2025-03-25 18:47:46', '2026-05-30 16:25:00', '封装的高级组件，组件内部$t渲染的label在切换国际化时响应式失效，不能实时更新', 5, 1, NULL, NULL);
 INSERT INTO `blog_article` VALUES (20, '如何处理Promise.reject返回的数据', 1, 11, '<p style=\"text-align: start;\">通常我们的项目里都会封装axios 而比较重要的则是如何拦截axios的返回值 对返回值进行过滤后 再返回给我们的请求方法 这样的好处是可以对返回值进行一次预处理 或者是全局处理等</p><p style=\"text-align: start;\">而最近我在使用项目里二次封装的axios时 遇到了一个问题 代码如下</p><pre><code class=\"language-js\">// 添加响应拦截器\nhttp.interceptors.response.use(\n  function (response) {\n    return response.data;\n  },\n  function (error) {\n    return Promise.reject(error);\n  }\n);</code></pre><p style=\"text-align: start;\">上面是简化过的代码 就是在进行响应拦截时 我们遇到正常的请求 是直接返回 response.data 从而我们可以在 .then 回调里拿到返回的数据 但是当后端报错了 走 error 回调的时候 我们返回的是 一个Premise.rejcet(error) 我们无法通过.then获取到返回的数据<br>有这样一个场景 如果我们是点击保存的时候 给按钮增加了一个loading效果 那我们怎么知道后端报错了 然后关闭loading呢 我去 MDN官方文档上看了Promise的使用方法 <a href=\"https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise/reject\" target=\"\">Promise.reject</a> 原来使用 .catch方法就可以捕获到reject返回的错误 一直没有处理过类似的问题 所以一直不知道这个使用方式 说起来挺尴尬的 公司里大部分人都不知道可以这样</p><p style=\"text-align: start;\">其实后端报错不应该返回 status = 500 因为那种保存报错不是 服务器/后端代码 的错误 而是后端在校验数据时抛出的错误 后端图方便 直接抛的是全局异常 并没有定义规范的 code 和错误信息去抛出 而是直接暴力抛出全局异常 这样的异常http状态是 500 对前端非常不友好 因为 我们需要去 .catch 才能捕获到异常<br>而如果接口返回 http状态是 200 且定义了 错误 code 和错误信息 我们只需要在 .then 方法里去判断code即可</p><p style=\"text-align: start;\">实际上 http 状态是 500 这种错误应该是服务端代码写的有问题 正常的错误提示不应该用 500 的状态 应该使用错误code 和提示信息 不过能学习到 promise.catch方法还是挺开心的</p><p><br></p>', '/litao/673453ca-e24b-4692-b6cc-eaa0b83a5164.jpg', 2, 1, 1, '', '2026-03-25 18:53:15', '2026-05-30 10:50:00', '本文讲述了我在工作中使用Promise时遇到的问题', 1, NULL, NULL, NULL);
 INSERT INTO `blog_article` VALUES (21, 'vue2/3如何快速重置表单数据', 1, 11, '# vue2 中的解决方案\n\n```js\nexport default {\n  data() {\n    return {\n      formData: {\n        name: \"\",\n      },\n    };\n  },\n  methods: {\n    clearFormData() {\n      //    1、Object.assign 合并初始对象的属性\n      Object.assign(this.formData, this.$options.data().formData);\n      //    2、或者 直接等于也可以\n      this.formData = this.$options.data().formData;\n    },\n  },\n};\n```\n\n原理：\n因为 data 是一个函数 vue 将 data 函数赋值在$options上 所以在调用 this.$options.data() 获取到的数据是函数的返回值 由于函数存在闭包的特性 所以返回的数据是新的一份值 也就是初始值\n\n# vue3 中的解决方案\n\n1、函数方案 利用闭包的特性\n\n```js\nconst originData = () => ({\n  name: \"\",\n});\nconst formData = reactive(originData());\n\nconst clearFormData = () => {\n  Object.assign(formData, originData());\n};\n```\n', '/litao/a66afe37-dcaf-4286-8653-8d694e4b4f80.png', 2, 1, 1, '', '2026-04-01 15:26:41', '2026-06-15 13:10:00', '111111111', 1, NULL, NULL, NULL);
-INSERT INTO `blog_article` VALUES (22, 'js基础复习', 1, 11, '# 1.js的数据类型分为:基本数据类型和引用数据类型\n  基本数据类型有:字符串(String),数值(Number),布尔(Boolean),定(Null),未定义（Undefined）、Symbol。\n  引用数据类型有:对象Object,数组Array,函数Function还有两个特殊的对象分别是正则RegExp和日期Date\n\n#  2. Null和undefined的区别\n  undefined是js的历史遗留bug，他们两个的区别一个是未定义，一个是定义了但是值未空\n\n\n#  3. 作用域：就是在规定范围类有效，离开后就无效，作用域分为全局作用域和局部作用域\n  作用域链：这是一种查找规则比如我们有一个函数这个函数里面有一个叫a的变量字面量是10然后这个函数内部也有一个函数也有一个相同的变量当我们使用这个相同的变量时按照就近原则开始查找没找到就往上找就形成了作用域链\n\n# 4.var,let,const区别\nvar:存在变量提升，也就是说跨域先使用后生命，var不存在块级作用域并且var跨域重复多次生命。而let和const就不存在\nvar和let修改变量值而const不能因为const是常量，常量不能修改\n\n5.事件流事件完整执行过程中的流动路径\n事件流分两个主要阶段，一个是捕获阶段，一个是冒泡阶段，捕获阶段就是从(这里的大也就是dom的根元素)大到小进行执行也就是从上到下，而冒泡阶段就是从小到大也就是从下到上执行，我们通过对addEventListenr设置它的第三个参数来确定是捕获还是冒泡\n\n6.事件委托，从字就能看出他是什么意思，我举一个例子，就是我有一个父盒子然后下面有很多字盒子，以往我们都需要对每个子盒子进行遍历然后绑定事件有了事件委托我们只需要对父盒子绑定事件然后通过事件对象里面的target进行委托，这样就能是哪个子盒子委托的\n\n7.能讲一下浅克隆和深度克隆吗\n从字面意思就能理解他们的作用是什么，浅克隆就是克隆外层的简单值对于内层引用类型的拷贝的是地址值，浅克隆跨域通过手写，或者Object下内置了一个方法还跨域通过展开运算符进行浅克隆，然后深克隆就是跨域克隆最内层的复杂数据类型跨域通过手写递归函数实现或者第三方库\n\n\n8.能讲一下事件循坏吗？\n由于js是单线程的，然后js就引入了基于事件循坏的并发模型来模拟并发编程，事件循坏主要负责处理同步代码和异步代码的执行流程，从而不会因为阻塞而导致程序出现卡顿现象，事件循坏的任务分为宏任务和微任务，宏任务就是处理浏览器的异步代码而微任务就是处理js引擎的异步代码，浏览器的异步代码有script脚本已经定时器用户交互事件等，而js引擎的异步代码有Promise.then(),执行流程是先执行同步代码空间时间内依次处理微任务队列中的代码直到微任务代码全部执行完出栈后执行宏任务\n\n9.垃圾回收机制\njs内存的分配和回收是自动完成后，内存在不使用的适合会有垃圾回收机制进行回收。js中内存分配的生命周期有内存分配也就是我们声明变量的适合，内存使用，也就是读写操作也就是使用变量函数等，然后垃圾回收机制由垃圾回收器进行回收，全局变量一遍不会回收只有当页面关闭才会回收，一般局部变量不用了就会被自动回收，如果内存未被正确释放或者回收就会导致内存泄漏：内存泄漏就是系统为程序分配相应内存时由于某个原因导致该内存未能正确释放，垃圾回收机制的常用算法有引用计数法和标记清楚，ie就是采用了引用计数法，引用计数法的原理就是每使用一次就累加一次不用了就减直到减为0就释放该部分内存，引用计数法存子一个漏洞会出现循坏引用，就是两个对象相互引用导致他们永远不可能被减到0被释放而标记清楚法就是从根部开始扫描js中也就是全局对象开始扫描，一层一层往下扫找到了就不回收没有找到就进行回收。\n\n10.闭包\n闭包就是内存函数+外层函数的变量，就是我有一个函数a然后函数a中有一个函数b函数b使用了函数a的变量两者进行了捆绑就形成了闭包，主要用于数据的封装防止外部擅自修改，我的主页使用场景主要时比如购物车价格计算\n\n11.箭头函数和普通函数区别\n他们的主要区别在this问题，箭头函数不会创建this，他的内部this执行的是他的上一级而普通函数会创建this执行的是他的调用者\n\n11.new的过程\n首先是在内存中创建一个新的对象这个对象叫实例化对象，然后this指向这个新的对象，执行构造函数代码通过this为实例对象添加新的属性\n最后返回一个新的对象\n\n12.原型和原型链\n每个对象中都存在原型，原型就是一个对象也叫原型对象，比如构造函数里面自带一个prototype的原型对象，而原型链是一种查找规则首先从实例对象__proto__这个__proto__叫对象原型它指向当前构造函数的prototype而prototype也会有一个__proto__指向父级的prototype直到指向为null这种查找规则形成了一种链也就是原型链\n\n13.call,apply,bind区别\n他们三个但是改变this指向，call,apply会立即调用而bind不会需要把它赋值给一个变量然后调用那个变量才会指向还有apply的第二参数的传参形式不一样apply数组参数。\n14.什么是防抖什么是节流他们的区别\n节流就是单位时间内，频繁触发，只执行一次\n防抖技术单位时间内频繁触发，只执行最后一次，\n他们两个的区别是节流适合高频触发下而防抖适合频率不是特别高，他们的核心原理都是采用了闭包和定时器的延迟，防抖场景有比如我们为一个输入框设计输入请求，我们不希望它每输入一个就请求一次而是在单位时间内只执行最后一次，而节流的场景有比如我们为一个视频设计一个历史缓存功能，需要缓存视频的播放时间，我们不需要它高频率缓存而是间隔1秒缓存一次。\n15能将一些promise吗\npromise是一个对象，用来表示异步操作的状态，默认有三种状态一种是默认值一种是兑现成功一种是兑现失败兑现成功是promise的.then方法兑现失败使用promise的.catch\n16.回调地狱\n回调地狱就是在一个回调函数里面声明一个回调函数然后一直声明下去可能就会出发回调地狱问题，缺点就是代码可读性差异常无法捕获，然后可以通过.then或者async/await', '/litao/bdcb5726-0418-49af-b2af-b34df87c7f4f.png', 1, 1, 1, '', '2025-04-12 18:22:01', '2026-06-15 13:00:00', 'js面试基础理解', 3, NULL, NULL, NULL);
+INSERT INTO `blog_article` VALUES (22, 'js基础复习', 1, 11, '# 1.js的数据类型分为:基本数据类型和引用数据类型\n  基本数据类型有:字符串(String),数值(Number),布尔(Boolean),定(Null),未定义（Undefined）、Symbol。\n  引用数据类型有:对象Object,数组Array,函数Function还有两个特殊的对象分别是正则RegExp和日期Date\n\n#  2. Null和undefined的区别\n  undefined是js的历史遗留bug，他们两个的区别一个是未定义，一个是定义了但是值未空\n\n\n#  3. 作用域：就是在规定范围类有效，离开后就无效，作用域分为全局作用域和局部作用域\n  作用域链：这是一种查找规则比如我们有一个函数这个函数里面有一个叫a的变量字面量是10然后这个函数内部也有一个函数也有一个相同的变量当我们使用这个相同的变量时按照就近原则开始查找没找到就往上找就形成了作用域链\n\n# 4.var,let,const区别\nvar:存在变量提升，也就是说跨域先使用后生命，var不存在块级作用域并且var跨域重复多次生命。而let和const就不存在\nvar和let修改变量值而const不能因为const是常量，常量不能修改\n\n5.事件流事件完整执行过程中的流动路径\n事件流分两个主要阶段，一个是捕获阶段，一个是冒泡阶段，捕获阶段就是从(这里的大也就是dom的根元素)大到小进行执行也就是从上到下，而冒泡阶段就是从小到大也就是从下到上执行，我们通过对addEventListenr设置它的第三个参数来确定是捕获还是冒泡\n\n6.事件委托，从字就能看出他是什么意思，我举一个例子，就是我有一个父盒子然后下面有很多字盒子，以往我们都需要对每个子盒子进行遍历然后绑定事件有了事件委托我们只需要对父盒子绑定事件然后通过事件对象里面的target进行委托，这样就能是哪个子盒子委托的\n\n7.能讲一下浅克隆和深度克隆吗\n从字面意思就能理解他们的作用是什么，浅克隆就是克隆外层的简单值对于内层引用类型的拷贝的是地址值，浅克隆跨域通过手写，或者Object下内置了一个方法还跨域通过展开运算符进行浅克隆，然后深克隆就是跨域克隆最内层的复杂数据类型跨域通过手写递归函数实现或者第三方库\n\n\n8.能讲一下事件循坏吗？\n由于js是单线程的，然后js就引入了基于事件循坏的并发模型来模拟并发编程，事件循坏主要负责处理同步代码和异步代码的执行流程，从而不会因为阻塞而导致程序出现卡顿现象，事件循坏的任务分为宏任务和微任务，宏任务就是处理浏览器的异步代码而微任务就是处理js引擎的异步代码，浏览器的异步代码有script脚本已经定时器用户交互事件等，而js引擎的异步代码有Promise.then(),执行流程是先执行同步代码空间时间内依次处理微任务队列中的代码直到微任务代码全部执行完出栈后执行宏任务\n\n9.垃圾回收机制\njs内存的分配和回收是自动完成后，内存在不使用的适合会有垃圾回收机制进行回收。js中内存分配的生命周期有内存分配也就是我们声明变量的适合，内存使用，也就是读写操作也就是使用变量函数等，然后垃圾回收机制由垃圾回收器进行回收，全局变量一遍不会回收只有当页面关闭才会回收，一般局部变量不用了就会被自动回收，如果内存未被正确释放或者回收就会导致内存泄漏：内存泄漏就是系统为程序分配相应内存时由于某个原因导致该内存未能正确释放，垃圾回收机制的常用算法有引用计数法和标记清楚，ie就是采用了引用计数法，引用计数法的原理就是每使用一次就累加一次不用了就减直到减为0就释放该部分内存，引用计数法存子一个漏洞会出现循坏引用，就是两个对象相互引用导致他们永远不可能被减到0被释放而标记清楚法就是从根部开始扫描js中也就是全局对象开始扫描，一层一层往下扫找到了就不回收没有找到就进行回收。\n\n10.闭包\n闭包就是内存函数+外层函数的变量，就是我有一个函数a然后函数a中有一个函数b函数b使用了函数a的变量两者进行了捆绑就形成了闭包，主要用于数据的封装防止外部擅自修改，我的主页使用场景主要时比如购物车价格计算\n\n11.箭头函数和普通函数区别\n他们的主要区别在this问题，箭头函数不会创建this，他的内部this执行的是他的上一级而普通函数会创建this执行的是他的调用者\n\n11.new的过程\n首先是在内存中创建一个新的对象这个对象叫实例化对象，然后this指向这个新的对象，执行构造函数代码通过this为实例对象添加新的属性\n最后返回一个新的对象\n\n12.原型和原型链\n每个对象中都存在原型，原型就是一个对象也叫原型对象，比如构造函数里面自带一个prototype的原型对象，而原型链是一种查找规则首先从实例对象__proto__这个__proto__叫对象原型它指向当前构造函数的prototype而prototype也会有一个__proto__指向父级的prototype直到指向为null这种查找规则形成了一种链也就是原型链\n\n13.call,apply,bind区别\n他们三个但是改变this指向，call,apply会立即调用而bind不会需要把它赋值给一个变量然后调用那个变量才会指向还有apply的第二参数的传参形式不一样apply数组参数。\n14.什么是防抖什么是节流他们的区别\n节流就是单位时间内，频繁触发，只执行一次\n防抖技术单位时间内频繁触发，只执行最后一次，\n他们两个的区别是节流适合高频触发下而防抖适合频率不是特别高，他们的核心原理都是采用了闭包和定时器的延迟，防抖场景有比如我们为一个输入框设计输入请求，我们不希望它每输入一个就请求一次而是在单位时间内只执行最后一次，而节流的场景有比如我们为一个视频设计一个历史缓存功能，需要缓存视频的播放时间，我们不需要它高频率缓存而是间隔1秒缓存一次。\n15能将一些promise吗\npromise是一个对象，用来表示异步操作的状态，默认有三种状态一种是默认值一种是兑现成功一种是兑现失败兑现成功是promise的.then方法兑现失败使用promise的.catch\n16.回调地狱\n回调地狱就是在一个回调函数里面声明一个回调函数然后一直声明下去可能就会出发回调地狱问题，缺点就是代码可读性差异常无法捕获，然后可以通过.then或者async/await', '/litao/bdcb5726-0418-49af-b2af-b34df87c7f4f.png', 1, 1, 1, '', '2025-04-12 18:22:01', '2026-06-18 11:35:00', 'js面试基础理解', 4, NULL, NULL, NULL);
 INSERT INTO `blog_article` VALUES (23, 'addds', 1, 11, '#### 132145325235', '/litao/7c9c048f-d972-4d17-a6ba-be738db502ac.png', 1, 1, 1, '', '2026-04-14 22:48:19', '2026-05-30 15:50:00', 'dafa', 6, NULL, NULL, NULL);
 INSERT INTO `blog_article` VALUES (24, 'test', 1, 11, '# test', '/litao/93d8f7c5-18bc-4bdb-8202-7848d4db4eba.png', 1, 1, 1, '', '2026-04-14 22:50:03', '2026-05-30 16:25:00', 'test', 6, 1, NULL, NULL);
 INSERT INTO `blog_article` VALUES (25, 'test2', 1, 11, 'test2', '/litao/e3c4bb3f-ef0b-4765-9853-4b6a6cf473d8.png', 1, 1, 1, '', '2026-04-14 22:53:04', '2026-06-15 20:10:00', '31521', 5, NULL, NULL, NULL);
 INSERT INTO `blog_article` VALUES (26, '14', 1, 10, '1531', '/litao/5f30a2a6-dcf3-4c53-b221-54f089d3433d.png', 2, 1, 1, '', '2026-04-14 23:20:28', NULL, '135', NULL, NULL, NULL, NULL);
 INSERT INTO `blog_article` VALUES (27, '436', 1, 11, '3与4', '/litao/4a595b8f-2636-4f82-8ab0-848877c024ce.png', 2, 1, 1, '', '2026-04-14 23:20:41', NULL, '其5', NULL, NULL, NULL, NULL);
 INSERT INTO `blog_article` VALUES (28, '325346', 1, 11, '346347', '/litao/16ec8a27-e54b-414e-844e-cb7416269fbb.png', 2, 1, 1, '', '2026-04-14 23:21:04', NULL, '326', NULL, NULL, NULL, NULL);
-INSERT INTO `blog_article` VALUES (29, 'test3', 1, 12, 'test3', '/litao/d4a6f8f6-ca17-486a-bb87-8e6d403d4ff6.png', 1, 1, 1, '', '2026-04-15 19:29:24', '2026-05-30 11:00:00', 'test3', 4, 1, NULL, NULL);
+INSERT INTO `blog_article` VALUES (29, 'test3', 1, 12, 'test3', '/litao/d4a6f8f6-ca17-486a-bb87-8e6d403d4ff6.png', 1, 1, 1, '', '2026-04-15 19:29:24', '2026-06-18 11:55:00', 'test3', 14, 1, NULL, NULL);
 INSERT INTO `blog_article` VALUES (30, '36346', 1, 11, '43734737', '/litao/330d5e64-b023-4917-aa8b-e816f0f5d368.jpg', 2, 1, 1, '', '2026-04-26 16:01:33', NULL, '43636', NULL, NULL, NULL, NULL);
 INSERT INTO `blog_article` VALUES (31, '777777777777', 1, 11, '58568', '/litao/e7dde566-adbd-4280-ad00-fae8a28f238f.png', 2, 1, 1, '', '2026-04-26 16:13:32', '2026-06-15 13:00:00', '76666', 1, NULL, NULL, NULL);
 INSERT INTO `blog_article` VALUES (32, '8708089', 1, 10, '-89-89=89=98=', '/litao/63f122f9-a222-4b81-a1cf-0c958075adf7.png', 2, 1, 1, '', '2026-04-26 16:17:54', NULL, 'gkghk', NULL, NULL, NULL, NULL);
@@ -169,6 +170,7 @@ CREATE TABLE `blog_chat_message`  (
   `sender_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `sender_avatar` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT '',
   `receiver_id` bigint NULL DEFAULT NULL,
+  `receiver_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '接收者昵称',
   `content` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   `status` tinyint NOT NULL DEFAULT 1,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -176,11 +178,40 @@ CREATE TABLE `blog_chat_message`  (
   INDEX `idx_type_sender`(`type` ASC, `sender_id` ASC) USING BTREE,
   INDEX `idx_type_receiver`(`type` ASC, `receiver_id` ASC) USING BTREE,
   INDEX `idx_created_at`(`created_at` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '聊天消息' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 30 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '聊天消息' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of blog_chat_message
 -- ----------------------------
+INSERT INTO `blog_chat_message` VALUES (1, 1, 1, 9, 'litao6', '', NULL, NULL, '11', 1, '2026-06-16 13:12:43');
+INSERT INTO `blog_chat_message` VALUES (2, 1, 1, 10, 'gaojie', '', NULL, NULL, '111', 1, '2026-06-16 13:13:31');
+INSERT INTO `blog_chat_message` VALUES (3, 2, 1, 10, 'gaojie', '', 9, NULL, '1111111', 1, '2026-06-16 13:13:43');
+INSERT INTO `blog_chat_message` VALUES (4, 1, 1, 10, 'gaojie', '', NULL, NULL, '[face:laugh]', 1, '2026-06-16 13:14:11');
+INSERT INTO `blog_chat_message` VALUES (5, 1, 2, 10, 'gaojie', '', NULL, NULL, '/litao/db80ed10-9339-4bed-a9d9-83940526596b.jpg', 1, '2026-06-16 13:16:20');
+INSERT INTO `blog_chat_message` VALUES (6, 1, 1, 9, 'litao6', '', NULL, NULL, '[face:smile][face:smile]', 1, '2026-06-16 13:16:28');
+INSERT INTO `blog_chat_message` VALUES (7, 2, 1, 10, 'gaojie', '', 10, NULL, '11111111', 1, '2026-06-16 13:17:32');
+INSERT INTO `blog_chat_message` VALUES (8, 2, 1, 10, 'gaojie', '', 10, NULL, '11', 1, '2026-06-16 13:17:36');
+INSERT INTO `blog_chat_message` VALUES (9, 1, 1, 9, 'litao6', '', NULL, NULL, '1', 1, '2026-06-16 13:17:41');
+INSERT INTO `blog_chat_message` VALUES (10, 2, 1, 9, 'litao6', '', 10, NULL, '111', 1, '2026-06-16 13:28:44');
+INSERT INTO `blog_chat_message` VALUES (11, 2, 1, 9, 'litao6', '', 10, NULL, '111', 1, '2026-06-16 13:33:16');
+INSERT INTO `blog_chat_message` VALUES (12, 2, 1, 9, 'litao6', '', 10, NULL, '11111', 1, '2026-06-16 13:37:29');
+INSERT INTO `blog_chat_message` VALUES (13, 2, 1, 9, 'litao6', '', 9, NULL, '111', 1, '2026-06-16 13:42:29');
+INSERT INTO `blog_chat_message` VALUES (14, 2, 1, 9, 'litao6', '', 10, NULL, '111', 1, '2026-06-16 13:42:33');
+INSERT INTO `blog_chat_message` VALUES (15, 2, 1, 9, 'litao6', '', 10, NULL, '3131534', 1, '2026-06-16 13:43:39');
+INSERT INTO `blog_chat_message` VALUES (16, 2, 1, 9, 'litao6', '', 10, NULL, '325262462462', 1, '2026-06-16 13:44:04');
+INSERT INTO `blog_chat_message` VALUES (17, 1, 1, 10, 'gaojie', '', NULL, NULL, '31414', 1, '2026-06-16 13:46:22');
+INSERT INTO `blog_chat_message` VALUES (18, 1, 1, 9, 'litao6', '', NULL, NULL, '13141', 1, '2026-06-16 13:46:41');
+INSERT INTO `blog_chat_message` VALUES (19, 1, 1, 9, 'litao6', '', NULL, NULL, '41521', 1, '2026-06-16 13:46:42');
+INSERT INTO `blog_chat_message` VALUES (20, 1, 1, 10, 'gaojie', '', NULL, NULL, '24525', 1, '2026-06-16 13:46:51');
+INSERT INTO `blog_chat_message` VALUES (21, 1, 1, 10, 'gaojie', '', NULL, NULL, '54647647', 1, '2026-06-16 13:46:57');
+INSERT INTO `blog_chat_message` VALUES (22, 1, 1, 10, 'gaojie', '', NULL, NULL, '3636', 1, '2026-06-16 13:47:05');
+INSERT INTO `blog_chat_message` VALUES (23, 1, 1, 9, 'litao6', '', NULL, NULL, '1314', 1, '2026-06-16 13:48:07');
+INSERT INTO `blog_chat_message` VALUES (24, 2, 1, 10, 'gaojie', '', 9, NULL, '3536', 1, '2026-06-16 13:48:14');
+INSERT INTO `blog_chat_message` VALUES (25, 2, 1, 9, 'litao6', '', 9, NULL, '1', 1, '2026-06-16 13:52:52');
+INSERT INTO `blog_chat_message` VALUES (26, 2, 1, 9, 'litao6', '', 10, NULL, '1111', 1, '2026-06-16 13:55:33');
+INSERT INTO `blog_chat_message` VALUES (27, 2, 2, 9, 'litao6', '', 10, NULL, '/litao/67b9a135-839f-43e1-8e09-70a575ba2469.jpg', 1, '2026-06-16 13:57:39');
+INSERT INTO `blog_chat_message` VALUES (28, 2, 2, 9, 'litao6', '', 10, NULL, '/litao/d9eb5bb6-4c98-4126-a90d-6c6978aa9c29.jpg', 1, '2026-06-16 13:59:20');
+INSERT INTO `blog_chat_message` VALUES (29, 2, 2, 9, 'litao6', '', 10, NULL, '/litao/a61b651d-6a30-4c36-8f3d-db83c9606435.png', 1, '2026-06-16 13:59:41');
 
 -- ----------------------------
 -- Table structure for blog_comment
@@ -521,7 +552,8 @@ CREATE TABLE `blog_talk`  (
   `like_times` int NULL DEFAULT 0 COMMENT '点赞次数',
   `created_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
   `updated_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
-  PRIMARY KEY (`id`) USING BTREE
+  PRIMARY KEY (`id`) USING BTREE,
+  INDEX `idx_status_top_time`(`status` ASC, `is_top` ASC, `created_time` ASC) USING BTREE
 ) ENGINE = InnoDB AUTO_INCREMENT = 11 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -547,7 +579,8 @@ CREATE TABLE `blog_talk_photo`  (
   `url` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL,
   `created_time` datetime NULL DEFAULT NULL,
   `updated_time` datetime NULL DEFAULT NULL,
-  PRIMARY KEY (`id`) USING BTREE
+  PRIMARY KEY (`id`) USING BTREE,
+  INDEX `idx_talk_id`(`talk_id` ASC) USING BTREE
 ) ENGINE = InnoDB AUTO_INCREMENT = 17 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -585,7 +618,7 @@ CREATE TABLE `sys_menu`  (
   `status` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NULL DEFAULT '1' COMMENT '状态 0隐藏 1显示',
   `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 133 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_bin COMMENT = '菜单权限表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 203 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_bin COMMENT = '菜单权限表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_menu
@@ -637,6 +670,11 @@ INSERT INTO `sys_menu` VALUES (129, 6, '友链管理', '/site/linkManagement', N
 INSERT INTO `sys_menu` VALUES (130, 129, '新增友链', NULL, NULL, NULL, 'link:add', 'B', 1, '1', '2026-06-15 21:32:14');
 INSERT INTO `sys_menu` VALUES (131, 129, '编辑友链', NULL, NULL, NULL, 'link:edit', 'B', 2, '1', '2026-06-15 21:32:14');
 INSERT INTO `sys_menu` VALUES (132, 129, '删除友链', NULL, NULL, NULL, 'link:delete', 'B', 3, '1', '2026-06-15 21:32:14');
+INSERT INTO `sys_menu` VALUES (141, 140, '在线用户', '/monitor/online', NULL, 'iconfont icon-yonghuguanli', 'monitor:online:list', 'C', 1, '1', '2026-06-17 22:00:21');
+INSERT INTO `sys_menu` VALUES (142, 141, '踢出用户', NULL, NULL, NULL, 'monitor:online:kick', 'B', 1, '1', '2026-06-17 22:00:21');
+INSERT INTO `sys_menu` VALUES (200, 0, '系统监控', '/monitor', NULL, 'iconfont icon-caidanguanli', NULL, 'M', 9, '1', '2026-06-17 22:03:56');
+INSERT INTO `sys_menu` VALUES (201, 200, '在线用户', '/monitor/online', NULL, 'iconfont icon-yonghuguanli', 'monitor:online:list', 'C', 1, '1', '2026-06-17 22:03:56');
+INSERT INTO `sys_menu` VALUES (202, 201, '踢出用户', NULL, NULL, NULL, 'monitor:online:kick', 'B', 1, '1', '2026-06-17 22:03:56');
 
 -- ----------------------------
 -- Table structure for sys_role
@@ -672,7 +710,7 @@ CREATE TABLE `sys_role_menu`  (
   PRIMARY KEY (`id`) USING BTREE,
   INDEX `idx_role_id`(`role_id` ASC) USING BTREE,
   INDEX `idx_menu_id`(`menu_id` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 300 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_bin COMMENT = '角色菜单关联表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 452 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_bin COMMENT = '角色菜单关联表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_role_menu
@@ -692,58 +730,56 @@ INSERT INTO `sys_role_menu` VALUES (48, 3, 107);
 INSERT INTO `sys_role_menu` VALUES (49, 3, 5);
 INSERT INTO `sys_role_menu` VALUES (50, 3, 51);
 INSERT INTO `sys_role_menu` VALUES (51, 3, 62);
-INSERT INTO `sys_role_menu` VALUES (243, 1, 1);
-INSERT INTO `sys_role_menu` VALUES (244, 1, 120);
-INSERT INTO `sys_role_menu` VALUES (245, 1, 2);
-INSERT INTO `sys_role_menu` VALUES (246, 1, 3);
-INSERT INTO `sys_role_menu` VALUES (247, 1, 31);
-INSERT INTO `sys_role_menu` VALUES (248, 1, 101);
-INSERT INTO `sys_role_menu` VALUES (249, 1, 102);
-INSERT INTO `sys_role_menu` VALUES (250, 1, 32);
-INSERT INTO `sys_role_menu` VALUES (251, 1, 33);
-INSERT INTO `sys_role_menu` VALUES (252, 1, 103);
-INSERT INTO `sys_role_menu` VALUES (253, 1, 104);
-INSERT INTO `sys_role_menu` VALUES (254, 1, 34);
-INSERT INTO `sys_role_menu` VALUES (255, 1, 105);
-INSERT INTO `sys_role_menu` VALUES (256, 1, 106);
-INSERT INTO `sys_role_menu` VALUES (257, 1, 4);
-INSERT INTO `sys_role_menu` VALUES (258, 1, 41);
-INSERT INTO `sys_role_menu` VALUES (259, 1, 107);
-INSERT INTO `sys_role_menu` VALUES (260, 1, 42);
-INSERT INTO `sys_role_menu` VALUES (261, 1, 5);
-INSERT INTO `sys_role_menu` VALUES (262, 1, 51);
-INSERT INTO `sys_role_menu` VALUES (263, 1, 108);
-INSERT INTO `sys_role_menu` VALUES (264, 1, 109);
-INSERT INTO `sys_role_menu` VALUES (265, 1, 6);
-INSERT INTO `sys_role_menu` VALUES (266, 1, 61);
-INSERT INTO `sys_role_menu` VALUES (267, 1, 62);
-INSERT INTO `sys_role_menu` VALUES (268, 1, 110);
-INSERT INTO `sys_role_menu` VALUES (269, 1, 70);
-INSERT INTO `sys_role_menu` VALUES (270, 1, 111);
-INSERT INTO `sys_role_menu` VALUES (271, 1, 82);
-INSERT INTO `sys_role_menu` VALUES (272, 1, 114);
-INSERT INTO `sys_role_menu` VALUES (273, 1, 121);
-INSERT INTO `sys_role_menu` VALUES (274, 1, 122);
-INSERT INTO `sys_role_menu` VALUES (275, 1, 123);
-INSERT INTO `sys_role_menu` VALUES (276, 1, 83);
-INSERT INTO `sys_role_menu` VALUES (277, 1, 115);
-INSERT INTO `sys_role_menu` VALUES (278, 1, 124);
-INSERT INTO `sys_role_menu` VALUES (279, 1, 125);
-INSERT INTO `sys_role_menu` VALUES (280, 1, 80);
-INSERT INTO `sys_role_menu` VALUES (281, 1, 81);
-INSERT INTO `sys_role_menu` VALUES (283, 1, 112);
-INSERT INTO `sys_role_menu` VALUES (284, 1, 113);
-INSERT INTO `sys_role_menu` VALUES (285, 1, 116);
-INSERT INTO `sys_role_menu` VALUES (286, 1, 112);
-INSERT INTO `sys_role_menu` VALUES (287, 1, 113);
-INSERT INTO `sys_role_menu` VALUES (288, 1, 116);
 INSERT INTO `sys_role_menu` VALUES (289, 2, 1);
-INSERT INTO `sys_role_menu` VALUES (290, 1, 127);
-INSERT INTO `sys_role_menu` VALUES (291, 1, 128);
-INSERT INTO `sys_role_menu` VALUES (293, 1, 129);
-INSERT INTO `sys_role_menu` VALUES (294, 1, 130);
-INSERT INTO `sys_role_menu` VALUES (295, 1, 131);
-INSERT INTO `sys_role_menu` VALUES (296, 1, 132);
+INSERT INTO `sys_role_menu` VALUES (403, 1, 128);
+INSERT INTO `sys_role_menu` VALUES (404, 1, 1);
+INSERT INTO `sys_role_menu` VALUES (405, 1, 129);
+INSERT INTO `sys_role_menu` VALUES (406, 1, 130);
+INSERT INTO `sys_role_menu` VALUES (407, 1, 3);
+INSERT INTO `sys_role_menu` VALUES (408, 1, 131);
+INSERT INTO `sys_role_menu` VALUES (409, 1, 4);
+INSERT INTO `sys_role_menu` VALUES (410, 1, 132);
+INSERT INTO `sys_role_menu` VALUES (411, 1, 5);
+INSERT INTO `sys_role_menu` VALUES (412, 1, 6);
+INSERT INTO `sys_role_menu` VALUES (413, 1, 31);
+INSERT INTO `sys_role_menu` VALUES (414, 1, 32);
+INSERT INTO `sys_role_menu` VALUES (415, 1, 33);
+INSERT INTO `sys_role_menu` VALUES (416, 1, 34);
+INSERT INTO `sys_role_menu` VALUES (417, 1, 41);
+INSERT INTO `sys_role_menu` VALUES (418, 1, 42);
+INSERT INTO `sys_role_menu` VALUES (419, 1, 51);
+INSERT INTO `sys_role_menu` VALUES (420, 1, 61);
+INSERT INTO `sys_role_menu` VALUES (421, 1, 62);
+INSERT INTO `sys_role_menu` VALUES (422, 1, 70);
+INSERT INTO `sys_role_menu` VALUES (423, 1, 200);
+INSERT INTO `sys_role_menu` VALUES (424, 1, 201);
+INSERT INTO `sys_role_menu` VALUES (425, 1, 202);
+INSERT INTO `sys_role_menu` VALUES (426, 1, 80);
+INSERT INTO `sys_role_menu` VALUES (427, 1, 81);
+INSERT INTO `sys_role_menu` VALUES (428, 1, 82);
+INSERT INTO `sys_role_menu` VALUES (429, 1, 83);
+INSERT INTO `sys_role_menu` VALUES (430, 1, 101);
+INSERT INTO `sys_role_menu` VALUES (431, 1, 102);
+INSERT INTO `sys_role_menu` VALUES (432, 1, 103);
+INSERT INTO `sys_role_menu` VALUES (433, 1, 104);
+INSERT INTO `sys_role_menu` VALUES (434, 1, 105);
+INSERT INTO `sys_role_menu` VALUES (435, 1, 106);
+INSERT INTO `sys_role_menu` VALUES (436, 1, 107);
+INSERT INTO `sys_role_menu` VALUES (437, 1, 108);
+INSERT INTO `sys_role_menu` VALUES (438, 1, 109);
+INSERT INTO `sys_role_menu` VALUES (439, 1, 110);
+INSERT INTO `sys_role_menu` VALUES (440, 1, 111);
+INSERT INTO `sys_role_menu` VALUES (441, 1, 112);
+INSERT INTO `sys_role_menu` VALUES (442, 1, 113);
+INSERT INTO `sys_role_menu` VALUES (443, 1, 114);
+INSERT INTO `sys_role_menu` VALUES (444, 1, 115);
+INSERT INTO `sys_role_menu` VALUES (445, 1, 116);
+INSERT INTO `sys_role_menu` VALUES (446, 1, 121);
+INSERT INTO `sys_role_menu` VALUES (447, 1, 122);
+INSERT INTO `sys_role_menu` VALUES (448, 1, 123);
+INSERT INTO `sys_role_menu` VALUES (449, 1, 124);
+INSERT INTO `sys_role_menu` VALUES (450, 1, 125);
+INSERT INTO `sys_role_menu` VALUES (451, 1, 127);
 
 -- ----------------------------
 -- Table structure for sys_user_role
@@ -756,16 +792,17 @@ CREATE TABLE `sys_user_role`  (
   PRIMARY KEY (`id`) USING BTREE,
   INDEX `idx_user_id`(`user_id` ASC) USING BTREE,
   INDEX `idx_role_id`(`role_id` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 6 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_bin COMMENT = '用户角色关联表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 10 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_bin COMMENT = '用户角色关联表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_user_role
 -- ----------------------------
 INSERT INTO `sys_user_role` VALUES (1, 1, 1);
-INSERT INTO `sys_user_role` VALUES (2, 6, 2);
 INSERT INTO `sys_user_role` VALUES (3, 7, 2);
 INSERT INTO `sys_user_role` VALUES (4, 8, 2);
-INSERT INTO `sys_user_role` VALUES (5, 9, 3);
+INSERT INTO `sys_user_role` VALUES (6, 10, 2);
+INSERT INTO `sys_user_role` VALUES (7, 9, 3);
+INSERT INTO `sys_user_role` VALUES (9, 6, 1);
 
 -- ----------------------------
 -- Table structure for user
@@ -784,16 +821,20 @@ CREATE TABLE `user`  (
   `role` char(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NULL DEFAULT NULL COMMENT '1:管理员,2:普通用户',
   `create_time` date NULL DEFAULT NULL COMMENT '创建时间',
   `update_time` date NULL DEFAULT NULL COMMENT '修改时间',
-  PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 10 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_bin ROW_FORMAT = DYNAMIC;
+  PRIMARY KEY (`id`) USING BTREE,
+  INDEX `idx_username`(`username` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 13 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_bin ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of user
 -- ----------------------------
 INSERT INTO `user` VALUES (1, 'admin', '19173199464', '1', '/litao/1499eac1-0d0e-41d2-9bdf-681934c77c10.jpg', '$2a$10$8wB2OouoU8vbg7E1RLMPPOMP3DdJKnG1WADk5rfAMtLGhfevfIf5y', '1', '0', '3044146319@qq.com', '1', '2025-11-09', '2026-04-28');
-INSERT INTO `user` VALUES (6, 'admin2', NULL, '1', '', '$2a$10$8wB2OouoU8vbg7E1RLMPPOMP3DdJKnG1WADk5rfAMtLGhfevfIf5y', '1', '0', '', '2', '2025-11-09', '2025-11-10');
+INSERT INTO `user` VALUES (6, 'admin2', NULL, '1', '', '$2a$10$EYXTBiOv1gZaoy/SCNO/KejT08d0WcUwdfm/z4xy4oCmfd54xrNoe', '0', '0', '', '2', '2025-11-09', '2026-06-18');
 INSERT INTO `user` VALUES (7, 'admin4', NULL, '1', '', '$2a$10$8wB2OouoU8vbg7E1RLMPPOMP3DdJKnG1WADk5rfAMtLGhfevfIf5y', '1', '0', '', '2', '2025-11-09', '2025-11-10');
 INSERT INTO `user` VALUES (8, 'litao', NULL, '1', '', '$2a$10$VUDL4gKru9L7eQ8dNrkcqOUsxcq5coJVUxXaOfk3jqaS6KpViCILK', '1', '0', '', '2', '2025-11-26', NULL);
-INSERT INTO `user` VALUES (9, 'litao6', NULL, '1', '', '$2a$10$808xASJlhXipIfCzn.sr7un/SOzqO6MGZZkh4vpmrgUcySrGi05SO', '1', '0', '', NULL, '2026-06-15', '2026-06-15');
+INSERT INTO `user` VALUES (9, 'litao6', NULL, '1', '', '$2a$10$808xASJlhXipIfCzn.sr7un/SOzqO6MGZZkh4vpmrgUcySrGi05SO', '0', '0', '', NULL, '2026-06-15', '2026-06-18');
+INSERT INTO `user` VALUES (10, 'gaojie', NULL, '1', NULL, '$2a$10$JMkuH8dlqWOB95ufXH419OAtsaIGiaRuPkrJEKaCpFgwt.rDqRrI6', '1', '0', NULL, NULL, '2026-06-16', '2026-06-18');
+INSERT INTO `user` VALUES (11, 'litao9', NULL, NULL, NULL, '$2a$10$msrdmCp9saOJkW7JdFSbtOChJuuZPget6EJuejkEuHcncyP3FxKHy', '1', '0', NULL, NULL, '2026-06-18', NULL);
+INSERT INTO `user` VALUES (12, 'litao10', NULL, NULL, NULL, '$2a$10$ujg2SWMr22YpJv6WDmuOhemBlbhI3X.OSMwbxMrTH2SB5CApNaUXm', '1', '0', NULL, NULL, '2026-06-18', NULL);
 
 SET FOREIGN_KEY_CHECKS = 1;

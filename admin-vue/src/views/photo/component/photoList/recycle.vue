@@ -21,7 +21,10 @@
 
       <!-- 照片 -->
       <div class="photo-wrapper">
-        <img :src="minioUrl + photo.url" alt="照片" class="photo-image trash" />
+        <el-image :src="minioUrl + photo.url" fit="cover" lazy class="photo-image trash">
+          <template #placeholder><ImagePlaceholder class="photo-ph" /></template>
+          <template #error><ImageError class="photo-ph" /></template>
+        </el-image>
         <div class="photo-overlay">
           <el-icon class="preview-icon"><ZoomIn /></el-icon>
         </div>
@@ -56,7 +59,9 @@
 
 <script setup>
 import { ref, computed } from 'vue';
-import { ZoomIn } from '@element-plus/icons-vue';
+
+import ImagePlaceholder from '@/assets/svg/image-placeholder.svg';
+import ImageError from '@/assets/svg/image-error.svg';
 
 // Props
 const props = defineProps({
@@ -191,12 +196,12 @@ defineExpose({
 
 .photo-image {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.3s ease;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  transition: transform .3s ease;
+}
+.photo-ph {
+  width: 100%; height: 100%;
 }
 
 .photo-image.trash {

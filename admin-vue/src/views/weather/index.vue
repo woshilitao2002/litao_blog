@@ -210,16 +210,7 @@
 import AMapLoader from '@amap/amap-jsapi-loader'
 import { ref, onMounted, onBeforeUnmount, getCurrentInstance, computed } from 'vue'
 import useWeatherStore from '@/store/weather'
-import {
-  Sunny,
-  MostlyCloudy,
-  Pouring,
-  Cloudy,
-  Search,
-  WindPower,
-  Watermelon
-} from '@element-plus/icons-vue'
-import { ElMessage } from 'element-plus'
+
 
 const { proxy } = getCurrentInstance()
 const weatherStore = useWeatherStore()

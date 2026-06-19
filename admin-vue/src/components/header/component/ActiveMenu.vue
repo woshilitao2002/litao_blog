@@ -12,14 +12,14 @@
 </template>
 
 <script setup>
-import { Close } from '@element-plus/icons-vue'
+
 import {ref,onMounted,watch} from 'vue'
 import {useRoute,useRouter} from 'vue-router'
-import menuStore from '@/store/menuStore.js'
+import useStore from '@/store/userStore'
 
 const route=useRoute()
 const router=useRouter()
-const store=menuStore()
+const store=useStore()
 //当前激活路由
 const activerouter=ref('')
 

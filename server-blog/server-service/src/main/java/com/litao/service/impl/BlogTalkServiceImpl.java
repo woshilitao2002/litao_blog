@@ -18,8 +18,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -66,45 +65,38 @@ public class BlogTalkServiceImpl extends ServiceImpl<BlogTalkMapper, BlogTalk> i
 
     @Override
     public Page<BlogTalkVo> getTalkList(Page<BlogTalk> page, Integer status) {
-        // 查询说说列表
-        QueryWrapper<BlogTalk> queryWrapper = new QueryWrapper<>();
+        QueryWrapper<BlogTalk> qw = new QueryWrapper<>();
+        if (status != null) qw.eq("status", status);
+        qw.orderByDesc("is_top").orderByDesc("created_time");
+        Page<BlogTalk> resultPage = baseMapper.selectPage(page, qw);
+        List<BlogTalk> talks = resultPage.getRecords();
 
-        // 根据状态过滤
-        if (status != null) {
-            queryWrapper.eq("status", status);
+        // 批量查询所有关联图片（1次SQL替代N次）
+        List<Integer> ids = talks.stream().map(BlogTalk::getId).collect(Collectors.toList());
+        final Map<Integer, List<String>> photoMap;
+        if (!ids.isEmpty()) {
+            photoMap = blogTalkPhotoMapper.selectList(
+                new QueryWrapper<BlogTalkPhoto>().in("talk_id", ids))
+                .stream().collect(Collectors.groupingBy(
+                    BlogTalkPhoto::getTalkId,
+                    Collectors.mapping(BlogTalkPhoto::getUrl, Collectors.toList())));
+        } else {
+            photoMap = Collections.emptyMap();
         }
 
-        queryWrapper.orderByDesc("is_top").orderByDesc("created_time");
-
-        Page<BlogTalk> resultPage = baseMapper.selectPage(page, queryWrapper);
-
-        // 转换为VO
-        List<BlogTalkVo> blogTalkVos = new ArrayList<>();
-        for (BlogTalk blogTalk : resultPage.getRecords()) {
-            BlogTalkVo blogTalkVo = new BlogTalkVo();
-            BeanUtils.copyProperties(blogTalk, blogTalkVo);
-
-            // 查询关联的图片
-            QueryWrapper<BlogTalkPhoto> photoQueryWrapper = new QueryWrapper<>();
-            photoQueryWrapper.eq("talk_id", blogTalk.getId());
-            List<BlogTalkPhoto> photos = blogTalkPhotoMapper.selectList(photoQueryWrapper);
-
-            if (photos != null && !photos.isEmpty()) {
-                List<String> photoUrls = photos.stream()
-                        .map(BlogTalkPhoto::getUrl)
-                        .collect(Collectors.toList());
-                blogTalkVo.setPhotoUrls(photoUrls);
-            }
-
-            blogTalkVos.add(blogTalkVo);
-        }
+        List<BlogTalkVo> vos = talks.stream().map(t -> {
+            BlogTalkVo vo = new BlogTalkVo();
+            BeanUtils.copyProperties(t, vo);
+            List<String> urls = photoMap.get(t.getId());
+            if (urls != null && !urls.isEmpty()) vo.setPhotoUrls(urls);
+            return vo;
+        }).collect(Collectors.toList());
 
         Page<BlogTalkVo> voPage = new Page<>();
-        voPage.setRecords(blogTalkVos);
+        voPage.setRecords(vos);
         voPage.setTotal(resultPage.getTotal());
         voPage.setCurrent(resultPage.getCurrent());
         voPage.setSize(resultPage.getSize());
-
         return voPage;
     }
 

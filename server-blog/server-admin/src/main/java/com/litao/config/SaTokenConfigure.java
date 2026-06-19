@@ -35,6 +35,7 @@ public class SaTokenConfigure implements WebMvcConfigurer {
                             || path.startsWith("/message/web")
                             || path.startsWith("/chat")
                             || path.startsWith("/ws")
+                            || path.startsWith("/sse")
                             || path.startsWith("/comments")) {
                         return;
                     }

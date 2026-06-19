@@ -24,6 +24,8 @@ export const useUserStore = defineStore('user', () => {
         password: loginForm.password,
       })
 
+      if (res.code !== 200) throw new Error(res.msg || '登录失败')
+
       const data = res.data || res
       token.value = data.token || data.accessToken || ''
       userInfo.value = data.user || data.userInfo || {

@@ -325,4 +325,18 @@ public class MessageServiceImpl implements MessageService {
         log.info("用户 {} 标记文章 {} 已读", userId, articleId);
         return Result.sccuess("标记成功");
     }
+
+    @Override
+    public void kickUser(Long userId) {
+        SseEmitter emitter = emitters.get(userId);
+        if (emitter != null) {
+            try {
+                emitter.send(SseEmitter.event().name("kicked").data("forceLogout"));
+                emitter.complete();
+                log.info("[SSE] 已通知用户端 {} 被踢出", userId);
+            } catch (IOException e) {
+                emitters.remove(userId, emitter);
+            }
+        }
+    }
 }

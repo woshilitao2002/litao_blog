@@ -4,7 +4,8 @@
 
   --primary: #49b1f5;
   --router-color: #dddddd;
-  --font-color: #4b4948;
+  --font-color: black;
+  --font-color2:#dddddd;
   --second-font-color: #b3b7ff;
   --hot-color: #f00;
   --md-active: #49b1f5;
@@ -47,7 +48,9 @@
 }
 
 html.dark {
+  --primary: #5eafe6;
   --font-color: #d4d4d4;
+    --font-color2:#dddddd;
   --global-gradient: #1a1a1a;
   --card-bg: #252525;
   --card-box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.5);

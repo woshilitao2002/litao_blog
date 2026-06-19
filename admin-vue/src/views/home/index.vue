@@ -8,7 +8,7 @@
           <div class="wc-greeting">
             <component :is="weatherCmp" class="wc-weather" />
             {{ greetingText }}，{{ userInfo?.nickname || userInfo?.username || '管理员' }}
-            <span class="wc-online">🟢 {{ stats.onlineCount }} 人在线</span>
+            <span class="wc-online">{{ stats.onlineCount }} 人在线</span>
           </div>
           <div class="wc-time">{{ currentDateTime }}</div>
         </div>
@@ -94,7 +94,6 @@
 import { ref, reactive, onMounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import http from '@/utils/request'
-import { ElMessage } from 'element-plus'
 
 // SVG 图标（vite-svg-loader 作为 Vue 组件导入）
 import SunIcon from '@/assets/svg/weather-sun.svg'

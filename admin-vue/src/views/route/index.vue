@@ -108,11 +108,11 @@
 
 </template>
 <script setup>
-import {Plus,Refresh,Search,Edit,Delete} from '@element-plus/icons-vue'
+
 import { addRoute, getAllRoutes, getRouteDetail, updateRoute, deleteRoute } from '@/api/routes'
 import { uploadFile } from '@/api/upload'
 import { getMinioResourceUrl } from '@/utils/resourceUtils'
-import { ElMessage, ElMessageBox } from 'element-plus'
+
 import { ref, reactive, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import routerList from './routerList'

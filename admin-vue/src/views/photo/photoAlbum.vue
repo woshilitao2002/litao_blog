@@ -130,8 +130,8 @@
 <script setup>
 import { ref, reactive, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
-import { ElMessage, ElMessageBox } from 'element-plus';
-import { Plus, Search, View, Edit, Delete } from '@element-plus/icons-vue';
+
+
 import { getMinioUrl } from '@/utils/resourceUtils';
 import { getAlbumList, createAlbum, updateAlbum, deleteAlbum, getAlbumDetail, checkAlbumNameExists } from '@/api/photoAlbum';
 import Dialog from '@/components/dialog/Dialog.vue';

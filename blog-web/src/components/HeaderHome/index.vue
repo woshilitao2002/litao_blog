@@ -98,7 +98,7 @@ import { computed } from "vue";
 import { useRoute } from "vue-router";
 import { usePageHeaderStore } from '@/stores/pageHeader.js';
 import { useEditorThemeStore } from '@/stores/editorTheme.js';
-import { ArrowDown } from '@element-plus/icons-vue'
+
 
 import HomeHeader from './home/HomeHeader.vue';
 import Waves from '../WelcomeComps/waves.vue';

@@ -29,12 +29,19 @@ public class LoginRegisterServiceImpl implements LoginRegisterService {
         if (users.isEmpty()) throw new AccountNotFoundException("账号不存在或用户名错误");
 
         User dbUser = users.get(0);
-        if (!PasswordUtil.verifyPassword(user.getPassword(), dbUser.getPassword()))
-            throw new PasswordErrorException("密码错误");
-        if ("1".equals(String.valueOf(dbUser.getDelFlag())))
+
+        // 先校验账号状态（不应等密码校验完才提示已被禁用）
+        if (dbUser.getDelFlag() != null && dbUser.getDelFlag() == '1') {
             throw new AccountNotFoundException(HttpStatus.FORBIDDEN, "账号已被删除，联系管理员恢复");
-        if ("0".equals(String.valueOf(dbUser.getStatus())))
+        }
+        if (dbUser.getStatus() != null && dbUser.getStatus() == '0') {
             throw new AccountNotFoundException(HttpStatus.FORBIDDEN, "账号已被锁定，联系管理员");
+        }
+
+        // 再校验密码
+        if (!PasswordUtil.verifyPassword(user.getPassword(), dbUser.getPassword())) {
+            throw new PasswordErrorException("密码错误");
+        }
 
         dbUser.setPassword(null);
         return dbUser;

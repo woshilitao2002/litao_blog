@@ -30,12 +30,6 @@
 
 
 <script setup>
-import {
-  Document,
-  Menu as IconMenu,
-  Location,
-  Setting,
-} from "@element-plus/icons-vue";
 import { defineProps, ref } from "vue";
 const prop = defineProps({
   item: {

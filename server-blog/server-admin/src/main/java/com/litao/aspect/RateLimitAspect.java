@@ -33,27 +33,26 @@ public class RateLimitAspect {
         RateLimiter rateLimiter = method.getAnnotation(RateLimiter.class);
 
         String key = buildKey(rateLimiter);
-
         long limit = rateLimiter.max();
         long time = rateLimiter.time();
         TimeUnit timeUnit = rateLimiter.timeUnit();
 
+        // 仅捕获 Redis 限流异常，业务异常直接透传
+        Long current;
         try {
-            Long current = redisUtils.increment(key);
-            if (current == 1) {
-                redisUtils.expire(key, time, timeUnit);
-            }
-
-            if (current > limit) {
-                log.warn("请求被限流, key:{}, current:{}, limit:{}", key, current, limit);
-                return Result.error(rateLimiter.message());
-            }
-
-            return joinPoint.proceed();
+            current = redisUtils.increment(key);
+            if (current == 1) redisUtils.expire(key, time, timeUnit);
         } catch (Exception e) {
-            log.error("限流处理异常", e);
+            log.warn("Redis 限流异常，降级放行: {}", e.getMessage());
             return joinPoint.proceed();
         }
+
+        if (current > limit) {
+            log.warn("请求被限流, key:{}, current:{}, limit:{}", key, current, limit);
+            return Result.error(rateLimiter.message());
+        }
+
+        return joinPoint.proceed();
     }
 
     private String buildKey(RateLimiter rateLimiter) {

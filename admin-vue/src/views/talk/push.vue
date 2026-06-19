@@ -195,8 +195,7 @@
 
 <script setup>
 import { ref, reactive, onMounted, getCurrentInstance } from "vue";
-import { ElMessage, ElMessageBox } from "element-plus";
-import { Plus, Delete } from "@element-plus/icons-vue";
+
 import { uploadFile } from "@/api/upload";
 import { publishTalk, updateTalk, getTalkDetail } from "@/api/talk";
 import { useRouter, useRoute } from "vue-router";

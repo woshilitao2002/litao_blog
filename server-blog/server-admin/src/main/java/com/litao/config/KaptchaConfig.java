@@ -9,33 +9,40 @@ import java.util.Properties;
 
 @Configuration
 public class KaptchaConfig {
+
     @Bean
-    public DefaultKaptcha producer(){
-        //Properties类
+    public DefaultKaptcha producer() {
         Properties properties = new Properties();
-        // 图片边框
-        properties.setProperty("kaptcha.border", "yes");
-        // 边框颜色
-        properties.setProperty("kaptcha.border.color", "105,179,90");
-        // 字体颜色
-        properties.setProperty("kaptcha.textproducer.font.color", "blue");
-        // 图片宽
-        properties.setProperty("kaptcha.image.width", "110");
-        // 图片高
-        properties.setProperty("kaptcha.image.height", "40");
-        // 字体大小
-        properties.setProperty("kaptcha.textproducer.font.size", "32");
-        // session key
-        properties.setProperty("kaptcha.session.key", "code");
-        // 验证码长度
+
+        // 无边框，干净利落
+        properties.setProperty("kaptcha.border", "no");
+
+        // 图片尺寸
+        properties.setProperty("kaptcha.image.width", "120");
+        properties.setProperty("kaptcha.image.height", "42");
+
+        // 背景：浅灰渐变，带轻微噪点
+        properties.setProperty("kaptcha.background.clear.from", "245,247,250");
+        properties.setProperty("kaptcha.background.clear.to", "250,252,255");
+        properties.setProperty("kaptcha.noise.impl", "com.google.code.kaptcha.impl.DefaultNoise");
+        properties.setProperty("kaptcha.noise.color", "200,200,200");
+
+        // 干扰线：2条细线
+        properties.setProperty("kaptcha.obscurificator.impl", "com.google.code.kaptcha.impl.ShadowGimpy");
+        properties.setProperty("kaptcha.textproducer.impl", "com.google.code.kaptcha.text.impl.DefaultTextCreator");
+
+        // 字体：优先英文等宽字体，保证可辨识
+        properties.setProperty("kaptcha.textproducer.font.names", "Arial,Courier,Consolas");
+        properties.setProperty("kaptcha.textproducer.font.size", "30");
+        // 字体颜色：匹配管理端主题色 #00a870
+        properties.setProperty("kaptcha.textproducer.font.color", "0,168,112");
+
+        // 验证码长度 4 位
         properties.setProperty("kaptcha.textproducer.char.length", "4");
-        // 字体
-        properties.setProperty("kaptcha.textproducer.font.names", "宋体,楷体,微软雅黑");
-        //图片干扰
-        properties.setProperty("kaptcha.noise.impl","com.google.code.kaptcha.impl.DefaultNoise");
-        //Kaptcha 使用上述配置
+        // 字符间距
+        properties.setProperty("kaptcha.textproducer.char.space", "5");
+
         Config config = new Config(properties);
-        //DefaultKaptcha对象使用上述配置, 并返回这个Bean
         DefaultKaptcha defaultKaptcha = new DefaultKaptcha();
         defaultKaptcha.setConfig(config);
         return defaultKaptcha;

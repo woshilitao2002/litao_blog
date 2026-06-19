@@ -41,4 +41,7 @@ public interface MessageService {
     Result markRead(Long userId, Long articleId);
 
     int getOnlineCount();
+
+    /** 通知指定用户被强制下线 */
+    void kickUser(Long userId);
 }

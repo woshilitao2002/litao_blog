@@ -112,7 +112,6 @@ import Breadcrumb from "@/components/breadcrumb/Breadcrumb.vue";
 import ActiveMenu from "@/components/header/component/ActiveMenu.vue";
 import asideStore from "@/store/asideStore";
 import themStore from "@/store/themStore";
-import { ElMessage } from "element-plus";
 import { isModile } from "@/hook/isModile";
 import { getMinioUrl } from '@/utils/resourceUtils';
 import { useI18n } from 'vue-i18n';

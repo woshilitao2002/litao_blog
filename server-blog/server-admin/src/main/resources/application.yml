@@ -34,10 +34,16 @@ spring:
         max-active: 50
         max-wait: -1ms
   datasource:
-    url: jdbc:mysql://localhost:3306/litao_blog
+    url: jdbc:mysql://localhost:3306/litao_blog?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
     username: root
     password: root
     driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 300000
+      max-lifetime: 1200000
+      connection-timeout: 10000
     # 事务管理配置
     transaction:
       rollback-on-commit-failure: true

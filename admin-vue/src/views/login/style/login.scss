@@ -1,145 +1,184 @@
-.icon-taiyang {
-  color: red;
+// ========== 管理端登录页（左右分栏布局） ==========
+.login-page {
+  width: 100vw; height: 100vh; overflow: hidden;
+  background: #f0f2f5; position: relative;
+  display: flex; align-items: center; justify-content: center;
 }
-.switch {
-  position: absolute;
-  right: 5%;
-  top: 15px;
-  display: flex;
-  align-items: center;
-  gap: 15px;
- .el-dropdown{
-  cursor: pointer;
-  margin-top: 5px;
- }
-}
-.login {
-  height: 100%;
-  width: 100%;
-  background-image: url("../../../assets/image/bg-7b14eacd.png");
-  background-size: cover;
-  background-repeat: no-repeat;
-  z-index: 996;
-  position: relative;
+#tsparticles { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 
-  .img {
-    position: absolute;
-    top: 50%;
-    left: 5%;
-    transform: translateY(-50%);
-  }
-}
-#tsparticles {
-  z-index: 9;
-}
-.form-login {
+// ---- 左右分栏容器 ----
+.login-container {
+  position: relative; z-index: 2;
+  display: flex; width: 960px; min-height: 560px;
+  border-radius: 12px; overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .12), 0 2px 12px rgba(0, 0, 0, .06);
+  transition: width .35s ease, height .35s ease, border-radius .35s ease;
 
-  position: fixed;
-  top: 60%;
-  left: 70%;
-  transform: translate(-50%, -50%);
-      width: 360px;
-
-  text-align: center;
-}
-  .h2{
-        color: #999;
-    font: 700 200% Consolas, Monaco, monospace;
-    margin: 15px 0;
-    text-transform: uppercase;
-  }
-@media screen and (max-width: 970px) {
-  .login {
-    background-image: none;
-        font: 700 200% Consolas, Monaco, monospace;
-            margin: 15px 0;
-    text-transform: uppercase;
-  }
-    .h2{
-    font: 700 150% Consolas, Monaco, monospace;
-    font-size: 2.4rem;
-    margin: 15px 0;
-  }
-  .img {
-    display: none;
-  }
-  .form-login {
-    position: fixed;
-    top: 45%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-
+  // 全屏分栏模式
+  &.full {
+    width: 100vw; height: 100vh; border-radius: 0; min-height: 100vh;
+    box-shadow: none;
+    .login-left .left-inner { padding: 80px 72px; max-width: 480px; }
+    .login-right { padding: 80px 60px; }
+    .login-right .right-inner { max-width: 420px; }
   }
 }
 
-:deep(.el-input--large .el-input__wrapper )
-{
-  background-color: var(--bg-color);
-}
-.el-input{
-  --el-input-border-color: var(--el-input-border-colors);
-      --el-input-transparent-border: 0 0 0 1px #0000 inset;
-  box-sizing: border-box;
-    display: inline-flex
-;
-    font-size: var(--el-font-size-base);
-    line-height: var(--el-input-height);
-    position: relative;
-    vertical-align: middle;
-    width: 100%;
-}
-.button{
-  margin-top: 35px;
+// ========== 左侧品牌区 ==========
+.login-left {
+  flex: 0 0 440px;
+  background: var(--theme-primary, #00a870);
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+
+  .left-inner {
+    position: relative; z-index: 1; padding: 50px 48px; max-width: 380px;
+  }
+  .brand-logo {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 32px;
+    .logo-svg { width: 48px; height: 48px; flex-shrink: 0; }
+    .sys-name { font-size: 24px; font-weight: 700; margin: 0; }
+  }
+  .slogan {
+    font-size: 22px; font-weight: 600; line-height: 1.4; margin: 0 0 10px;
+  }
+  .subtitle {
+    font-size: 14px; opacity: .75; margin: 0 0 40px;
+  }
+  .feature-list {
+    list-style: none; padding: 0; margin: 0;
+    li {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 14px; opacity: .9; padding: 8px 0;
+      .f-dot {
+        width: 6px; height: 6px; border-radius: 50%;
+        background: rgba(255,255,255,.6); flex-shrink: 0;
+      }
+    }
+  }
 }
 
+// ========== 右侧登录区 ==========
+.login-right {
+  flex: 1; background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  padding: 40px;
+  .right-inner { width: 100%; max-width: 360px; }
+}
 
-.el-row {
+// ---- 顶栏按钮 ----
+.switch-bar {
+  display: flex; align-items: center; justify-content: flex-end; gap: 12px;
   margin-bottom: 20px;
+  .switch-icon { color: #999; cursor: pointer; }
 }
-.el-row:last-child {
-  margin-bottom: 0;
-}
-.el-col {
-  border-radius: 4px;
+.layout-toggle {
+  width: 32px; height: 32px; border: none; background: none;
+  cursor: pointer; color: #999; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 4px; transition: color .2s, background .2s;
+  &:hover { color: var(--theme-primary, #00a870); background: var(--theme-primary-light); }
+  svg { width: 18px; height: 18px; }
 }
 
-.grid-content {
-  border-radius: 4px;
-  min-height: 36px;
-}
-.login-code{
-width: 33%;
-  height: 38px;
-  float: right;
-  margin-left: 12px;
-  position: relative;
-    .code-placeholder {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    height: 100%;
-
-    border-radius: 4px;
+// ---- 表单卡片 ----
+.form-card {
+  .form-title {
+    font-size: 26px; font-weight: 700;
+    color: var(--el-text-color-primary, #17233d);
+    margin: 0 0 6px;
   }
-
-}
-@media screen and (max-width: 390px) {
-  .form-login{
-    width: 290px;
-    top: 40%;
-  }
-  .login-code{
-    margin-left: 10px;
-
+  .form-desc {
+    font-size: 14px; color: var(--el-text-color-secondary, #808695);
+    margin: 0 0 30px;
   }
 }
-:deep(.el-checkbox__inner)
-{
-background-color: none;
-border:1px solid #4c4d4f;
-}
-:deep(.el-input__inner::placeholder) {
 
-color: #999;
+// ---- 输入框 ----
+.login-input {
+  :deep(.el-input__wrapper) {
+    border-radius: 6px; background: #f5f7f8;
+    box-shadow: 0 1px 0 0 #dddee3 inset;
+    padding-left: 12px; padding-right: 12px;
+    transition: all .2s;
+    &:hover { box-shadow: 0 1px 0 0 #bfc0c5 inset; }
+    &.is-focus { box-shadow: 0 1px 0 0 var(--theme-primary, #00a870) inset; background: #fff; }
+  }
+}
+.input-icon { width: 18px; height: 18px; color: #999; }
+
+// ---- 验证码行 ----
+.code-row { display: flex; gap: 12px; align-items: center; }
+.code-input {
+  flex: 1;
+  :deep(.el-input__wrapper) {
+    border-radius: 6px; background: #f5f7f8;
+    box-shadow: 0 1px 0 0 #dddee3 inset;
+    &:hover { box-shadow: 0 1px 0 0 #bfc0c5 inset; }
+    &.is-focus { box-shadow: 0 1px 0 0 var(--theme-primary, #00a870) inset; background: #fff; }
+  }
+}
+.captcha-box {
+  flex-shrink: 0; width: 110px; height: 40px; border-radius: 6px;
+  overflow: hidden; cursor: pointer; border: 1px solid #dddee3;
+  .captcha-img { width: 100%; height: 100%; display: block; }
+  &:hover { border-color: var(--theme-primary, #00a870); }
+}
+
+// ---- 登录按钮 ----
+.login-btn {
+  width: 100%; height: 44px; border-radius: 6px;
+  font-size: 15px; font-weight: 500;
+  border: none;
+  background: var(--el-color-primary, #00a870) !important;
+  color: #fff;
+  &:hover { opacity: .85; }
+}
+.btn-item { margin-top: 10px; margin-bottom: 8px; }
+
+.remember-me {
+  :deep(.el-checkbox__label) { color: var(--el-text-color-secondary, #808695); font-size: 13px; }
+}
+
+// ========== 响应式 ≤768px ==========
+@media (max-width: 768px) {
+  .login-container {
+    flex-direction: column; width: calc(100vw - 32px);
+    min-height: auto; border-radius: 10px;
+  }
+  .login-left {
+    flex: none; padding: 32px 28px;
+    .left-inner { padding: 0; max-width: none; }
+    .brand-logo { margin-bottom: 16px; .logo-svg { width: 36px; height: 36px; } .sys-name { font-size: 20px; } }
+    .slogan { font-size: 18px; }
+    .subtitle { font-size: 13px; margin-bottom: 20px; }
+    .feature-list li { font-size: 13px; padding: 5px 0; }
+  }
+  .login-right { padding: 32px 28px; .right-inner { max-width: none; } }
+  .form-card {
+    .form-title { font-size: 22px; }
+    .form-desc { margin-bottom: 20px; }
+  }
+  .captcha-box { width: 100px; height: 36px; }
+}
+
+// ========== Dark 模式 ==========
+.login-page.dark {
+  background: var(--el-bg-color-page, #141414);
+  .login-right { background: var(--el-bg-color, #1d1e1f); }
+  .form-card {
+    .form-title { color: var(--el-text-color-primary); }
+    .form-desc { color: var(--el-text-color-secondary); }
+  }
+  .login-input :deep(.el-input__wrapper) {
+    background: var(--el-fill-color, #262627);
+    box-shadow: 0 1px 0 0 var(--el-border-color, #3a3a3c) inset;
+    &.is-focus { background: var(--el-fill-color, #262627); }
+  }
+  .code-input :deep(.el-input__wrapper) {
+    background: var(--el-fill-color, #262627);
+    box-shadow: 0 1px 0 0 var(--el-border-color, #3a3a3c) inset;
+    &.is-focus { background: var(--el-fill-color, #262627); }
+  }
+  .captcha-box { border-color: var(--el-border-color, #3a3a3c); }
 }

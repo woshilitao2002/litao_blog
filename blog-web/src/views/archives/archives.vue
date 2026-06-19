@@ -212,7 +212,7 @@ onMounted(() => {
   align-items: center;
   padding: 12px 15px;
   margin-bottom: 10px;
-  background-color: rgba(255, 255, 255, 0.9);
+  background-color: var(--card-bg);
   border-radius: 6px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   cursor: pointer;

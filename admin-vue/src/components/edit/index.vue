@@ -22,7 +22,6 @@ import { ref } from 'vue'
 import { MdEditor } from 'md-editor-v3'
 import 'md-editor-v3/lib/style.css'
 import { uploadFile } from '@/api/upload'
-import { ElMessage } from 'element-plus'
 
 // 编辑器引用
 const editorRef = ref(null)

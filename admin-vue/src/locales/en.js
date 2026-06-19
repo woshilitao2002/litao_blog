@@ -70,8 +70,18 @@ export default {
     requiredUsername: 'Please enter your username',
     requiredPassword: 'Please enter your password',
     requiredCode: 'Please enter verification code',
+    loading: 'Loading...',
     langZh: '简体中文',
-    langEn: 'English'
+    langEn: 'English',
+    slogan: 'Record Thoughts, Share Life',
+    subtitle: 'Every article is a conversation with the soul',
+    feature1: 'Original article management, easy publishing & editing',
+    feature2: 'Simple and efficient backend, focus on content creation',
+    feature3: 'Message interaction, connect with every reader',
+    welcomeBack: 'Welcome Back',
+    welcomeDesc: 'Please login with your account',
+    layoutCard: 'Classic Layout',
+    layoutFull: 'Full-width Layout'
   },
   header: {
     collapse: 'Click to collapse',
@@ -403,5 +413,10 @@ export default {
     uploadFormatError: 'Only JPG/PNG formats are supported!',
     avatarSizeError: 'Avatar size cannot exceed 2MB!',
     bgSizeError: 'Background size cannot exceed 5MB!'
-  }
+  },
+  '路由背景': 'Route Background',
+  '友链管理': 'Link Management',
+  '评论管理': 'Comment Management',
+  '在线用户': 'Online Users',
+  '系统监控': 'System Monitor'
 }

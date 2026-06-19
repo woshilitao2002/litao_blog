@@ -70,7 +70,6 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import http from '@/utils/api'
-import { ElMessage } from 'element-plus'
 
 const nickName = ref('')
 const content = ref('')

@@ -57,7 +57,7 @@
             <!-- 加载状态 / 底部提示 -->
             <div class="load-more-tip">
               <div v-if="loading" class="loading-state">
-                <el-icon class="is-loading"><Loading /></el-icon>
+                <el-icon class="is-loading"><i-ep-loading /></el-icon>
                 <span>正在加载...</span>
               </div>
               <div v-else-if="noMoreData && songsList.length > 0" class="no-more">
@@ -249,7 +249,7 @@
             </div>
             <!-- 加载状态 -->
             <div class="load-more-tip" v-if="searchLoading">
-              <el-icon class="is-loading"><Loading /></el-icon>
+              <el-icon class="is-loading"><i-ep-loading /></el-icon>
               <span>正在加载...</span>
             </div>
             <div class="load-more-tip no-more" v-else-if="searchNoMore">
@@ -352,7 +352,7 @@ import { ref, computed, onMounted, watch, nextTick } from 'vue';
 import { toplistDetail, PlaylistTrack, searchSongs, getLyric } from '@/api/music'
 import { useMusicStore } from '@/stores/music'
 import { storeToRefs } from 'pinia'
-import { Loading } from '@element-plus/icons-vue'
+
 
 const musicStore = useMusicStore()
 

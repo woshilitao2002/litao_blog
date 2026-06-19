@@ -1,5 +1,5 @@
 import router from '@/router/index'
-import { getToken } from '@/utils/Cookie'
+import { getToken, removeToken } from '@/utils/Cookie'
 import userStore from '@/store/userStore'
 import NProgress from 'nprogress'
 import 'nprogress/nprogress.css'
@@ -10,39 +10,47 @@ NProgress.configure({ showSpinner: false })
 
 const whiteList = ['/login']
 
+/** main.js 在 router 安装前调用，确保路由就位 */
+export async function initRoutes() {
+  return loadDynamicRoutes()
+}
+
 router.beforeEach(async (to, from, next) => {
   const store = userStore()
   NProgress.start()
-
+  //判断token是否存在
   if (getToken()) {
-    await loadDynamicRoutes()
+    const ok = await loadDynamicRoutes()
 
-    if (to.path === '/login') {
-      next('/')
-      return
-    }
-    if (to.path === '/') {
-      next('/home')
-      return
-    }
-
-    // 确保用户信息存在
-    if (!store.userInfo || !store.userInfo?.nickname) {
-      try { await store.getInfos() } catch {}
-    }
-
-    // 路由刚注入，to.matched 为空时需重新匹配一次
-    if (to.matched.length === 0) {
-      next({ ...to, replace: true })
-    } else {
-      next()
-    }
-  } else {
-    if (whiteList.includes(to.path)) {
-      next()
-    } else {
+    // 路由加载失败 → token 失效，清空回登录页
+    if (!ok) {
+      removeToken()
+      store.clearUser()
       next('/login')
+      return
     }
+
+    if (to.path === '/login') { next('/'); return }
+    if (to.path === '/') { next('/home'); return }
+
+    if (!store.userInfo?.id) {
+      try { await store.getInfos() } catch (_) {}
+    }
+
+    // 路由未匹配且是首次尝试 → 重试一次
+    if (to.matched.length === 0) {
+      if (from.path === to.path) {
+        // 已重试仍不匹配 → 回首页
+        next('/')
+      } else {
+        next({ path: to.path, replace: true })
+      }
+      return
+    }
+
+    next()
+  } else {
+    if (whiteList.includes(to.path)) { next() } else { next('/login') }
   }
 })
 

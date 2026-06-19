@@ -6,14 +6,14 @@
       @click="scrollToTop"
       title="返回顶部"
     >
-      <el-icon class="back-icon"><ArrowUp /></el-icon>
+      <el-icon class="back-icon"><i-ep-arrow-up /></el-icon>
     </div>
   </transition>
 </template>
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue';
-import { ArrowUp } from '@element-plus/icons-vue';
+
 
 const isVisible = ref(false);
 const scrollThreshold = 300; // 滚动多少像素后显示按钮

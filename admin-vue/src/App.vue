@@ -1,5 +1,4 @@
 <script setup>
-import { ElConfigProvider } from 'element-plus'
 import zhCn from 'element-plus/es/locale/lang/zh-cn'
 import en from 'element-plus/es/locale/lang/en'
 import {watchThem} from './hook/isThem'
@@ -7,7 +6,7 @@ import { onMounted, watch, computed } from 'vue'
 import themStore from '@/store/themStore'
 import useStore from '@/store/userStore'
 import {useI18n} from 'vue-i18n'
-import menuStore from '@/store/menuStore'
+
 const store2=useStore()
 const {locale} = useI18n()
 // 监听主题变化
@@ -30,8 +29,7 @@ onMounted(() => {
   locale.value=lang
 
   // 初始化标签页列表，修复缓存的旧数据
-  const menu = menuStore()
-  menu.initTabList()
+  store2.initTabList()
 })
 
 // 监听主题变化，更新HTML类名

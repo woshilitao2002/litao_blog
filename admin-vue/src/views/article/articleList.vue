@@ -126,8 +126,8 @@
 
 <script setup>
 import ArticleListAll from './component/articleListAll/index.vue'
-import { Search, Refresh } from '@element-plus/icons-vue';
-import { ElMessageBox, ElMessage } from 'element-plus';
+
+
 import { ref, reactive, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { getCategoryDict } from '@/api/ArticleCategory';

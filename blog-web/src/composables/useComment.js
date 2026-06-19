@@ -2,7 +2,7 @@ import { ref, computed } from 'vue'
 import { getComments, addComment, replyComment } from '@/api/commentApi'
 import { toggleLike } from '@/api/likeApi'
 import { useUserStore } from '@/stores/user'
-import { ElMessage } from 'element-plus'
+
 
 export function useComment(commentType = 1) {
   const userStore = useUserStore()

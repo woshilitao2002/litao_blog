@@ -12,7 +12,7 @@
           style="width: 300px; margin-right: 10px;"
         />
         <el-button type="primary" @click="searchAndPlayFirst" :loading="searchLoading">
-          <el-icon><Search /></el-icon>
+          <el-icon><i-ep-search /></el-icon>
           搜索并播放
         </el-button>
       </div>
@@ -33,7 +33,7 @@
             <div class="song-artist">{{ song.artist }}</div>
           </div>
           <el-button class="play-icon" circle>
-            <el-icon><VideoPlay /></el-icon>
+            <el-icon><i-ep-video-play /></el-icon>
           </el-button>
         </div>
       </div>
@@ -43,16 +43,16 @@
       <h3>3. 播放控制</h3>
       <div class="control-buttons">
         <el-button @click="togglePlay" :type="isPlaying ? 'danger' : 'success'">
-          <el-icon><VideoPause v-if="isPlaying" /><VideoPlay v-else /></el-icon>
+          <el-icon><i-ep-video-pause v-if="isPlaying" /><i-ep-video-play v-else /></el-icon>
           {{ isPlaying ? '暂停' : '播放' }}
         </el-button>
         <el-button @click="prevSong">
-          <el-icon><DArrowLeft /></el-icon>
+          <el-icon><i-ep-d-arrow-left /></el-icon>
           上一首
         </el-button>
         <el-button @click="nextSong">
           下一首
-          <el-icon><DArrowRight /></el-icon>
+          <el-icon><i-ep-d-arrow-right /></el-icon>
         </el-button>
       </div>
     </div>
@@ -66,7 +66,7 @@
           <div class="current-artist">{{ currentSong.artist }}</div>
         </div>
         <el-button @click="openPlayer" type="primary">
-          <el-icon><Headset /></el-icon>
+          <el-icon><i-ep-headset /></el-icon>
           打开播放器
         </el-button>
       </div>
@@ -84,14 +84,7 @@ import { storeToRefs } from 'pinia';
 import { useMusicStore } from '@/stores/music';
 import { searchSongs } from '@/api/music';
 import Music from '@/components/Music/index.vue';
-import { 
-  VideoPlay, 
-  VideoPause, 
-  DArrowLeft, 
-  DArrowRight,
-  Headset,
-  Search
-} from '@element-plus/icons-vue';
+
 
 const musicStore = useMusicStore();
 const musicRef = ref(null);

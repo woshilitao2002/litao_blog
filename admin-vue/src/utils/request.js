@@ -1,11 +1,5 @@
 import axios from "axios";
 import {
-  ElNotification,
-  ElMessageBox,
-  ElMessage,
-  ElLoading,
-} from "element-plus";
-import {
   getToken,
   getRefreshToken,
   setRefreshToken,
@@ -80,18 +74,24 @@ const refreshTokens = async () => {
   }
 };
 // 响应拦截器
+let last401Time = 0;
 http.interceptors.response.use(response => {
   return response.data;
 }, async error => {
   const { response, config } = error;
   if (response) {
-    // 401：未授权，直接跳转到登录页
+    // 401：未授权，清 token 并跳转登录（2s 内只弹一次消息）
     if (response.status === 401) {
       removeToken();
       removeRefreshToken();
       userStore().setUserInfo(null);
-      router.push('/login');
-      ElMessage.error('登录已过期，请重新登录');
+      if (router.currentRoute.value.path !== '/login') {
+        if (Date.now() - last401Time > 2000) {
+          ElMessage.error('登录已过期，请重新登录');
+          last401Time = Date.now();
+        }
+        router.replace('/login');
+      }
       return Promise.reject(error);
     }
 

@@ -80,8 +80,8 @@
 <script setup>
 import { ref, onMounted, watch, computed } from 'vue'
 import http from '@/utils/request'
-import { ArrowRight } from '@element-plus/icons-vue'
-import { ElMessage, ElMessageBox } from 'element-plus'
+
+
 
 const keyword = ref('')
 const list = ref([])

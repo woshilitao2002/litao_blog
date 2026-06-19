@@ -34,7 +34,7 @@
               </div>
 
               <CommentInput v-if="isLogin" ref="commentInputRef" :user-avatar="avatarUrl" :user-name="userInfo.name" @submit="onCommentSubmit" />
-              <div v-else class="comment-login-tip" @click="doLogin">💬 请先 <a>登录</a> 后再发表评论</div>
+              <div v-else class="comment-login-tip" @click="doLogin"><svg class="login-tip-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> 请先 <a>登录</a> 后再发表评论</div>
 
               <div class="comment-list" v-if="comments.length > 0" v-loading="loadingComments">
                 <CommentItem
@@ -111,7 +111,7 @@ const onCommentSubmit = async (content) => {
 .article-page { width:100% }
 .article-container { max-width:1200px; margin:0 auto; padding:20px }
 .article-main { display:flex; gap:30px }
-.article-content { flex:1; background-color:white; padding:30px; border-radius:8px; box-shadow:0 2px 12px 0 rgba(0,0,0,.1); margin-top:2rem }
+.article-content { flex:1; background-color:var(--card-bg); padding:30px; border-radius:8px; box-shadow:0 2px 12px 0 rgba(0,0,0,.1); margin-top:2rem }
 .article-body { line-height:1.8; color:#444; margin-bottom:30px }
 .comment-section { margin-top:30px; padding-top:20px; border-top:1px solid #e8e8e8 }
 .comment-section-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px }
@@ -119,7 +119,7 @@ const onCommentSubmit = async (content) => {
 .comment-count { font-size:13px; color:#999; background:#f5f5f5; padding:2px 10px; border-radius:12px }
 .comment-list { margin-top:20px; display:flex; flex-direction:column; gap:16px }
 .comment-empty { margin-top:30px; text-align:center; padding:40px; color:#999; font-size:14px; p { margin:0 } }
-.comment-login-tip { text-align:center; padding:16px; color:var(--el-text-color-secondary); font-size:14px; a { color:#409eff; cursor:pointer; &:hover{text-decoration:underline} } }
+.comment-login-tip { text-align:center; padding:16px; color:var(--el-text-color-secondary); font-size:14px; .login-tip-icon { vertical-align:middle; margin-right:4px; color:var(--meta-color); } a { color:#409eff; cursor:pointer; &:hover{text-decoration:underline} } }
 .article-like { text-align:center;
   .icon-dianzan { font-size:25px; display:inline-block; transition:all .3s ease-in-out; &:hover { transform:scale(1.3) } }
   i,span { cursor:pointer }

@@ -108,6 +108,20 @@ export function useSSE(options = {}) {
       console.log(`[SSE] 收到离线私聊:`, e.data)
       options.onMessage?.('PRIVATE_OFFLINE', e.data)
     })
+
+    // 强制下线通知
+    eventSource.addEventListener('kicked', () => {
+      console.log('[SSE] 收到强制下线通知')
+      userStore.clearUserState()
+      disconnect()
+      ElMessageBox.alert('您已被管理员强制下线', '提示', {
+        confirmButtonText: '确定',
+        type: 'warning',
+        center: true,
+      }).then(() => {
+        window.location.href = '/'
+      })
+    })
   }
 
   /**

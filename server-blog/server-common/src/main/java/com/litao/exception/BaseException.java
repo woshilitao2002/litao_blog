@@ -13,6 +13,7 @@ public class BaseException extends RuntimeException{
     }
 
     public BaseException(int code, String message) {
+
         super(message);
         this.code = code;
     }

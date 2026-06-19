@@ -1,5 +1,6 @@
 package com.litao.aspect;
 import com.litao.annotation.Idempotent;
+import com.litao.exception.BaseException;
 import com.litao.exception.RepeatSubmiteException;
 import com.litao.utils.RequestKeyGenerator;
 import lombok.extern.slf4j.Slf4j;
@@ -55,10 +56,13 @@ public class IdempotentAspect {
             try {
                 return joinPoint.proceed();
             } catch (Throwable throwable) {
-                log.info("系统异常，", throwable);
-                throw new RepeatSubmiteException("系统异常，" + throwable.getMessage());
+                log.warn("业务异常: {}", throwable.getMessage());
+                // 保留原始异常 code，不要强行改成 500
+                if (throwable instanceof BaseException) throw (BaseException) throwable;
+                throw new RepeatSubmiteException(throwable.getMessage());
             }
         } catch (Exception e) {
+            if (e instanceof BaseException) throw (BaseException) e;
             throw new RepeatSubmiteException(e.getMessage());
         } finally {
             //释放锁

@@ -104,7 +104,7 @@
 import { ref, reactive, onMounted, watch } from 'vue'
 import http from '@/utils/request'
 import { getMinioResourceUrl } from '@/utils/resourceUtils'
-import { ElMessage, ElMessageBox } from 'element-plus'
+
 
 const keyword = ref('')
 const filterStatus = ref(null)

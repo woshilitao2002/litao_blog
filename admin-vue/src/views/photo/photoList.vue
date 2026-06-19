@@ -191,8 +191,8 @@
 <script setup>
 import { ref, reactive, onMounted } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
-import { ElMessage, ElMessageBox, ElDialog } from 'element-plus';
-import { Plus, Edit, Delete, UploadFilled, CircleCheckFilled, CircleCloseFilled } from '@element-plus/icons-vue';
+
+
 import { getMinioUrl } from '@/utils/resourceUtils';
 import {
   getPhotoList,
