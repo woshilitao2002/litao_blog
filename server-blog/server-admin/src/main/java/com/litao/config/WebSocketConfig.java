@@ -21,7 +21,9 @@ public class WebSocketConfig implements WebSocketConfigurer {
 
     @Override
     public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
+        // 注册WebSocket处理器
         registry.addHandler(chatWebSocketHandler, "/ws/chat")
+                // 添加拦截器
                 .addInterceptors(chatHandshakeInterceptor)
                 .setAllowedOriginPatterns("*");
     }

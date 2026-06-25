@@ -39,7 +39,7 @@ public class IdempotentAspect {
             throw new RepeatSubmiteException("重复提交前缀不能为空");
         }
         //获取自定义key
-        final String lockKey = RequestKeyGenerator.getLockKey(joinPoint);
+       String lockKey = RequestKeyGenerator.getLockKey(joinPoint);
         // 使用Redisson分布式锁的方式判断是否重复提交
         RLock lock = redissonClient.getLock(lockKey);
         boolean isLocked = false;

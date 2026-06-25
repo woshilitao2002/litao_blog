@@ -11,6 +11,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.CloseStatus;
 import org.springframework.web.socket.TextMessage;
+import org.springframework.web.socket.WebSocketHandler;
 import org.springframework.web.socket.WebSocketSession;
 import org.springframework.web.socket.handler.TextWebSocketHandler;
 
@@ -32,17 +33,20 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
 
     @Resource
     private UserInfoService userInfoService;
-
+    // WebSocket 会话管理，ConcurrentHashMap是一个在多线程下安全的哈希表实现
     /** userId → session */
     private static final ConcurrentHashMap<Long, WebSocketSession> sessions = new ConcurrentHashMap<>();
 
     @Override
+
     public void afterConnectionEstablished(WebSocketSession session) {
+        // 获取用户ID
         Long userId = (Long) session.getAttributes().get("userId");
         if (userId == null) {
             try { session.close(); } catch (IOException ignored) {}
             return;
         }
+        // 存储会话
         sessions.put(userId, session);
 
         // 加载用户信息并标记在线
@@ -52,6 +56,7 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
             info.setSenderId(userId);
             info.setSenderName(user.getUsername());
             info.setSenderAvatar(user.getAvatar());
+            // 标记用户在线
             ((ChatServiceImpl) chatService).userOnline(info);
         }
 
@@ -130,7 +135,10 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
 
     /** 广播消息 */
     private void broadcast(String message) {
+        //把json字符串转换成TextMessage对象
         TextMessage tm = new TextMessage(message);
+        //sessions.values()返回一个包含所有会话的集合
+
         for (WebSocketSession s : sessions.values()) {
             if (s.isOpen()) {
                 try { s.sendMessage(tm); } catch (IOException e) { /* ignore */ }

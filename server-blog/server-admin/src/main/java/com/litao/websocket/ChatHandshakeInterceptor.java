@@ -37,8 +37,11 @@ public class ChatHandshakeInterceptor implements HandshakeInterceptor {
         }
 
         try {
+            //根据token获取当前登录的账号id
             Object loginId = StpUtil.getLoginIdByToken(token);
+            //将用户id添加到attributes中，方便后续获取
             attributes.put("userId", Long.valueOf(loginId.toString()));
+            //将token添加到attributes中，方便后续获取
             attributes.put("token", token);
             log.info("[WS] 握手成功: userId={}", loginId);
             return true;

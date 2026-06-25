@@ -12,6 +12,7 @@
 个人博客网/
 ├── blog-web/        # 博客前台（Vue 3 + Vite + Element Plus + TailwindCSS）
 ├── admin-vue/       # 后台管理系统（Vue 3 + Vite + Element Plus + ECharts）
+├── uni-vue3-web/    # App端（UniApp + Vue 3 + Pinia，支持多端发布）
 └── server-blog/     # 后端服务（Spring Boot 多模块）
     ├── server-common/    # 公共模块（工具类/注解/常量）
     ├── server-pojo/      # 实体类/DTO/VO
@@ -198,6 +199,18 @@ admin-vue/src/
 ├── store/          # Pinia Store
 ├── utils/          # 工具函数
 └── views/          # 页面视图
+
+uni-vue3-web/src/
+├── api/            # API 接口层
+├── components/     # 公共组件（ArticleCard/BlogTabBar/PageHeader）
+├── config/         # 全局配置
+├── pages/          # 页面视图（首页/文章/分类/标签/相册/说说/消息/我的）
+├── static/         # 静态资源（TabBar 图标）
+├── stores/         # Pinia Store（blog/user）
+├── utils/          # 工具函数（request/format/markdown）
+├── App.vue         # 根组件
+├── main.js         # 入口文件
+└── pages.json      # 页面路由配置
 
 server-blog/
 ├── server-common/      # 公共模块
