@@ -41,7 +41,7 @@ async function bootstrap() {
   app.component('ArtSvgIcon', ArtSvgIcon)
   app.use(pinia)
 
-  // ★ 关键：在 router 安装前加载动态路由，消除 "No match" 警告
+  // 在 router 安装前加载动态路由，消除 "No match" 警告
   await initRoutes()
 
   app.use(router)
@@ -52,4 +52,4 @@ async function bootstrap() {
   app.mount('#app')
 }
 
-bootstrap()
+bootstrap()//确保在应用程序启动时加载动态路由
