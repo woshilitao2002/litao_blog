@@ -1,0 +1,73 @@
+.el-card {
+  height: 100%;
+  background: var(--el-bg-color) !important;
+  border: 1px solid var(--table-border) !important;
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+/* ===== 表格主题适配 - 全局强制覆盖 ===== */
+:root,
+:root[theme="dark"] {
+  .el-table {
+    --el-table-bg-color: var(--el-bg-color);
+    --el-table-tr-bg-color: var(--el-bg-color);
+    --el-table-header-bg-color: var(--table-header-bg);
+    --el-table-row-hover-bg-color: var(--theme-primary-light);
+  }
+}
+
+.el-table,
+.el-table *,
+.el-table *::before,
+.el-table *::after {
+  background-color: var(--el-bg-color) !important;
+}
+
+.el-table th.el-table__cell {
+  background-color: var(--table-header-bg) !important;
+  color: var(--color-font) !important;
+  font-weight: 600;
+  font-size: 13px;
+  border-bottom: 2px solid var(--theme-primary) !important;
+}
+
+.el-table td.el-table__cell {
+  background-color: var(--el-bg-color) !important;
+  border-color: var(--table-border);
+  color: var(--el-text-color-regular) !important;
+}
+
+/* 斑马纹 */
+.el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell {
+  background-color: var(--el-fill-color) !important;
+}
+
+/* 选中行 */
+.el-table__body tr.current-row > td.el-table__cell {
+  background-color: var(--theme-primary-light) !important;
+}
+
+/* 分页 */
+.el-pagination {
+  --el-pagination-hover-color: var(--theme-primary);
+  .el-pager li.is-active {
+    background: var(--theme-primary);
+    border-color: var(--theme-primary);
+  }
+}
+
+/* 对话框 */
+.el-dialog {
+  background: var(--el-bg-color) !important;
+  border-radius: 8px;
+  .el-dialog__header {
+    border-bottom: 1px solid var(--el-border-color-lighter);
+    padding: 16px 20px;
+  }
+}
+
+/* 标签页 */
+.el-tabs__active-bar { background: var(--theme-primary); }
+.el-tabs__item:hover { color: var(--theme-primary); }
+.el-tabs__item.is-active { color: var(--theme-primary); }

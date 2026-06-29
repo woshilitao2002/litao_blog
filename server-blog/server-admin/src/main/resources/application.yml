@@ -1,0 +1,90 @@
+server:
+  port: 8080
+spring:
+  jmx:
+    enabled: false
+  sql:
+    init:
+      mode: never
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.validation.ValidationAutoConfiguration
+  rabbitmq:
+    host: 192.168.137.128
+    port: 5672
+    virtual-host: /litao
+    username: litao
+    password: 20021012
+  # 文件上传大小限制配置
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB    # 单个文件最大大小
+      max-request-size: 20MB # 单次请求最大大小
+
+  redis:
+    port: 6379
+    database: 12
+    host: localhost
+    timeout: 60s
+    lettuce:
+      pool:
+        min-idle: 0
+        max-idle: 8
+        max-active: 50
+        max-wait: -1ms
+  datasource:
+    url: jdbc:mysql://localhost:3306/litao_blog?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 300000
+      max-lifetime: 1200000
+      connection-timeout: 10000
+    # 事务管理配置
+    transaction:
+      rollback-on-commit-failure: true
+      default-timeout: 30
+  application:
+    name: litao-blog
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true #是否开启下划线和驼峰的映射
+    cache-enabled: false
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl # 开启控制台 SQL 日志打印
+  mapper-locations: classpath*:/mapper/*.xml
+  global-config:
+    db-config:
+        id-type: assign_id #id为雪花算法生成
+        update-strategy: not_null #设置更新策略：只更新非空字段
+  type-aliases-package: com.litao.entity
+
+minio:
+  endpoint: http://192.168.137.128:9000
+  access-key: minioAdmin
+  secret-key: minioAdmin
+  bucket-name: litao
+############## Sa-Token 配置 ##############
+sa-token:
+  token-name: authorization        # Token 名称（同时作为 Cookie 名称）
+  timeout: 1800                    # Access Token 有效期 30分钟（秒）
+  active-timeout: 604800           # 7天无操作自动过期（实现双 Token 效果）
+  is-concurrent: true              # 允许同账号多端登录
+  is-share: true                   # 多端共享同一 Token
+  token-style: tik                 # Token 风格（tik = UUID）
+  is-log: false                    # 不输出操作日志
+  is-print: false                  # 不在启动时打印配置
+  is-read-cookie: false            # 不从 Cookie 读取 Token（仅 Header）
+  is-write-header: true            # 响应时在 Header 写入 Token
+  isAnnotation: true               # 开启注解鉴权（@SaCheckRole/@SaCheckPermission）
+logging:
+  level:
+    com.litao.controller: info
+    com.litao.service: info
+    com.litao.mapper: debug
+    org.springframework: warn
+

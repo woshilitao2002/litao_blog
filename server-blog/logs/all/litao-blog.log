@@ -1,0 +1,428 @@
+2026-06-22 20:23:40.885 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-06-22 20:23:40.931 INFO  [main] com.litao.ServerAdminApplication - Starting ServerAdminApplication using Java 17.0.16 with PID 26412 (C:\Users\30441\Desktop\centerBlog\server-blog\server-admin\target\classes started by 30441 in C:\Users\30441\Desktop\centerBlog\server-blog)
+2026-06-22 20:23:40.932 DEBUG [main] com.litao.ServerAdminApplication - Running with Spring Boot v3.2.12, Spring v6.1.15
+2026-06-22 20:23:40.932 INFO  [main] com.litao.ServerAdminApplication - No active profile set, falling back to 1 default profile: "default"
+2026-06-22 20:23:42.612 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-06-22 20:23:42.613 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-22 20:23:42.613 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.33]
+2026-06-22 20:23:42.655 INFO  [main] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-22 20:23:42.846 INFO  [main] org.redisson.Version - Redisson 3.27.2
+2026-06-22 20:23:43.118 INFO  [redisson-netty-1-5] o.r.connection.ConnectionsHolder - 1 connections initialized for localhost/127.0.0.1:6379
+2026-06-22 20:23:43.160 INFO  [redisson-netty-1-20] o.r.connection.ConnectionsHolder - 24 connections initialized for localhost/127.0.0.1:6379
+2026-06-22 20:23:45.203 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-06-22 20:23:45.397 INFO  [main] com.litao.ServerAdminApplication - Started ServerAdminApplication in 4.891 seconds (process running for 5.296)
+2026-06-22 20:23:45.403 INFO  [main] com.litao.Runer - Server port: 8080
+2026-06-22 20:23:46.024 INFO  [RMI TCP Connection(2)-192.168.137.1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-06-22 20:23:46.024 INFO  [RMI TCP Connection(1)-192.168.137.1] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-22 20:23:46.258 INFO  [RMI TCP Connection(2)-192.168.137.1] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@8fb35c9
+2026-06-22 20:23:46.260 INFO  [RMI TCP Connection(2)-192.168.137.1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-06-22 20:25:00.025 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 开始同步文章访问量到数据库 ------
+2026-06-22 20:25:00.061 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 没有需要同步的文章访问量数据 ------
+2026-06-22 20:30:00.009 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 开始同步文章访问量到数据库 ------
+2026-06-22 20:30:00.010 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 没有需要同步的文章访问量数据 ------
+2026-06-22 20:35:00.002 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 开始同步文章访问量到数据库 ------
+2026-06-22 20:35:00.004 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 没有需要同步的文章访问量数据 ------
+2026-06-22 20:35:15.322 INFO  [http-nio-8080-exec-4] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-06-22 20:35:15.323 INFO  [http-nio-8080-exec-4] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-06-22 20:35:15.324 INFO  [http-nio-8080-exec-4] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-06-22 20:35:15.325 INFO  [http-nio-8080-exec-7] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-06-22 20:35:15.325 INFO  [http-nio-8080-exec-7] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-06-22 20:35:15.326 INFO  [http-nio-8080-exec-7] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-06-22 20:35:15.598 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:14
+2026-06-22 20:35:15.600 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:1001
+2026-06-22 20:35:15.600 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:null
+2026-06-22 20:35:15.600 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:null
+2026-06-22 20:35:15.600 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:null
+2026-06-22 20:35:15.601 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:null
+2026-06-22 20:35:15.601 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:5
+2026-06-22 20:35:15.601 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:5
+2026-06-22 20:35:15.601 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:null
+2026-06-22 20:35:15.601 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:5
+2026-06-22 20:35:15.601 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:null
+2026-06-22 20:35:15.601 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:6
+2026-06-22 20:35:15.602 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:6
+2026-06-22 20:35:15.602 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:7
+2026-06-22 20:35:15.603 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:10
+2026-06-22 20:35:15.603 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:11
+2026-06-22 20:35:15.696 INFO  [http-nio-8080-exec-5] c.l.c.web.BlogConfigWebController - 获取访问:29,6
+2026-06-22 20:35:20.008 INFO  [http-nio-8080-exec-10] c.litao.controller.ArticleController - 文章访问次数:5
+2026-06-22 20:35:20.009 INFO  [http-nio-8080-exec-10] c.litao.controller.ArticleController - 文章访问次数:5
+2026-06-22 20:35:20.009 INFO  [http-nio-8080-exec-10] c.litao.controller.ArticleController - 文章访问次数:5
+2026-06-22 20:35:20.009 INFO  [http-nio-8080-exec-10] c.litao.controller.ArticleController - 文章访问次数:6
+2026-06-22 20:35:20.009 INFO  [http-nio-8080-exec-6] c.l.c.web.BlogConfigWebController - 获取访问:29,6
+2026-06-22 20:35:20.009 INFO  [http-nio-8080-exec-10] c.litao.controller.ArticleController - 文章访问次数:6
+2026-06-22 20:35:20.010 INFO  [http-nio-8080-exec-10] c.litao.controller.ArticleController - 文章访问次数:7
+2026-06-22 20:35:20.010 INFO  [http-nio-8080-exec-10] c.litao.controller.ArticleController - 文章访问次数:10
+2026-06-22 20:35:20.010 INFO  [http-nio-8080-exec-10] c.litao.controller.ArticleController - 文章访问次数:11
+2026-06-22 20:35:21.494 INFO  [http-nio-8080-exec-9] c.litao.controller.ArticleController - 文章访问次数:14
+2026-06-22 20:35:21.494 INFO  [http-nio-8080-exec-9] c.litao.controller.ArticleController - 文章访问次数:1001
+2026-06-22 20:35:21.494 INFO  [http-nio-8080-exec-9] c.litao.controller.ArticleController - 文章访问次数:null
+2026-06-22 20:35:21.494 INFO  [http-nio-8080-exec-9] c.litao.controller.ArticleController - 文章访问次数:null
+2026-06-22 20:35:21.495 INFO  [http-nio-8080-exec-9] c.litao.controller.ArticleController - 文章访问次数:null
+2026-06-22 20:35:21.495 INFO  [http-nio-8080-exec-9] c.litao.controller.ArticleController - 文章访问次数:null
+2026-06-22 20:35:21.495 INFO  [http-nio-8080-exec-9] c.litao.controller.ArticleController - 文章访问次数:null
+2026-06-22 20:35:21.495 INFO  [http-nio-8080-exec-9] c.litao.controller.ArticleController - 文章访问次数:null
+2026-06-22 20:35:44.183 INFO  [http-nio-8080-exec-4] c.l.controller.PhotoAlbumController - 获取相册列表参数: keyword=null, page=1, size=10
+2026-06-22 20:35:44.185 INFO  [http-nio-8080-exec-4] c.l.s.impl.PhotoAlbumServiceImpl - 获取相册列表: keyword=null, pageNum=1, pageSize=10
+2026-06-22 20:35:46.711 ERROR [http-nio-8080-exec-7] c.l.exception.GlobalExceptionHandler - 系统异常
+org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Integer'; For input string: "undefined"
+	at org.springframework.web.method.annotation.AbstractNamedValueMethodArgumentResolver.convertIfNecessary(AbstractNamedValueMethodArgumentResolver.java:301)
+	at org.springframework.web.method.annotation.AbstractNamedValueMethodArgumentResolver.resolveArgument(AbstractNamedValueMethodArgumentResolver.java:136)
+	at org.springframework.web.method.support.HandlerMethodArgumentResolverComposite.resolveArgument(HandlerMethodArgumentResolverComposite.java:122)
+	at org.springframework.web.method.support.InvocableHandlerMethod.getMethodArgumentValues(InvocableHandlerMethod.java:224)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:178)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at cn.dev33.satoken.filter.SaFirewallCheckFilterForJakartaServlet.doFilter(SaFirewallCheckFilterForJakartaServlet.java:69)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at cn.dev33.satoken.filter.SaTokenCorsFilterForJakartaServlet.doFilter(SaTokenCorsFilterForJakartaServlet.java:52)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at cn.dev33.satoken.filter.SaTokenContextFilterForJakartaServlet.doFilter(SaTokenContextFilterForJakartaServlet.java:40)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:113)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+Caused by: java.lang.NumberFormatException: For input string: "undefined"
+	at java.base/java.lang.NumberFormatException.forInputString(NumberFormatException.java:67)
+	at java.base/java.lang.Integer.parseInt(Integer.java:668)
+	at java.base/java.lang.Integer.valueOf(Integer.java:999)
+	at org.springframework.util.NumberUtils.parseNumber(NumberUtils.java:203)
+	at org.springframework.beans.propertyeditors.CustomNumberEditor.setAsText(CustomNumberEditor.java:115)
+	at org.springframework.beans.TypeConverterDelegate.doConvertTextValue(TypeConverterDelegate.java:439)
+	at org.springframework.beans.TypeConverterDelegate.doConvertValue(TypeConverterDelegate.java:412)
+	at org.springframework.beans.TypeConverterDelegate.convertIfNecessary(TypeConverterDelegate.java:161)
+	at org.springframework.beans.TypeConverterSupport.convertIfNecessary(TypeConverterSupport.java:80)
+	at org.springframework.beans.TypeConverterSupport.convertIfNecessary(TypeConverterSupport.java:53)
+	at org.springframework.validation.DataBinder.convertIfNecessary(DataBinder.java:862)
+	at org.springframework.web.method.annotation.AbstractNamedValueMethodArgumentResolver.convertIfNecessary(AbstractNamedValueMethodArgumentResolver.java:293)
+	... 61 common frames omitted
+2026-06-22 20:36:00.930 INFO  [http-nio-8080-exec-5] com.litao.utils.RequestKeyGenerator - LockKey:idempotent
+2026-06-22 20:36:00.970 INFO  [http-nio-8080-exec-5] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-06-22 20:36:00.971 INFO  [http-nio-8080-exec-5] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-06-22 20:36:00.972 INFO  [http-nio-8080-exec-5] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-06-22 20:36:01.360 INFO  [http-nio-8080-exec-5] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-06-22 20:36:01.360 INFO  [http-nio-8080-exec-5] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-06-22 20:36:01.360 INFO  [http-nio-8080-exec-5] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-06-22 20:36:01.361 INFO  [http-nio-8080-exec-5] c.litao.listener.OnlineUserListener - [在线用户] + litao12  IP=127.0.0.1
+2026-06-22 20:36:07.693 INFO  [http-nio-8080-exec-3] c.l.s.impl.ArticleDetailCacheService - 开始获取文章详情缓存, id=19, cacheKey=article:detail:19
+2026-06-22 20:36:07.695 INFO  [http-nio-8080-exec-3] c.l.s.impl.ArticleDetailCacheService - 缓存未命中，需要从数据库查询: 19
+2026-06-22 20:36:07.698 INFO  [http-nio-8080-exec-3] c.l.s.impl.ArticleDetailCacheService - 获取锁成功，从数据库查询文章详情: 19
+2026-06-22 20:36:07.724 INFO  [http-nio-8080-exec-3] c.l.s.impl.ArticleDetailCacheService - 缓存文章详情成功，过期时间: 31 分钟, id=19
+2026-06-22 20:36:07.829 INFO  [http-nio-8080-exec-3] c.l.s.impl.ArticleDetailCacheService - 释放锁: 19
+2026-06-22 20:36:07.866 INFO  [http-nio-8080-exec-8] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-06-22 20:36:07.866 INFO  [http-nio-8080-exec-8] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-06-22 20:36:07.866 INFO  [http-nio-8080-exec-8] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-06-22 20:36:07.868 INFO  [http-nio-8080-exec-8] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-06-22 20:36:07.869 INFO  [http-nio-8080-exec-8] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-06-22 20:36:07.869 INFO  [http-nio-8080-exec-8] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-06-22 20:36:07.898 ERROR [http-nio-8080-exec-6] c.l.exception.GlobalExceptionHandler - 系统异常
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource web/comments/19.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:586)
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:52)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at cn.dev33.satoken.filter.SaFirewallCheckFilterForJakartaServlet.doFilter(SaFirewallCheckFilterForJakartaServlet.java:69)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at cn.dev33.satoken.filter.SaTokenCorsFilterForJakartaServlet.doFilter(SaTokenCorsFilterForJakartaServlet.java:52)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at cn.dev33.satoken.filter.SaTokenContextFilterForJakartaServlet.doFilter(SaTokenContextFilterForJakartaServlet.java:40)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:113)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+2026-06-22 20:36:07.969 DEBUG [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-1] c.litao.listener.ArticleViewListener - 文章访问记录处理成功，文章ID: 19, IP: 127.0.0.1
+2026-06-22 20:36:14.703 ERROR [http-nio-8080-exec-9] c.l.exception.GlobalExceptionHandler - 系统异常
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource web/comments.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:586)
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:52)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at cn.dev33.satoken.filter.SaFirewallCheckFilterForJakartaServlet.doFilter(SaFirewallCheckFilterForJakartaServlet.java:69)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at cn.dev33.satoken.filter.SaTokenCorsFilterForJakartaServlet.doFilter(SaTokenCorsFilterForJakartaServlet.java:52)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at cn.dev33.satoken.filter.SaTokenContextFilterForJakartaServlet.doFilter(SaTokenContextFilterForJakartaServlet.java:40)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:113)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+2026-06-22 20:36:14.731 ERROR [http-nio-8080-exec-2] c.l.exception.GlobalExceptionHandler - 系统异常
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource web/comments/19.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:586)
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:52)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at cn.dev33.satoken.filter.SaFirewallCheckFilterForJakartaServlet.doFilter(SaFirewallCheckFilterForJakartaServlet.java:69)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at cn.dev33.satoken.filter.SaTokenCorsFilterForJakartaServlet.doFilter(SaTokenCorsFilterForJakartaServlet.java:52)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at cn.dev33.satoken.filter.SaTokenContextFilterForJakartaServlet.doFilter(SaTokenContextFilterForJakartaServlet.java:40)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:113)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+2026-06-22 20:36:21.247 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:null
+2026-06-22 20:36:21.247 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:null
+2026-06-22 20:36:21.247 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:null
+2026-06-22 20:36:21.247 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:null
+2026-06-22 20:36:21.247 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:null
+2026-06-22 20:36:21.247 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:1
+2026-06-22 20:36:21.247 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:1
+2026-06-22 20:36:21.247 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:1
+2026-06-22 20:36:22.779 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:1
+2026-06-22 20:36:22.779 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:1
+2026-06-22 20:36:22.780 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:1
+2026-06-22 20:36:22.780 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:2
+2026-06-22 20:36:22.781 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:6
+2026-06-22 20:36:48.409 INFO  [http-nio-8080-exec-6] c.l.s.impl.ArticleDetailCacheService - 开始获取文章详情缓存, id=46, cacheKey=article:detail:46
+2026-06-22 20:36:48.409 INFO  [http-nio-8080-exec-6] c.l.s.impl.ArticleDetailCacheService - 缓存未命中，需要从数据库查询: 46
+2026-06-22 20:36:48.411 INFO  [http-nio-8080-exec-6] c.l.s.impl.ArticleDetailCacheService - 获取锁成功，从数据库查询文章详情: 46
+2026-06-22 20:36:48.419 INFO  [http-nio-8080-exec-6] c.l.s.impl.ArticleDetailCacheService - 缓存文章详情成功，过期时间: 30 分钟, id=46
+2026-06-22 20:36:48.420 INFO  [http-nio-8080-exec-6] c.l.s.impl.ArticleDetailCacheService - 释放锁: 46
+2026-06-22 20:36:48.440 INFO  [http-nio-8080-exec-10] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-06-22 20:36:48.440 INFO  [http-nio-8080-exec-10] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-06-22 20:36:48.440 INFO  [http-nio-8080-exec-10] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-06-22 20:36:48.441 INFO  [http-nio-8080-exec-10] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-06-22 20:36:48.441 INFO  [http-nio-8080-exec-10] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-06-22 20:36:48.441 INFO  [http-nio-8080-exec-10] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-06-22 20:36:48.444 ERROR [http-nio-8080-exec-8] c.l.exception.GlobalExceptionHandler - 系统异常
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource web/comments/46.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:586)
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:52)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at cn.dev33.satoken.filter.SaFirewallCheckFilterForJakartaServlet.doFilter(SaFirewallCheckFilterForJakartaServlet.java:69)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at cn.dev33.satoken.filter.SaTokenCorsFilterForJakartaServlet.doFilter(SaTokenCorsFilterForJakartaServlet.java:52)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at cn.dev33.satoken.filter.SaTokenContextFilterForJakartaServlet.doFilter(SaTokenContextFilterForJakartaServlet.java:40)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:113)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+2026-06-22 20:36:48.447 DEBUG [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-1] c.litao.listener.ArticleViewListener - 文章访问记录处理成功，文章ID: 46, IP: 127.0.0.1
+2026-06-22 20:37:00.129 INFO  [http-nio-8080-exec-2] c.l.c.web.BlogConfigWebController - 获取访问:29,6
+2026-06-22 20:37:00.130 INFO  [http-nio-8080-exec-1] c.litao.controller.ArticleController - 文章访问次数:5
+2026-06-22 20:37:00.130 INFO  [http-nio-8080-exec-1] c.litao.controller.ArticleController - 文章访问次数:5
+2026-06-22 20:37:00.130 INFO  [http-nio-8080-exec-1] c.litao.controller.ArticleController - 文章访问次数:5
+2026-06-22 20:37:00.130 INFO  [http-nio-8080-exec-1] c.litao.controller.ArticleController - 文章访问次数:6
+2026-06-22 20:37:00.131 INFO  [http-nio-8080-exec-1] c.litao.controller.ArticleController - 文章访问次数:6
+2026-06-22 20:37:00.131 INFO  [http-nio-8080-exec-1] c.litao.controller.ArticleController - 文章访问次数:7
+2026-06-22 20:37:00.131 INFO  [http-nio-8080-exec-1] c.litao.controller.ArticleController - 文章访问次数:10
+2026-06-22 20:37:00.131 INFO  [http-nio-8080-exec-1] c.litao.controller.ArticleController - 文章访问次数:11
+2026-06-22 20:37:22.829 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-06-22 20:37:22.830 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

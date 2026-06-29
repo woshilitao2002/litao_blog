@@ -1,0 +1,110 @@
+
+*{margin:0;padding:0;box-sizing:border-box}
+.md-editor-preview details.md-editor-code[open] .md-editor-code-head{z-index:9}
+
+/* 滚动条 */
+::-webkit-scrollbar{width:6px;height:6px;position:absolute;border-radius:15px}
+::-webkit-scrollbar-thumb{background:var(--theme-primary);border-radius:3px}
+::-webkit-scrollbar-track{background:var(--el-fill-color-lighter)}
+
+/* ===== 浅色主题 ===== */
+:root{
+  --theme-primary:#00a870;
+  --theme-primary-light:rgba(0,168,112,.06);
+  --theme-primary-hover:rgba(0,168,112,.12);
+
+  --el-color-primary:#00a870;
+  --el-color-primary-light-3:#33b98d;
+  --el-color-primary-light-5:#66cba9;
+  --el-color-primary-light-7:#99dcc6;
+  --el-color-primary-light-8:#b3e5d6;
+  --el-color-primary-light-9:#cceee2;
+  --el-color-success:#00a870;
+  --el-color-warning:#e6a23c;
+  --el-color-danger:#e54346;
+  --el-color-info:#777;
+  --el-bg-color:#fff;
+  --el-bg-color-page:#f5f7f8;
+  --el-bg-color-overlay:#fff;
+  --el-text-color-primary:#17233d;
+  --el-text-color-regular:#515a6e;
+  --el-text-color-secondary:#808695;
+  --el-text-color-placeholder:#c5c8ce;
+  --el-text-color-disabled:#c5c8ce;
+  --el-border-color:#dddee3;
+  --el-border-color-light:#e8eaed;
+  --el-border-color-lighter:#eceef2;
+  --el-border-color-extra-light:#f8f8f9;
+  --el-border-color-dark:#d4d5da;
+  --el-border-color-darker:#bfc0c5;
+  --el-fill-color:#f5f7f9;
+  --el-fill-color-light:#f8f8f9;
+  --el-fill-color-lighter:#fafafa;
+  --el-fill-color-extra-light:#fcfcfd;
+  --el-fill-color-dark:#edeeef;
+  --el-fill-color-darker:#e6e7e8;
+  --el-fill-color-blank:#fff;
+  --el-box-shadow:0 2px 12px rgba(0,0,0,.06);
+  --el-box-shadow-light:0 1px 8px rgba(0,0,0,.08);
+  --el-box-shadow-lighter:0 0 6px rgba(0,0,0,.04);
+  --el-box-shadow-dark:0 4px 20px rgba(0,0,0,.12);
+
+  --bg-color:#f5f7f8;
+  --aside-bg-colors:#fff;
+  --aside-border:#e8eaed;
+  --aside-text:#515a6e;
+  --sidebar-logo-container-color:#00a870;
+  --header-bg-color:#fff;
+  --header-shadow:0 1px 4px rgba(0,0,0,.06);
+  --color-font:#17233d;
+  --table-border:#e8eaed;
+  --table-header-bg:rgba(0,168,112,.04);
+}
+
+/* ===== 深色主题 ===== */
+:root[theme="dark"]{
+  --theme-primary:#00b37d;
+  --theme-primary-light:rgba(0,179,125,.1);
+
+  --el-color-primary:#00b37d;
+  --el-bg-color:#1d1e1f;
+  --el-bg-color-page:#141414;
+  --el-bg-color-overlay:#262727;
+  --el-text-color-primary:#e5eaf3;
+  --el-text-color-regular:#cfd3dc;
+  --el-text-color-secondary:#a3a6ad;
+  --el-text-color-placeholder:#6c6e72;
+  --el-text-color-disabled:#4c4d4f;
+  --el-border-color:#3a3a3c;
+  --el-border-color-light:#333;
+  --el-border-color-lighter:#2d2d2e;
+  --el-border-color-extra-light:#262627;
+  --el-border-color-dark:#4c4d4f;
+  --el-border-color-darker:#58585b;
+  --el-fill-color:#262627;
+  --el-fill-color-light:#2b2b2c;
+  --el-fill-color-lighter:#2d2d2e;
+  --el-fill-color-dark:#333;
+  --el-fill-color-darker:#3a3a3c;
+  --el-fill-color-blank:#1d1e1f;
+  --el-box-shadow:0 2px 12px rgba(0,0,0,.4);
+
+  --bg-color:#141414;
+  --aside-bg-colors:#1d1e1f;
+  --aside-border:#2d2d2e;
+  --aside-text:#cfd3dc;
+  --sidebar-logo-container-color:var(--theme-primary);
+  --header-bg-color:#1d1e1f;
+  --header-shadow:0 1px 4px rgba(0,0,0,.5);
+  --color-font:#e5eaf3;
+  --table-border:#333;
+  --table-header-bg:rgba(0,179,125,.08);
+}
+
+body,html{
+  height:100%;
+  background:var(--bg-color);
+  color:var(--el-text-color-primary);
+  transition:background .3s,color .3s;
+}
+#app{height:100%}

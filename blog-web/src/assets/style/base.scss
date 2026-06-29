@@ -1,0 +1,91 @@
+@use "./variable.scss"; //引入全局自定义样式
+@use "./dark.scss";
+@use "./element.scss";
+*{
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+//初始化样式
+html,
+body {
+  width: 100%;
+  min-height: 100vh;
+  padding: 0;
+  margin: 0 !important;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-size: var(--global-font-size);
+
+  font-family:
+    Helvetica Neue,
+    Helvetica,
+    PingFang SC,
+    Hiragino Sans GB,
+    Microsoft YaHei,
+    Arial,
+    sans-serif;
+}
+
+#app {
+  height: 100%;
+}
+ul,a{
+  list-style: none;
+  text-decoration: none;
+}
+// layout的背景是全局背景 当页面没有layout时 背景需要自定义
+.layout {
+  background: var(--global-gradient) !important;
+}
+// 头部
+.header_box {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2001;
+  width: 100%;
+  height: 3.6rem;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.el-avatar {
+  transition: ease-in-out 1s;
+  background-image: var(--button-linear-gradient);
+}
+.el-avatar:hover {
+  transform: rotate(360deg);
+  -webkit-transform: rotate(360deg);
+}
+// 滚动条宽度
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--font-color);
+  border-radius: 1em;
+}
+//移动端
+@media screen and (max-width: 768px) {
+  .home_center_box {
+    padding-top: 20px;
+    margin: 0 auto;
+    min-height: calc(100vh - 128px);
+  }
+}
+// pc
+@media screen and (min-width: 768px) {
+  .home_center_box {
+    padding-top: 20px;
+    max-width: 1080px;
+    margin: 0 auto;
+    min-height: calc(100vh - 128px);
+  }
+}
