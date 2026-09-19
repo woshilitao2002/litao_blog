@@ -57,7 +57,6 @@ import { useRouter } from 'vue-router'
 
 import { useSSE, markMessageRead } from '@/composables/useSse'
 import { useUserStore } from '@/stores/user'
-
 const props = defineProps({
   type: {
     type: String,
@@ -87,9 +86,14 @@ const unescapeHtml = (str) => {
 // ========== SSE 连接 ==========
 const { connect, disconnect, autoConnect, isConnected: sseConnected } = useSSE({
   onConnected: () => {
+
+
     isConnected.value = true
+       console.log("SSE 已连接,1111111111",isConnected.value);
   },
   onError: () => {
+    console.log("连接失败");
+
     isConnected.value = false
   },
   onMessage: (eventType, data) => {

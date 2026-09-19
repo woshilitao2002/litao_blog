@@ -2,7 +2,7 @@ import axios from 'axios'
 import { useUserStore } from '@/stores/user'
 
 const http=axios.create({
-  baseURL:'http://localhost:8080',
+  baseURL:import.meta.env.VITE_APP_API_URL,
   timeout:60000
 })
 http.interceptors.request.use(config=>{

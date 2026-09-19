@@ -1,0 +1,291 @@
+2026-07-04 17:13:04.943 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-07-04 17:13:04.987 INFO  [main] com.litao.ServerAdminApplication - Starting ServerAdminApplication using Java 17.0.16 with PID 12384 (C:\Users\30441\Desktop\centerBlog\server-blog\server-admin\target\classes started by 30441 in C:\Users\30441\Desktop\centerBlog\server-blog)
+2026-07-04 17:13:04.988 DEBUG [main] com.litao.ServerAdminApplication - Running with Spring Boot v3.2.12, Spring v6.1.15
+2026-07-04 17:13:04.988 INFO  [main] com.litao.ServerAdminApplication - No active profile set, falling back to 1 default profile: "default"
+2026-07-04 17:13:06.925 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-07-04 17:13:06.927 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-07-04 17:13:06.927 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.33]
+2026-07-04 17:13:06.973 INFO  [main] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-07-04 17:13:07.195 INFO  [main] org.redisson.Version - Redisson 3.27.2
+2026-07-04 17:13:07.995 INFO  [redisson-netty-1-6] o.r.connection.ConnectionsHolder - 1 connections initialized for 8.130.124.17/8.130.124.17:26739
+2026-07-04 17:13:11.696 INFO  [redisson-netty-1-19] o.r.connection.ConnectionsHolder - 24 connections initialized for 8.130.124.17/8.130.124.17:26739
+2026-07-04 17:13:14.250 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-07-04 17:13:16.012 INFO  [main] com.litao.ServerAdminApplication - Started ServerAdminApplication in 11.494 seconds (process running for 11.949)
+2026-07-04 17:13:16.019 INFO  [main] com.litao.Runer - Server port: 8080
+2026-07-04 17:13:16.545 INFO  [RMI TCP Connection(1)-192.168.137.1] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-07-04 17:13:16.601 INFO  [RMI TCP Connection(3)-192.168.137.1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-07-04 17:13:17.802 INFO  [RMI TCP Connection(3)-192.168.137.1] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3ea92a46
+2026-07-04 17:13:17.804 INFO  [RMI TCP Connection(3)-192.168.137.1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-07-04 17:15:00.137 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 开始同步文章访问量到数据库 ------
+2026-07-04 17:15:00.292 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 没有需要同步的文章访问量数据 ------
+2026-07-04 17:19:00.844 INFO  [http-nio-8080-exec-7] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:19:00.844 INFO  [http-nio-8080-exec-7] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:19:00.846 INFO  [http-nio-8080-exec-7] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:19:00.908 INFO  [http-nio-8080-exec-5] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:19:00.908 INFO  [http-nio-8080-exec-5] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:19:00.908 INFO  [http-nio-8080-exec-5] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:19:01.198 INFO  [http-nio-8080-exec-4] c.l.c.web.BlogConfigWebController - 获取访问:6,9
+2026-07-04 17:19:01.329 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:8
+2026-07-04 17:19:01.329 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:19:01.329 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:19:01.330 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:3
+2026-07-04 17:19:01.330 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:4
+2026-07-04 17:19:01.331 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:5
+2026-07-04 17:20:00.120 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 开始同步文章访问量到数据库 ------
+2026-07-04 17:20:00.177 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 没有需要同步的文章访问量数据 ------
+2026-07-04 17:20:19.611 INFO  [http-nio-8080-exec-7] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:20:19.612 INFO  [http-nio-8080-exec-7] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:20:19.612 INFO  [http-nio-8080-exec-7] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:20:19.811 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:8
+2026-07-04 17:20:19.811 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:20:19.811 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:20:19.811 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:3
+2026-07-04 17:20:19.812 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:4
+2026-07-04 17:20:19.812 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:5
+2026-07-04 17:20:19.889 INFO  [http-nio-8080-exec-2] c.l.c.web.BlogConfigWebController - 获取访问:6,9
+2026-07-04 17:20:23.529 INFO  [http-nio-8080-exec-3] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:20:23.529 INFO  [http-nio-8080-exec-3] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:20:23.529 INFO  [http-nio-8080-exec-3] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:20:23.573 INFO  [http-nio-8080-exec-9] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:20:23.574 INFO  [http-nio-8080-exec-9] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:20:23.574 INFO  [http-nio-8080-exec-9] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:20:23.774 INFO  [http-nio-8080-exec-10] c.l.c.web.BlogConfigWebController - 获取访问:6,9
+2026-07-04 17:20:23.801 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:8
+2026-07-04 17:20:23.801 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:20:23.801 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:20:23.801 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:3
+2026-07-04 17:20:23.801 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:4
+2026-07-04 17:20:23.801 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:5
+2026-07-04 17:25:00.132 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 开始同步文章访问量到数据库 ------
+2026-07-04 17:25:00.201 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 没有需要同步的文章访问量数据 ------
+2026-07-04 17:26:17.733 INFO  [http-nio-8080-exec-6] c.litao.controller.ArticleController - 文章访问次数:8
+2026-07-04 17:26:17.733 INFO  [http-nio-8080-exec-6] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:26:17.734 INFO  [http-nio-8080-exec-6] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:26:17.734 INFO  [http-nio-8080-exec-6] c.litao.controller.ArticleController - 文章访问次数:3
+2026-07-04 17:26:17.735 INFO  [http-nio-8080-exec-6] c.litao.controller.ArticleController - 文章访问次数:4
+2026-07-04 17:26:17.735 INFO  [http-nio-8080-exec-6] c.litao.controller.ArticleController - 文章访问次数:5
+2026-07-04 17:26:17.801 INFO  [http-nio-8080-exec-4] c.l.c.web.BlogConfigWebController - 获取访问:6,9
+2026-07-04 17:26:23.886 INFO  [http-nio-8080-exec-3] c.l.s.impl.ArticleDetailCacheService - 开始获取文章详情缓存, id=47, cacheKey=article:detail:47
+2026-07-04 17:26:24.014 INFO  [http-nio-8080-exec-3] c.l.s.impl.ArticleDetailCacheService - 缓存未命中，需要从数据库查询: 47
+2026-07-04 17:26:24.082 INFO  [http-nio-8080-exec-3] c.l.s.impl.ArticleDetailCacheService - 获取锁成功，从数据库查询文章详情: 47
+2026-07-04 17:26:24.758 INFO  [http-nio-8080-exec-3] c.l.s.impl.ArticleDetailCacheService - 缓存文章详情成功，过期时间: 34 分钟, id=47
+2026-07-04 17:26:24.888 INFO  [http-nio-8080-exec-3] c.l.s.impl.ArticleDetailCacheService - 释放锁: 47
+2026-07-04 17:26:25.417 INFO  [http-nio-8080-exec-9] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:26:25.417 INFO  [http-nio-8080-exec-9] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:26:25.417 INFO  [http-nio-8080-exec-9] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:26:25.540 INFO  [http-nio-8080-exec-9] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:26:25.541 INFO  [http-nio-8080-exec-9] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:26:25.541 INFO  [http-nio-8080-exec-9] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:28:48.772 INFO  [http-nio-8080-exec-6] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:28:48.772 INFO  [http-nio-8080-exec-6] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:28:48.772 INFO  [http-nio-8080-exec-6] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:28:48.778 INFO  [http-nio-8080-exec-10] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:28:48.778 INFO  [http-nio-8080-exec-10] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:28:48.778 INFO  [http-nio-8080-exec-10] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:28:48.920 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:8
+2026-07-04 17:28:48.921 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:28:48.921 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:28:48.921 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:3
+2026-07-04 17:28:48.922 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:4
+2026-07-04 17:28:48.922 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:5
+2026-07-04 17:28:48.978 INFO  [http-nio-8080-exec-3] c.l.c.web.BlogConfigWebController - 获取访问:6,9
+2026-07-04 17:29:12.958 INFO  [http-nio-8080-exec-7] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:29:12.958 INFO  [http-nio-8080-exec-7] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:29:12.958 INFO  [http-nio-8080-exec-7] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:29:13.000 INFO  [http-nio-8080-exec-2] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:29:13.001 INFO  [http-nio-8080-exec-2] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:29:13.001 INFO  [http-nio-8080-exec-2] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:29:13.208 INFO  [http-nio-8080-exec-1] c.l.c.web.BlogConfigWebController - 获取访问:6,9
+2026-07-04 17:29:13.241 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:8
+2026-07-04 17:29:13.241 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:29:13.241 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:29:13.243 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:3
+2026-07-04 17:29:13.243 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:4
+2026-07-04 17:29:13.243 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:5
+2026-07-04 17:29:16.210 INFO  [http-nio-8080-exec-10] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:29:16.211 INFO  [http-nio-8080-exec-10] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:29:16.211 INFO  [http-nio-8080-exec-10] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:29:16.217 INFO  [http-nio-8080-exec-8] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:29:16.217 INFO  [http-nio-8080-exec-8] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:29:16.217 INFO  [http-nio-8080-exec-8] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:29:16.377 INFO  [http-nio-8080-exec-9] c.litao.controller.ArticleController - 文章访问次数:8
+2026-07-04 17:29:16.377 INFO  [http-nio-8080-exec-9] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:29:16.379 INFO  [http-nio-8080-exec-9] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:29:16.379 INFO  [http-nio-8080-exec-9] c.litao.controller.ArticleController - 文章访问次数:3
+2026-07-04 17:29:16.379 INFO  [http-nio-8080-exec-9] c.litao.controller.ArticleController - 文章访问次数:4
+2026-07-04 17:29:16.379 INFO  [http-nio-8080-exec-9] c.litao.controller.ArticleController - 文章访问次数:5
+2026-07-04 17:29:16.409 INFO  [http-nio-8080-exec-3] c.l.c.web.BlogConfigWebController - 获取访问:6,9
+2026-07-04 17:29:25.871 INFO  [http-nio-8080-exec-1] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:29:25.871 INFO  [http-nio-8080-exec-1] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:29:25.873 INFO  [http-nio-8080-exec-1] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:29:25.874 INFO  [http-nio-8080-exec-4] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:29:25.874 INFO  [http-nio-8080-exec-4] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:29:25.874 INFO  [http-nio-8080-exec-4] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:29:26.018 INFO  [http-nio-8080-exec-6] c.litao.controller.ArticleController - 文章访问次数:8
+2026-07-04 17:29:26.018 INFO  [http-nio-8080-exec-6] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:29:26.018 INFO  [http-nio-8080-exec-6] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:29:26.018 INFO  [http-nio-8080-exec-6] c.litao.controller.ArticleController - 文章访问次数:3
+2026-07-04 17:29:26.018 INFO  [http-nio-8080-exec-6] c.litao.controller.ArticleController - 文章访问次数:4
+2026-07-04 17:29:26.018 INFO  [http-nio-8080-exec-6] c.litao.controller.ArticleController - 文章访问次数:5
+2026-07-04 17:29:26.134 INFO  [http-nio-8080-exec-5] c.l.c.web.BlogConfigWebController - 获取访问:6,9
+2026-07-04 17:29:58.403 INFO  [http-nio-8080-exec-8] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:29:58.403 INFO  [http-nio-8080-exec-8] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:29:58.403 INFO  [http-nio-8080-exec-8] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:29:58.526 INFO  [http-nio-8080-exec-9] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:29:58.526 INFO  [http-nio-8080-exec-9] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:29:58.526 INFO  [http-nio-8080-exec-9] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:29:58.690 INFO  [http-nio-8080-exec-7] c.litao.controller.ArticleController - 文章访问次数:8
+2026-07-04 17:29:58.691 INFO  [http-nio-8080-exec-7] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:29:58.691 INFO  [http-nio-8080-exec-7] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:29:58.691 INFO  [http-nio-8080-exec-7] c.litao.controller.ArticleController - 文章访问次数:3
+2026-07-04 17:29:58.691 INFO  [http-nio-8080-exec-7] c.litao.controller.ArticleController - 文章访问次数:4
+2026-07-04 17:29:58.691 INFO  [http-nio-8080-exec-7] c.litao.controller.ArticleController - 文章访问次数:5
+2026-07-04 17:29:58.773 INFO  [http-nio-8080-exec-3] c.l.c.web.BlogConfigWebController - 获取访问:6,9
+2026-07-04 17:30:00.118 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 开始同步文章访问量到数据库 ------
+2026-07-04 17:30:00.178 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 找到 1 篇文章有新增访问量 ------
+2026-07-04 17:30:00.495 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 文章 47 同步成功，新增: 1 次访问 ------
+2026-07-04 17:30:00.495 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 文章访问量同步完成，成功: 1, 失败: 0 ------
+2026-07-04 17:30:30.957 INFO  [http-nio-8080-exec-4] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:30:30.957 INFO  [http-nio-8080-exec-4] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:30:30.957 INFO  [http-nio-8080-exec-4] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:30:31.032 INFO  [http-nio-8080-exec-5] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:30:31.032 INFO  [http-nio-8080-exec-5] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:30:31.033 INFO  [http-nio-8080-exec-5] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:30:31.217 INFO  [http-nio-8080-exec-6] c.l.c.web.BlogConfigWebController - 获取访问:6,9
+2026-07-04 17:30:31.222 INFO  [http-nio-8080-exec-10] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:30:31.222 INFO  [http-nio-8080-exec-10] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:30:31.222 INFO  [http-nio-8080-exec-10] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:30:31.222 INFO  [http-nio-8080-exec-10] c.litao.controller.ArticleController - 文章访问次数:3
+2026-07-04 17:30:31.222 INFO  [http-nio-8080-exec-10] c.litao.controller.ArticleController - 文章访问次数:4
+2026-07-04 17:30:31.222 INFO  [http-nio-8080-exec-10] c.litao.controller.ArticleController - 文章访问次数:5
+2026-07-04 17:30:39.408 INFO  [http-nio-8080-exec-3] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:30:39.408 INFO  [http-nio-8080-exec-3] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:30:39.408 INFO  [http-nio-8080-exec-3] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:30:39.415 INFO  [http-nio-8080-exec-2] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:30:39.415 INFO  [http-nio-8080-exec-2] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:30:39.415 INFO  [http-nio-8080-exec-2] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:30:39.612 INFO  [http-nio-8080-exec-7] c.l.c.web.BlogConfigWebController - 获取访问:6,9
+2026-07-04 17:30:39.615 INFO  [http-nio-8080-exec-1] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:30:39.616 INFO  [http-nio-8080-exec-1] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:30:39.616 INFO  [http-nio-8080-exec-1] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:30:39.616 INFO  [http-nio-8080-exec-1] c.litao.controller.ArticleController - 文章访问次数:3
+2026-07-04 17:30:39.616 INFO  [http-nio-8080-exec-1] c.litao.controller.ArticleController - 文章访问次数:4
+2026-07-04 17:30:39.616 INFO  [http-nio-8080-exec-1] c.litao.controller.ArticleController - 文章访问次数:5
+2026-07-04 17:31:18.192 INFO  [http-nio-8080-exec-9] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:31:18.193 INFO  [http-nio-8080-exec-9] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:31:18.193 INFO  [http-nio-8080-exec-9] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:31:18.264 INFO  [http-nio-8080-exec-2] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:31:18.264 INFO  [http-nio-8080-exec-2] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:31:18.264 INFO  [http-nio-8080-exec-2] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:31:18.419 INFO  [http-nio-8080-exec-7] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:31:18.419 INFO  [http-nio-8080-exec-7] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:31:18.419 INFO  [http-nio-8080-exec-7] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:31:18.419 INFO  [http-nio-8080-exec-7] c.litao.controller.ArticleController - 文章访问次数:3
+2026-07-04 17:31:18.419 INFO  [http-nio-8080-exec-7] c.litao.controller.ArticleController - 文章访问次数:4
+2026-07-04 17:31:18.420 INFO  [http-nio-8080-exec-7] c.litao.controller.ArticleController - 文章访问次数:5
+2026-07-04 17:31:18.512 INFO  [http-nio-8080-exec-3] c.l.c.web.BlogConfigWebController - 获取访问:6,9
+2026-07-04 17:31:49.915 INFO  [http-nio-8080-exec-8] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:31:49.915 INFO  [http-nio-8080-exec-8] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:31:49.915 INFO  [http-nio-8080-exec-8] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:31:49.999 INFO  [http-nio-8080-exec-2] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:31:49.999 INFO  [http-nio-8080-exec-2] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:31:49.999 INFO  [http-nio-8080-exec-2] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:31:50.163 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:31:50.163 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:31:50.163 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:31:50.163 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:3
+2026-07-04 17:31:50.163 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:4
+2026-07-04 17:31:50.163 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:5
+2026-07-04 17:31:50.254 INFO  [http-nio-8080-exec-9] c.l.c.web.BlogConfigWebController - 获取访问:6,9
+2026-07-04 17:32:06.604 INFO  [http-nio-8080-exec-6] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:32:06.605 INFO  [http-nio-8080-exec-6] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:32:06.605 INFO  [http-nio-8080-exec-6] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:32:06.701 INFO  [http-nio-8080-exec-8] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:32:06.701 INFO  [http-nio-8080-exec-8] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:32:06.701 INFO  [http-nio-8080-exec-8] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:32:06.865 INFO  [http-nio-8080-exec-2] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:32:06.865 INFO  [http-nio-8080-exec-2] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:32:06.865 INFO  [http-nio-8080-exec-2] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:32:06.865 INFO  [http-nio-8080-exec-2] c.litao.controller.ArticleController - 文章访问次数:3
+2026-07-04 17:32:06.865 INFO  [http-nio-8080-exec-2] c.litao.controller.ArticleController - 文章访问次数:4
+2026-07-04 17:32:06.865 INFO  [http-nio-8080-exec-2] c.litao.controller.ArticleController - 文章访问次数:5
+2026-07-04 17:32:06.957 INFO  [http-nio-8080-exec-5] c.l.c.web.BlogConfigWebController - 获取访问:6,9
+2026-07-04 17:32:41.121 INFO  [http-nio-8080-exec-7] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:32:41.121 INFO  [http-nio-8080-exec-7] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:32:41.121 INFO  [http-nio-8080-exec-7] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:32:41.225 INFO  [http-nio-8080-exec-8] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:32:41.226 INFO  [http-nio-8080-exec-8] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:32:41.226 INFO  [http-nio-8080-exec-8] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:32:41.429 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:32:41.429 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:32:41.429 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:32:41.429 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:3
+2026-07-04 17:32:41.429 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:4
+2026-07-04 17:32:41.429 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:5
+2026-07-04 17:32:41.429 INFO  [http-nio-8080-exec-6] c.l.c.web.BlogConfigWebController - 获取访问:6,9
+2026-07-04 17:32:58.829 INFO  [http-nio-8080-exec-10] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:32:58.829 INFO  [http-nio-8080-exec-10] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:32:58.829 INFO  [http-nio-8080-exec-10] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:32:58.938 INFO  [http-nio-8080-exec-7] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:32:58.938 INFO  [http-nio-8080-exec-7] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:32:58.938 INFO  [http-nio-8080-exec-7] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:32:59.126 INFO  [http-nio-8080-exec-4] c.l.c.web.BlogConfigWebController - 获取访问:6,9
+2026-07-04 17:32:59.214 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:32:59.214 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:32:59.214 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:32:59.214 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:3
+2026-07-04 17:32:59.214 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:4
+2026-07-04 17:32:59.214 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:5
+2026-07-04 17:33:12.003 INFO  [http-nio-8080-exec-1] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:33:12.003 INFO  [http-nio-8080-exec-1] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:33:12.003 INFO  [http-nio-8080-exec-1] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:33:12.107 INFO  [http-nio-8080-exec-10] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:33:12.107 INFO  [http-nio-8080-exec-10] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:33:12.107 INFO  [http-nio-8080-exec-10] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:33:12.361 INFO  [http-nio-8080-exec-3] c.l.c.web.BlogConfigWebController - 获取访问:6,9
+2026-07-04 17:33:12.379 INFO  [http-nio-8080-exec-7] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:33:12.379 INFO  [http-nio-8080-exec-7] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:33:12.379 INFO  [http-nio-8080-exec-7] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:33:12.379 INFO  [http-nio-8080-exec-7] c.litao.controller.ArticleController - 文章访问次数:3
+2026-07-04 17:33:12.379 INFO  [http-nio-8080-exec-7] c.litao.controller.ArticleController - 文章访问次数:4
+2026-07-04 17:33:12.379 INFO  [http-nio-8080-exec-7] c.litao.controller.ArticleController - 文章访问次数:5
+2026-07-04 17:33:17.812 INFO  [http-nio-8080-exec-4] c.l.s.impl.ArticleDetailCacheService - 开始获取文章详情缓存, id=19, cacheKey=article:detail:19
+2026-07-04 17:33:17.950 INFO  [http-nio-8080-exec-4] c.l.s.impl.ArticleDetailCacheService - 缓存未命中，需要从数据库查询: 19
+2026-07-04 17:33:18.009 INFO  [http-nio-8080-exec-4] c.l.s.impl.ArticleDetailCacheService - 获取锁成功，从数据库查询文章详情: 19
+2026-07-04 17:33:18.634 INFO  [http-nio-8080-exec-4] c.l.s.impl.ArticleDetailCacheService - 缓存文章详情成功，过期时间: 35 分钟, id=19
+2026-07-04 17:33:18.695 INFO  [http-nio-8080-exec-4] c.l.s.impl.ArticleDetailCacheService - 释放锁: 19
+2026-07-04 17:33:19.026 INFO  [http-nio-8080-exec-6] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:33:19.027 INFO  [http-nio-8080-exec-6] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:33:19.027 INFO  [http-nio-8080-exec-6] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:33:19.145 INFO  [http-nio-8080-exec-6] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:33:19.146 INFO  [http-nio-8080-exec-6] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:33:19.146 INFO  [http-nio-8080-exec-6] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:33:19.836 DEBUG [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-1] c.litao.listener.ArticleViewListener - 文章访问记录处理成功，文章ID: 19, IP: 127.0.0.1
+2026-07-04 17:35:00.120 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 开始同步文章访问量到数据库 ------
+2026-07-04 17:35:00.177 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 找到 1 篇文章有新增访问量 ------
+2026-07-04 17:35:00.473 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 文章 19 同步成功，新增: 1 次访问 ------
+2026-07-04 17:35:00.473 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 文章访问量同步完成，成功: 1, 失败: 0 ------
+2026-07-04 17:38:46.065 INFO  [http-nio-8080-exec-5] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:38:46.065 INFO  [http-nio-8080-exec-5] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:38:46.065 INFO  [http-nio-8080-exec-5] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:38:46.178 INFO  [http-nio-8080-exec-8] com.litao.utils.IpUtils - Proxy-Client-IP:null
+2026-07-04 17:38:46.178 INFO  [http-nio-8080-exec-8] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
+2026-07-04 17:38:46.178 INFO  [http-nio-8080-exec-8] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
+2026-07-04 17:38:46.321 INFO  [http-nio-8080-exec-1] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:38:46.322 INFO  [http-nio-8080-exec-1] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:38:46.322 INFO  [http-nio-8080-exec-1] c.litao.controller.ArticleController - 文章访问次数:10
+2026-07-04 17:38:46.322 INFO  [http-nio-8080-exec-1] c.litao.controller.ArticleController - 文章访问次数:3
+2026-07-04 17:38:46.322 INFO  [http-nio-8080-exec-1] c.litao.controller.ArticleController - 文章访问次数:4
+2026-07-04 17:38:46.322 INFO  [http-nio-8080-exec-1] c.litao.controller.ArticleController - 文章访问次数:5
+2026-07-04 17:38:46.369 INFO  [http-nio-8080-exec-6] c.l.c.web.BlogConfigWebController - 获取访问:6,9
+2026-07-04 17:40:00.322 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 开始同步文章访问量到数据库 ------
+2026-07-04 17:40:00.376 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 没有需要同步的文章访问量数据 ------
+2026-07-04 17:40:06.353 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:40:06.353 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:9
+2026-07-04 17:40:06.353 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:10
+2026-07-04 17:40:06.353 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:3
+2026-07-04 17:40:06.353 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:4
+2026-07-04 17:40:06.353 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:5
+2026-07-04 17:40:06.413 INFO  [http-nio-8080-exec-4] c.l.c.web.BlogConfigWebController - 获取访问:6,9
+2026-07-04 17:41:42.071 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-07-04 17:41:42.072 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

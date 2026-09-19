@@ -314,11 +314,13 @@ const getTag = async () => {
   }
 };
 // 获取文章列表数据
-const getArticleList = async () => {
+const getArticleLists = async () => {
   try {
     loading.value = true;
     const query = { pageNum: params.value.pageNum, pageSize: params.value.pageSize };
     const response = await articleApi.getArticleList(query);
+    console.log(response, "文章列表数据");
+
     articleList.value = response?.data?.records || [];
     totalArticles.value = response?.data?.total || 0;
   } catch (error) {
@@ -372,14 +374,14 @@ tagId: tag.id, tagName: tag.tagName, type:'tag'
 };
 const change = (evt) => {
   params.value.pageNum = evt;
-  getArticleList();
+  getArticleLists();
 };
 onMounted(async () => {
 
   console.log("主页生命周期");
 
 
-  await Promise.all([getArticleList(), getBlogInfo()]);
+  await Promise.all([getArticleLists(), getBlogInfo()]);
 
 
   isSidebarLoaded.value = true;

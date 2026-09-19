@@ -1,6 +1,16 @@
 server:
   port: 8080
 spring:
+  application:
+    name: litao-blog
+  profiles:
+    active: dev
+  # 文件上传大小限制配置
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB    # 单个文件最大大小
+      max-request-size: 20MB # 单次请求最大大小
   jmx:
     enabled: false
   sql:
@@ -15,42 +25,6 @@ spring:
     virtual-host: /litao
     username: litao
     password: 20021012
-  # 文件上传大小限制配置
-  servlet:
-    multipart:
-      enabled: true
-      max-file-size: 10MB    # 单个文件最大大小
-      max-request-size: 20MB # 单次请求最大大小
-
-  redis:
-    port: 6379
-    database: 12
-    host: localhost
-    timeout: 60s
-    lettuce:
-      pool:
-        min-idle: 0
-        max-idle: 8
-        max-active: 50
-        max-wait: -1ms
-  datasource:
-    url: jdbc:mysql://localhost:3306/litao_blog?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
-    username: root
-    password: root
-    driver-class-name: com.mysql.cj.jdbc.Driver
-    hikari:
-      minimum-idle: 5
-      maximum-pool-size: 20
-      idle-timeout: 300000
-      max-lifetime: 1200000
-      connection-timeout: 10000
-    # 事务管理配置
-    transaction:
-      rollback-on-commit-failure: true
-      default-timeout: 30
-  application:
-    name: litao-blog
-
 mybatis-plus:
   configuration:
     map-underscore-to-camel-case: true #是否开启下划线和驼峰的映射

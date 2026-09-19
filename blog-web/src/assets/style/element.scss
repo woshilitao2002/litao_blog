@@ -76,6 +76,13 @@
     font-size: 1.6rem;
   }
 }
+.el-drawer.ltr, .el-drawer.rtl {
+  background-color: var(--card-bg);
+  color: var(--global-black);
+}
+.md-editor div.default-theme{
+  background-color: var(--card-bg);
+}
 .el-button {
   padding: 0.5rem 1rem;
 }

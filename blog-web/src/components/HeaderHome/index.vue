@@ -182,7 +182,7 @@ const tabListData = computed(() => {
   transform: translate(-50%, -50%);
   width: 100%;
   max-width: 90%;
-    z-index: 1000; /* 提高 z-index 确保在 Waves 上方 */
+    z-index: 300; /* 提高 z-index 确保在 Waves 上方 */
 }
 
 .article-title-text {

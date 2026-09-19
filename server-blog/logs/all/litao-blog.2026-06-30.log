@@ -1,0 +1,43 @@
+2026-06-30 22:17:29.819 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-06-30 22:17:29.860 INFO  [main] com.litao.ServerAdminApplication - Starting ServerAdminApplication using Java 17.0.16 with PID 31008 (C:\Users\30441\Desktop\centerBlog\server-blog\server-admin\target\classes started by 30441 in C:\Users\30441\Desktop\centerBlog\server-blog)
+2026-06-30 22:17:29.861 DEBUG [main] com.litao.ServerAdminApplication - Running with Spring Boot v3.2.12, Spring v6.1.15
+2026-06-30 22:17:29.861 INFO  [main] com.litao.ServerAdminApplication - No active profile set, falling back to 1 default profile: "default"
+2026-06-30 22:17:31.464 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-06-30 22:17:31.464 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-30 22:17:31.465 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.33]
+2026-06-30 22:17:31.510 INFO  [main] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-30 22:17:31.712 INFO  [main] org.redisson.Version - Redisson 3.27.2
+2026-06-30 22:17:32.003 INFO  [redisson-netty-1-5] o.r.connection.ConnectionsHolder - 1 connections initialized for localhost/127.0.0.1:6379
+2026-06-30 22:17:32.076 INFO  [redisson-netty-1-20] o.r.connection.ConnectionsHolder - 24 connections initialized for localhost/127.0.0.1:6379
+2026-06-30 22:17:34.089 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-06-30 22:17:34.990 INFO  [main] com.litao.ServerAdminApplication - Started ServerAdminApplication in 5.583 seconds (process running for 6.016)
+2026-06-30 22:17:34.997 INFO  [main] com.litao.Runer - Server port: 8080
+2026-06-30 22:17:35.398 INFO  [RMI TCP Connection(1)-192.168.137.1] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-30 22:17:35.482 INFO  [RMI TCP Connection(2)-192.168.137.1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-06-30 22:17:36.321 INFO  [RMI TCP Connection(2)-192.168.137.1] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@23e5997c
+2026-06-30 22:17:36.324 INFO  [RMI TCP Connection(2)-192.168.137.1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-06-30 22:20:00.255 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 开始同步文章访问量到数据库 ------
+2026-06-30 22:20:00.277 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 找到 2 篇文章有新增访问量 ------
+2026-06-30 22:20:00.282 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 文章访问量同步完成，成功: 0, 失败: 0 ------
+2026-06-30 22:21:50.234 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-06-30 22:21:50.237 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-06-30 22:21:55.798 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-06-30 22:21:55.831 INFO  [main] com.litao.ServerAdminApplication - Starting ServerAdminApplication using Java 17.0.16 with PID 15680 (C:\Users\30441\Desktop\centerBlog\server-blog\server-admin\target\classes started by 30441 in C:\Users\30441\Desktop\centerBlog\server-blog)
+2026-06-30 22:21:55.831 DEBUG [main] com.litao.ServerAdminApplication - Running with Spring Boot v3.2.12, Spring v6.1.15
+2026-06-30 22:21:55.832 INFO  [main] com.litao.ServerAdminApplication - No active profile set, falling back to 1 default profile: "default"
+2026-06-30 22:21:57.187 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-06-30 22:21:57.188 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-30 22:21:57.189 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.33]
+2026-06-30 22:21:57.230 INFO  [main] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-30 22:21:57.401 INFO  [main] org.redisson.Version - Redisson 3.27.2
+2026-06-30 22:21:57.858 INFO  [redisson-netty-1-6] o.r.connection.ConnectionsHolder - 1 connections initialized for 8.130.124.17/8.130.124.17:26739
+2026-06-30 22:22:01.840 INFO  [redisson-netty-1-19] o.r.connection.ConnectionsHolder - 24 connections initialized for 8.130.124.17/8.130.124.17:26739
+2026-06-30 22:22:03.750 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-06-30 22:22:04.708 INFO  [main] com.litao.ServerAdminApplication - Started ServerAdminApplication in 9.254 seconds (process running for 9.626)
+2026-06-30 22:22:04.715 INFO  [main] com.litao.Runer - Server port: 8080
+2026-06-30 22:22:04.788 INFO  [RMI TCP Connection(1)-192.168.137.1] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-30 22:22:04.842 INFO  [RMI TCP Connection(2)-192.168.137.1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-06-30 22:22:05.578 INFO  [RMI TCP Connection(2)-192.168.137.1] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@5cd70eb4
+2026-06-30 22:22:05.580 INFO  [RMI TCP Connection(2)-192.168.137.1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-06-30 22:22:15.942 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-06-30 22:22:15.945 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

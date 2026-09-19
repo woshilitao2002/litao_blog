@@ -9,18 +9,20 @@
               <div class="talk-content">
                 <div class="talk-actions">
                   <el-dropdown trigger="click">
-                    <el-button link size="small"><el-icon><More /></el-icon></el-button>
+                   <!-- <i style="color: red;"> 555555555555555</i>
+                   <el-icon><i-ep-more /></el-icon> -->
+                    <el-button  link size="small"><el-icon><i-ep-more /></el-icon></el-button>
                     <template #dropdown>
                       <el-dropdown-menu>
                         <template v-if="talk.status !== 3">
-                          <el-dropdown-item @click="editTalk(talk.id)"><el-icon><Edit /></el-icon> {{ t('talk.edit') }}</el-dropdown-item>
-                          <el-dropdown-item v-if="talk.status === 1" @click="setTalkPrivate(talk.id)"><el-icon><Lock /></el-icon> {{ t('talk.setPrivate') }}</el-dropdown-item>
-                          <el-dropdown-item v-if="talk.status === 2" @click="setTalkPublic(talk.id)"><el-icon><Unlock /></el-icon> {{ t('talk.setPublic') }}</el-dropdown-item>
-                          <el-dropdown-item divided @click="moveToRecycle(talk.id)"><el-icon><Delete /></el-icon> {{ t('talk.delete') }}</el-dropdown-item>
+                          <el-dropdown-item @click="editTalk(talk.id)"><el-icon><i-ep-edit /></el-icon> {{ t('talk.edit') }}</el-dropdown-item>
+                          <el-dropdown-item v-if="talk.status === 1" @click="setTalkPrivate(talk.id)"><el-icon><i-ep-lock /></el-icon> {{ t('talk.setPrivate') }}</el-dropdown-item>
+                          <el-dropdown-item v-if="talk.status === 2" @click="setTalkPublic(talk.id)"><el-icon><i-ep-unlock /></el-icon> {{ t('talk.setPublic') }}</el-dropdown-item>
+                          <el-dropdown-item divided @click="moveToRecycle(talk.id)"><el-icon><i-ep-delete /></el-icon> {{ t('talk.delete') }}</el-dropdown-item>
                         </template>
                         <template v-else>
-                          <el-dropdown-item @click="recoverTalk(talk.id)"><el-icon><RefreshLeft /></el-icon> {{ t('talk.recover') }}</el-dropdown-item>
-                          <el-dropdown-item divided @click="deleteTalkForever(talk.id)"><el-icon><Delete /></el-icon> {{ t('talk.deleteForever') }}</el-dropdown-item>
+                          <el-dropdown-item @click="recoverTalk(talk.id)"><el-icon><i-ep-refresh-left /></el-icon> {{ t('talk.recover') }}</el-dropdown-item>
+                          <el-dropdown-item divided @click="deleteTalkForever(talk.id)"><el-icon><i-ep-delete /></el-icon> {{ t('talk.deleteForever') }}</el-dropdown-item>
                         </template>
                       </el-dropdown-menu>
                     </template>

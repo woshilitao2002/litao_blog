@@ -9,7 +9,7 @@ let source = null
  */
 export function subscribeSSE(token) {
   disconnectSSE()
-  source = new EventSource(`http://localhost:8080/sse/subscribe?token=${token}`)
+  source = new EventSource(`http://8.130.124.17:8080/sse/subscribe?token=${token}`)
   source.addEventListener('kicked', () => {
     disconnectSSE()
     removeToken()

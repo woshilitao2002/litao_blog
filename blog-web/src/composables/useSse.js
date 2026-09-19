@@ -10,7 +10,7 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import { useUserStore } from '@/stores/user'
 
-const BASE_URL = import.meta.env.VITE_API_BASE || 'http://localhost:8080'
+const BASE_URL = import.meta.env.VITE_APP_API_URL
 
 // 全局单例：SSE 连接状态
 let eventSource = null
@@ -51,8 +51,9 @@ export function useSSE(options = {}) {
 
     currentUserId = token || null
     const url = currentUserId
-      ? `${BASE_URL}/web/sse/connect?token=${encodeURIComponent(currentUserId)}`
-      : `${BASE_URL}/web/sseGuest`
+      ? `http://${BASE_URL}/web/sse/connect?token=${encodeURIComponent(currentUserId)}`
+      : `http://${BASE_URL}/web/sseGuest`
+      console.log("当前地址",url);
 
     console.log(`[SSE] 连接中... ${currentUserId ? '已登录(携带token)' : '游客'}`)
 

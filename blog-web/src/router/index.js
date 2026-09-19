@@ -1,7 +1,7 @@
 // 导入进度条
 import NProgress from "nprogress";
 import "nprogress/nprogress.css";
-import { createRouter, createWebHashHistory } from "vue-router";
+import { createRouter, createWebHistory } from "vue-router";
 import ConfigService from "@/utils/configService";
 
 NProgress.configure({ showSpinner: false, trickleSpeed: 100 });
@@ -200,7 +200,7 @@ const routes = [
 ];
 
 const router = createRouter({
-  history: createWebHashHistory(),
+  history: createWebHistory(),
   routes,
 });
 

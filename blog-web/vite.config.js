@@ -1,10 +1,10 @@
 /**
  * 用户端 Vite 配置
- * 
+ *
  * 自动导入机制：
  *   - Element Plus 组件/API → 无需 import，直接使用
  *   - Element Plus 图标     → 模板中用 <i-ep-xxx />（如 <i-ep-home-filled />）
- * 
+ *
  * 构建输出：
  *   dist/js/        JS 文件
  *   dist/style/     CSS 文件
@@ -12,7 +12,7 @@
  *   dist/font/      字体资源
  *   dist/static/    其他资源
  */
-import { defineConfig } from 'vite'
+import { defineConfig,loadEnv } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import path from 'path'
 // Element Plus API 自动导入（ElMessage / ElMessageBox / ElNotification 等）
@@ -27,6 +27,10 @@ import IconsResolver from 'unplugin-icons/resolver'
 import viteCompression from 'vite-plugin-compression'
 
 export default defineConfig(({ mode }) => {
+  const env=loadEnv(mode,process.cwd())
+  // console.log(env,"代理",env.VITE_MUSIC_URL,mode);
+  console.log(env.VITE_USER_NODE_ENV,"运行环境");
+
   return {
     plugins: [
       // 1. Vue SFC 编译
@@ -79,7 +83,7 @@ export default defineConfig(({ mode }) => {
       // API 代理（/wapi 转发到音乐 API 服务）
       proxy: {
         '/wapi': {
-          target: 'http://192.168.137.128:3000',
+          target:env.VITE_MUSIC_URL ,
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/wapi/, '')
         }
@@ -89,6 +93,7 @@ export default defineConfig(({ mode }) => {
 
     // 构建配置
     build: {
+      outDir:'blog_web2',
       rollupOptions: {
         output: {
           // JS 入口文件 → dist/js/
@@ -117,7 +122,7 @@ export default defineConfig(({ mode }) => {
     // esbuild 编译优化
     esbuild: {
       // 生产构建移除 console.log 和 debugger
-      drop: mode === 'production' ? ['console', 'debugger'] : [],
+      drop: env.VITE_USER_NODE_ENV === 'production' ? ['console', 'debugger'] : [],
     }
   }
 })

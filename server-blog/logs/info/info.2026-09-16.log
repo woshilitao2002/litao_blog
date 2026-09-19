@@ -1,0 +1,11 @@
+2026-09-16 18:16:44.907 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-09-16 18:16:44.963 INFO  [main] com.litao.ServerAdminApplication - Starting ServerAdminApplication using Java 17.0.16 with PID 23136 (C:\Users\30441\Desktop\centerBlog\server-blog\server-admin\target\classes started by 30441 in C:\Users\30441\Desktop\centerBlog\server-blog)
+2026-09-16 18:16:44.963 DEBUG [main] com.litao.ServerAdminApplication - Running with Spring Boot v3.2.12, Spring v6.1.15
+2026-09-16 18:16:44.964 INFO  [main] com.litao.ServerAdminApplication - No active profile set, falling back to 1 default profile: "default"
+2026-09-16 18:16:47.041 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-09-16 18:16:47.042 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-09-16 18:16:47.043 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.33]
+2026-09-16 18:16:47.096 INFO  [main] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-09-16 18:16:47.341 INFO  [main] org.redisson.Version - Redisson 3.27.2
+2026-09-16 18:16:47.523 WARN  [main] o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'idempotentAspect' defined in file [C:\Users\30441\Desktop\centerBlog\server-blog\server-admin\target\classes\com\litao\aspect\IdempotentAspect.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'redisson' defined in class path resource [org/redisson/spring/starter/RedissonAutoConfigurationV2.class]: Failed to instantiate [org.redisson.api.RedissonClient]: Factory method 'redisson' threw exception with message: java.net.MalformedURLException: Invalid host: [192.168.137:128]
+2026-09-16 18:16:47.525 INFO  [main] o.a.catalina.core.StandardService - Stopping service [Tomcat]

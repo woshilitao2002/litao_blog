@@ -1,0 +1,1 @@
+import{e as t,r}from"./vue-vendor.8e870269.js";import"./index.f3a42045.js";const n=t("blog",()=>{const o=r({});return{blogConfig:o,setBlogConfig:e=>{o.value=e}}},{persist:{key:"blog-store",pick:["blogConfig"]}});export{n as u};

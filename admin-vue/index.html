@@ -9,6 +9,93 @@
   </head>
   <body>
     <div id="app"></div>
+    <script>
+      (function() {
+        const NODE_ENV = '<%= import.meta.env.NODE_ENV %>';
+        const BLOCK_DEVTOOLS = '<%= import.meta.env.VITE_BLOCK_DEVTOOLS %>';
+        
+        if (NODE_ENV === 'development' && BLOCK_DEVTOOLS === 'true') {
+          const handleDevToolsOpen = function() {
+            try {
+              if (window.close) {
+                window.close();
+              }
+            } catch(e) {}
+            window.location.href = 'about:blank';
+          };
+
+          document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+          }, true);
+
+          document.addEventListener('keydown', function(e) {
+            const key = e.key.toLowerCase();
+            const ctrl = e.ctrlKey || e.metaKey;
+            const shift = e.shiftKey;
+            const alt = e.altKey;
+
+            const shortcuts = [
+              key === 'f12',
+              ctrl && shift && key === 'i',
+              ctrl && shift && key === 'j',
+              ctrl && shift && key === 'c',
+              ctrl && key === 'u',
+              ctrl && alt && key === 'i',
+              shift && key === 'f12',
+              ctrl && alt && key === 'j',
+              alt && key === 'f12',
+            ];
+
+            if (shortcuts.some(Boolean)) {
+              e.preventDefault();
+              e.stopPropagation();
+              handleDevToolsOpen();
+              return false;
+            }
+          }, true);
+
+          document.addEventListener('selectstart', function(e) {
+            e.preventDefault();
+            return false;
+          }, true);
+
+          document.addEventListener('copy', function(e) {
+            e.preventDefault();
+            return false;
+          }, true);
+
+          setInterval(function() {
+            const widthDiff = Math.abs(window.outerWidth - window.innerWidth);
+            const heightDiff = Math.abs(window.outerHeight - window.innerHeight);
+
+            if (widthDiff > 100 || heightDiff > 100) {
+              handleDevToolsOpen();
+              return;
+            }
+          }, 100);
+
+          setInterval(function() {
+            const devtools = /./;
+            devtools.toString = function() {
+              handleDevToolsOpen();
+              return '';
+            };
+            console.log('%c', devtools);
+          }, 300);
+
+          setInterval(function() {
+            const start = performance.now();
+            debugger;
+            const end = performance.now();
+            if (end - start > 50) {
+              handleDevToolsOpen();
+            }
+          }, 100);
+        }
+      })();
+    </script>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

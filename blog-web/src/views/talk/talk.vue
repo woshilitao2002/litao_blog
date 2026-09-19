@@ -92,7 +92,11 @@ const getImgUrl = (path) => {
   if (path.startsWith('http')) return path
   return proxy.urlConfig.getUrl(path)
 }
-const getAvatarUrl = () => store.blogConfig?.avatarBg ? proxy.urlConfig.getUrl(store.blogConfig.avatarBg) : ''
+const getAvatarUrl = () => {
+  console.log(proxy.urlConfig.getUrl(store.blogConfig.avatarBg) ,"说说111");
+
+  return store.blogConfig?.avatarBg ? proxy.urlConfig.getUrl(store.blogConfig.avatarBg) : ''
+}
 const formatTime = (date) => {
   if (!date) return ''
   return proxy.dateFormatYmd(date, 'YYYY年MM月DD日 HH:mm')
@@ -133,6 +137,7 @@ const onCommentSubmit = async (content, talk) => {
     if (res?.code == 200) {
       const r = await getComments(talk.id, 2)
       talk.comments = r?.code === 200 ? (r.data || []) : []
+      ElMessage.success('评论成功')
     }
   } catch { ElMessage.error('评论失败') }
 }

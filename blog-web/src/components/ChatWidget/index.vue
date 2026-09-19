@@ -136,8 +136,10 @@ const fmtTime = (t) => {
 // ====== WebSocket ======
 const connectWS = () => {
   if (!token.value) return
-  const baseUrl = import.meta.env.VITE_WS_URL || 'ws://localhost:8080'
+  const baseUrl = import.meta.env.VITE_WS_URL
   ws = new WebSocket(`${baseUrl}/ws/chat?token=${token.value}`)
+
+
   ws.onopen = () => { loadHistory(); startHeartbeat() }
   ws.onmessage = (e) => {
     try {

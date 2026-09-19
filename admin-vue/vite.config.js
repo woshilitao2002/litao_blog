@@ -13,7 +13,7 @@
  *   dist/font/      字体资源
  *   dist/static/    其他资源
  */
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import path from 'path'
 // SVG 组件加载器（.svg → Vue 组件，defaultImport: 'component'）
@@ -30,7 +30,13 @@ import Icons from 'unplugin-icons/vite'
 import IconsResolver from 'unplugin-icons/resolver'
 
 export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd())
+  
   return {
+    define: {
+      __NODE_ENV__: JSON.stringify(env.NODE_ENV),
+      __BLOCK_DEVTOOLS__: JSON.stringify(env.VITE_BLOCK_DEVTOOLS === 'true'),
+    },
     plugins: [
       // 1. Vue SFC 编译
       vue(),

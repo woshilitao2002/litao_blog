@@ -10,6 +10,7 @@ import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 import './assets/style/index.scss'
 import './assets/style/dark-theme.scss'
 import './assets/font/font_5054723_zkvklqv0v5q/iconfont.css'
+import detectDevTools from '@/utils/detectDevTools'
 
 
 import themSwitch from '@/components/switch/themSwitch.vue'
@@ -23,6 +24,10 @@ import i18n from '@/utils/i18n'
 import { getMinioUrl, getMinioResourceUrl, getDefaultAvatar, getDefaultImage } from '@/utils/resourceUtils'
 
 async function bootstrap() {
+  if (__BLOCK_DEVTOOLS__) {
+    detectDevTools()
+  }
+
   const pinia = createPinia()
   pinia.use(piniaPluginPersistedstate)
 
@@ -50,6 +55,8 @@ async function bootstrap() {
     init: async (engine) => { await loadFull(engine) },
   })
   app.mount('#app')
+
+  detectDevTools()
 }
 
 bootstrap()//确保在应用程序启动时加载动态路由

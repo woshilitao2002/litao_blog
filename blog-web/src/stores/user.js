@@ -45,10 +45,14 @@ export const useUserStore = defineStore('user', () => {
   const register = async (registerForm) => {
     loading.value = true
     try {
-      await registerApi({
+      const res=await registerApi({
         username: registerForm.username,
         password: registerForm.password,
       })
+      if(res.code!=200)
+      {
+        throw new Error(res.msg || '注册失败')
+      }
       return { success: true }
     } finally {
       loading.value = false

@@ -3,6 +3,7 @@ import placeholderImage from '../assets/image/OIP-C.png'
 
 const lazyImageDirective = {
   mounted(el, binding) {
+    console.log(binding,"头像")
     const realSrc = binding.value
 
     el.src = placeholderImage //占位图

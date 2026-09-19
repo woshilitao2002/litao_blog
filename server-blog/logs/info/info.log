@@ -1,122 +1,87 @@
-2026-06-22 20:23:40.885 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
-2026-06-22 20:23:40.931 INFO  [main] com.litao.ServerAdminApplication - Starting ServerAdminApplication using Java 17.0.16 with PID 26412 (C:\Users\30441\Desktop\centerBlog\server-blog\server-admin\target\classes started by 30441 in C:\Users\30441\Desktop\centerBlog\server-blog)
-2026-06-22 20:23:40.932 DEBUG [main] com.litao.ServerAdminApplication - Running with Spring Boot v3.2.12, Spring v6.1.15
-2026-06-22 20:23:40.932 INFO  [main] com.litao.ServerAdminApplication - No active profile set, falling back to 1 default profile: "default"
-2026-06-22 20:23:42.612 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
-2026-06-22 20:23:42.613 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-06-22 20:23:42.613 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.33]
-2026-06-22 20:23:42.655 INFO  [main] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-06-22 20:23:42.846 INFO  [main] org.redisson.Version - Redisson 3.27.2
-2026-06-22 20:23:43.118 INFO  [redisson-netty-1-5] o.r.connection.ConnectionsHolder - 1 connections initialized for localhost/127.0.0.1:6379
-2026-06-22 20:23:43.160 INFO  [redisson-netty-1-20] o.r.connection.ConnectionsHolder - 24 connections initialized for localhost/127.0.0.1:6379
-2026-06-22 20:23:45.203 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
-2026-06-22 20:23:45.397 INFO  [main] com.litao.ServerAdminApplication - Started ServerAdminApplication in 4.891 seconds (process running for 5.296)
-2026-06-22 20:23:45.403 INFO  [main] com.litao.Runer - Server port: 8080
-2026-06-22 20:23:46.024 INFO  [RMI TCP Connection(2)-192.168.137.1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-2026-06-22 20:23:46.024 INFO  [RMI TCP Connection(1)-192.168.137.1] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-06-22 20:23:46.258 INFO  [RMI TCP Connection(2)-192.168.137.1] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@8fb35c9
-2026-06-22 20:23:46.260 INFO  [RMI TCP Connection(2)-192.168.137.1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
-2026-06-22 20:25:00.025 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 开始同步文章访问量到数据库 ------
-2026-06-22 20:25:00.061 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 没有需要同步的文章访问量数据 ------
-2026-06-22 20:30:00.009 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 开始同步文章访问量到数据库 ------
-2026-06-22 20:30:00.010 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 没有需要同步的文章访问量数据 ------
-2026-06-22 20:35:00.002 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 开始同步文章访问量到数据库 ------
-2026-06-22 20:35:00.004 INFO  [scheduling-1] c.l.service.impl.ArticleServiceImpl - ------ [定时任务] 没有需要同步的文章访问量数据 ------
-2026-06-22 20:35:15.322 INFO  [http-nio-8080-exec-4] com.litao.utils.IpUtils - Proxy-Client-IP:null
-2026-06-22 20:35:15.323 INFO  [http-nio-8080-exec-4] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
-2026-06-22 20:35:15.324 INFO  [http-nio-8080-exec-4] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
-2026-06-22 20:35:15.325 INFO  [http-nio-8080-exec-7] com.litao.utils.IpUtils - Proxy-Client-IP:null
-2026-06-22 20:35:15.325 INFO  [http-nio-8080-exec-7] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
-2026-06-22 20:35:15.326 INFO  [http-nio-8080-exec-7] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
-2026-06-22 20:35:15.598 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:14
-2026-06-22 20:35:15.600 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:1001
-2026-06-22 20:35:15.600 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:null
-2026-06-22 20:35:15.600 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:null
-2026-06-22 20:35:15.600 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:null
-2026-06-22 20:35:15.601 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:5
-2026-06-22 20:35:15.601 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:null
-2026-06-22 20:35:15.601 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:5
-2026-06-22 20:35:15.601 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:null
-2026-06-22 20:35:15.601 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:5
-2026-06-22 20:35:15.601 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:null
-2026-06-22 20:35:15.601 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:6
-2026-06-22 20:35:15.602 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:6
-2026-06-22 20:35:15.602 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:7
-2026-06-22 20:35:15.603 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:10
-2026-06-22 20:35:15.603 INFO  [http-nio-8080-exec-8] c.litao.controller.ArticleController - 文章访问次数:11
-2026-06-22 20:35:15.696 INFO  [http-nio-8080-exec-5] c.l.c.web.BlogConfigWebController - 获取访问:29,6
-2026-06-22 20:35:20.008 INFO  [http-nio-8080-exec-10] c.litao.controller.ArticleController - 文章访问次数:5
-2026-06-22 20:35:20.009 INFO  [http-nio-8080-exec-10] c.litao.controller.ArticleController - 文章访问次数:5
-2026-06-22 20:35:20.009 INFO  [http-nio-8080-exec-10] c.litao.controller.ArticleController - 文章访问次数:5
-2026-06-22 20:35:20.009 INFO  [http-nio-8080-exec-10] c.litao.controller.ArticleController - 文章访问次数:6
-2026-06-22 20:35:20.009 INFO  [http-nio-8080-exec-6] c.l.c.web.BlogConfigWebController - 获取访问:29,6
-2026-06-22 20:35:20.009 INFO  [http-nio-8080-exec-10] c.litao.controller.ArticleController - 文章访问次数:6
-2026-06-22 20:35:20.010 INFO  [http-nio-8080-exec-10] c.litao.controller.ArticleController - 文章访问次数:7
-2026-06-22 20:35:20.010 INFO  [http-nio-8080-exec-10] c.litao.controller.ArticleController - 文章访问次数:10
-2026-06-22 20:35:20.010 INFO  [http-nio-8080-exec-10] c.litao.controller.ArticleController - 文章访问次数:11
-2026-06-22 20:35:21.494 INFO  [http-nio-8080-exec-9] c.litao.controller.ArticleController - 文章访问次数:14
-2026-06-22 20:35:21.494 INFO  [http-nio-8080-exec-9] c.litao.controller.ArticleController - 文章访问次数:1001
-2026-06-22 20:35:21.494 INFO  [http-nio-8080-exec-9] c.litao.controller.ArticleController - 文章访问次数:null
-2026-06-22 20:35:21.494 INFO  [http-nio-8080-exec-9] c.litao.controller.ArticleController - 文章访问次数:null
-2026-06-22 20:35:21.495 INFO  [http-nio-8080-exec-9] c.litao.controller.ArticleController - 文章访问次数:null
-2026-06-22 20:35:21.495 INFO  [http-nio-8080-exec-9] c.litao.controller.ArticleController - 文章访问次数:null
-2026-06-22 20:35:21.495 INFO  [http-nio-8080-exec-9] c.litao.controller.ArticleController - 文章访问次数:null
-2026-06-22 20:35:21.495 INFO  [http-nio-8080-exec-9] c.litao.controller.ArticleController - 文章访问次数:null
-2026-06-22 20:35:44.183 INFO  [http-nio-8080-exec-4] c.l.controller.PhotoAlbumController - 获取相册列表参数: keyword=null, page=1, size=10
-2026-06-22 20:35:44.185 INFO  [http-nio-8080-exec-4] c.l.s.impl.PhotoAlbumServiceImpl - 获取相册列表: keyword=null, pageNum=1, pageSize=10
-2026-06-22 20:36:00.930 INFO  [http-nio-8080-exec-5] com.litao.utils.RequestKeyGenerator - LockKey:idempotent
-2026-06-22 20:36:00.970 INFO  [http-nio-8080-exec-5] com.litao.utils.IpUtils - Proxy-Client-IP:null
-2026-06-22 20:36:00.971 INFO  [http-nio-8080-exec-5] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
-2026-06-22 20:36:00.972 INFO  [http-nio-8080-exec-5] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
-2026-06-22 20:36:01.360 INFO  [http-nio-8080-exec-5] com.litao.utils.IpUtils - Proxy-Client-IP:null
-2026-06-22 20:36:01.360 INFO  [http-nio-8080-exec-5] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
-2026-06-22 20:36:01.360 INFO  [http-nio-8080-exec-5] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
-2026-06-22 20:36:01.361 INFO  [http-nio-8080-exec-5] c.litao.listener.OnlineUserListener - [在线用户] + litao12  IP=127.0.0.1
-2026-06-22 20:36:07.693 INFO  [http-nio-8080-exec-3] c.l.s.impl.ArticleDetailCacheService - 开始获取文章详情缓存, id=19, cacheKey=article:detail:19
-2026-06-22 20:36:07.695 INFO  [http-nio-8080-exec-3] c.l.s.impl.ArticleDetailCacheService - 缓存未命中，需要从数据库查询: 19
-2026-06-22 20:36:07.698 INFO  [http-nio-8080-exec-3] c.l.s.impl.ArticleDetailCacheService - 获取锁成功，从数据库查询文章详情: 19
-2026-06-22 20:36:07.724 INFO  [http-nio-8080-exec-3] c.l.s.impl.ArticleDetailCacheService - 缓存文章详情成功，过期时间: 31 分钟, id=19
-2026-06-22 20:36:07.829 INFO  [http-nio-8080-exec-3] c.l.s.impl.ArticleDetailCacheService - 释放锁: 19
-2026-06-22 20:36:07.866 INFO  [http-nio-8080-exec-8] com.litao.utils.IpUtils - Proxy-Client-IP:null
-2026-06-22 20:36:07.866 INFO  [http-nio-8080-exec-8] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
-2026-06-22 20:36:07.866 INFO  [http-nio-8080-exec-8] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
-2026-06-22 20:36:07.868 INFO  [http-nio-8080-exec-8] com.litao.utils.IpUtils - Proxy-Client-IP:null
-2026-06-22 20:36:07.869 INFO  [http-nio-8080-exec-8] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
-2026-06-22 20:36:07.869 INFO  [http-nio-8080-exec-8] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
-2026-06-22 20:36:07.969 DEBUG [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-1] c.litao.listener.ArticleViewListener - 文章访问记录处理成功，文章ID: 19, IP: 127.0.0.1
-2026-06-22 20:36:21.247 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:null
-2026-06-22 20:36:21.247 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:null
-2026-06-22 20:36:21.247 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:null
-2026-06-22 20:36:21.247 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:null
-2026-06-22 20:36:21.247 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:null
-2026-06-22 20:36:21.247 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:1
-2026-06-22 20:36:21.247 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:1
-2026-06-22 20:36:21.247 INFO  [http-nio-8080-exec-5] c.litao.controller.ArticleController - 文章访问次数:1
-2026-06-22 20:36:22.779 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:1
-2026-06-22 20:36:22.779 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:1
-2026-06-22 20:36:22.780 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:1
-2026-06-22 20:36:22.780 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:2
-2026-06-22 20:36:22.781 INFO  [http-nio-8080-exec-3] c.litao.controller.ArticleController - 文章访问次数:6
-2026-06-22 20:36:48.409 INFO  [http-nio-8080-exec-6] c.l.s.impl.ArticleDetailCacheService - 开始获取文章详情缓存, id=46, cacheKey=article:detail:46
-2026-06-22 20:36:48.409 INFO  [http-nio-8080-exec-6] c.l.s.impl.ArticleDetailCacheService - 缓存未命中，需要从数据库查询: 46
-2026-06-22 20:36:48.411 INFO  [http-nio-8080-exec-6] c.l.s.impl.ArticleDetailCacheService - 获取锁成功，从数据库查询文章详情: 46
-2026-06-22 20:36:48.419 INFO  [http-nio-8080-exec-6] c.l.s.impl.ArticleDetailCacheService - 缓存文章详情成功，过期时间: 30 分钟, id=46
-2026-06-22 20:36:48.420 INFO  [http-nio-8080-exec-6] c.l.s.impl.ArticleDetailCacheService - 释放锁: 46
-2026-06-22 20:36:48.440 INFO  [http-nio-8080-exec-10] com.litao.utils.IpUtils - Proxy-Client-IP:null
-2026-06-22 20:36:48.440 INFO  [http-nio-8080-exec-10] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
-2026-06-22 20:36:48.440 INFO  [http-nio-8080-exec-10] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
-2026-06-22 20:36:48.441 INFO  [http-nio-8080-exec-10] com.litao.utils.IpUtils - Proxy-Client-IP:null
-2026-06-22 20:36:48.441 INFO  [http-nio-8080-exec-10] com.litao.utils.IpUtils - WL-Proxy-Client-IP:null
-2026-06-22 20:36:48.441 INFO  [http-nio-8080-exec-10] com.litao.utils.IpUtils - getRemoteAddr:0:0:0:0:0:0:0:1
-2026-06-22 20:36:48.447 DEBUG [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-1] c.litao.listener.ArticleViewListener - 文章访问记录处理成功，文章ID: 46, IP: 127.0.0.1
-2026-06-22 20:37:00.129 INFO  [http-nio-8080-exec-2] c.l.c.web.BlogConfigWebController - 获取访问:29,6
-2026-06-22 20:37:00.130 INFO  [http-nio-8080-exec-1] c.litao.controller.ArticleController - 文章访问次数:5
-2026-06-22 20:37:00.130 INFO  [http-nio-8080-exec-1] c.litao.controller.ArticleController - 文章访问次数:5
-2026-06-22 20:37:00.130 INFO  [http-nio-8080-exec-1] c.litao.controller.ArticleController - 文章访问次数:5
-2026-06-22 20:37:00.130 INFO  [http-nio-8080-exec-1] c.litao.controller.ArticleController - 文章访问次数:6
-2026-06-22 20:37:00.131 INFO  [http-nio-8080-exec-1] c.litao.controller.ArticleController - 文章访问次数:6
-2026-06-22 20:37:00.131 INFO  [http-nio-8080-exec-1] c.litao.controller.ArticleController - 文章访问次数:7
-2026-06-22 20:37:00.131 INFO  [http-nio-8080-exec-1] c.litao.controller.ArticleController - 文章访问次数:10
-2026-06-22 20:37:00.131 INFO  [http-nio-8080-exec-1] c.litao.controller.ArticleController - 文章访问次数:11
-2026-06-22 20:37:22.829 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
-2026-06-22 20:37:22.830 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-09-19 18:56:36.885 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-09-19 18:56:36.950 INFO  [main] com.litao.ServerAdminApplication - Starting ServerAdminApplication using Java 17.0.16 with PID 26428 (C:\Users\30441\Desktop\centerBlog\server-blog\server-admin\target\classes started by 30441 in C:\Users\30441\Desktop\centerBlog\server-blog)
+2026-09-19 18:56:36.951 DEBUG [main] com.litao.ServerAdminApplication - Running with Spring Boot v3.2.12, Spring v6.1.15
+2026-09-19 18:56:36.951 INFO  [main] com.litao.ServerAdminApplication - The following 1 profile is active: "dev"
+2026-09-19 18:56:39.422 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-09-19 18:56:39.425 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-09-19 18:56:39.425 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.33]
+2026-09-19 18:56:39.495 INFO  [main] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-09-19 18:56:39.781 INFO  [main] org.redisson.Version - Redisson 3.27.2
+2026-09-19 18:56:40.229 INFO  [redisson-netty-1-5] o.r.connection.ConnectionsHolder - 1 connections initialized for localhost/127.0.0.1:6379
+2026-09-19 18:56:40.306 INFO  [redisson-netty-1-20] o.r.connection.ConnectionsHolder - 24 connections initialized for localhost/127.0.0.1:6379
+2026-09-19 18:56:41.482 WARN  [main] o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'articleController': Unsatisfied dependency expressed through field 'minioUtil': Error creating bean with name 'minioUtil': Unsatisfied dependency expressed through field 'minioClient': Error creating bean with name 'minioClient' defined in class path resource [com/litao/config/MinioConfig.class]: Failed to instantiate [io.minio.MinioClient]: Factory method 'minioClient' threw exception with message: invalid hostname
+2026-09-19 18:56:41.499 INFO  [main] o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2026-09-19 19:01:21.345 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-09-19 19:01:21.414 INFO  [main] com.litao.ServerAdminApplication - Starting ServerAdminApplication using Java 17.0.16 with PID 40640 (C:\Users\30441\Desktop\centerBlog\server-blog\server-admin\target\classes started by 30441 in C:\Users\30441\Desktop\centerBlog\server-blog)
+2026-09-19 19:01:21.414 DEBUG [main] com.litao.ServerAdminApplication - Running with Spring Boot v3.2.12, Spring v6.1.15
+2026-09-19 19:01:21.415 INFO  [main] com.litao.ServerAdminApplication - The following 1 profile is active: "dev"
+2026-09-19 19:01:24.452 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-09-19 19:01:24.454 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-09-19 19:01:24.455 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.33]
+2026-09-19 19:01:24.533 INFO  [main] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-09-19 19:01:24.856 INFO  [main] org.redisson.Version - Redisson 3.27.2
+2026-09-19 19:01:25.319 INFO  [redisson-netty-1-6] o.r.connection.ConnectionsHolder - 1 connections initialized for localhost/127.0.0.1:6379
+2026-09-19 19:01:25.374 INFO  [redisson-netty-1-20] o.r.connection.ConnectionsHolder - 24 connections initialized for localhost/127.0.0.1:6379
+2026-09-19 19:01:26.590 WARN  [main] o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'articleController': Unsatisfied dependency expressed through field 'minioUtil': Error creating bean with name 'minioUtil': Unsatisfied dependency expressed through field 'minioClient': Error creating bean with name 'minioClient' defined in class path resource [com/litao/config/MinioConfig.class]: Failed to instantiate [io.minio.MinioClient]: Factory method 'minioClient' threw exception with message: invalid hostname
+2026-09-19 19:01:26.601 INFO  [main] o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2026-09-19 19:03:24.482 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-09-19 19:03:24.540 INFO  [main] com.litao.ServerAdminApplication - Starting ServerAdminApplication using Java 17.0.16 with PID 42392 (C:\Users\30441\Desktop\centerBlog\server-blog\server-admin\target\classes started by 30441 in C:\Users\30441\Desktop\centerBlog\server-blog)
+2026-09-19 19:03:24.541 DEBUG [main] com.litao.ServerAdminApplication - Running with Spring Boot v3.2.12, Spring v6.1.15
+2026-09-19 19:03:24.541 INFO  [main] com.litao.ServerAdminApplication - The following 1 profile is active: "dev"
+2026-09-19 19:03:27.173 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-09-19 19:03:27.175 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-09-19 19:03:27.176 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.33]
+2026-09-19 19:03:27.237 INFO  [main] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-09-19 19:03:27.513 INFO  [main] org.redisson.Version - Redisson 3.27.2
+2026-09-19 19:03:27.945 INFO  [redisson-netty-1-5] o.r.connection.ConnectionsHolder - 1 connections initialized for localhost/127.0.0.1:6379
+2026-09-19 19:03:27.994 INFO  [redisson-netty-1-20] o.r.connection.ConnectionsHolder - 24 connections initialized for localhost/127.0.0.1:6379
+2026-09-19 19:03:29.386 WARN  [main] o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'articleController': Unsatisfied dependency expressed through field 'articleService': Error creating bean with name 'articleServiceImpl': Unsatisfied dependency expressed through field 'rabbitTemplate': Error creating bean with name 'rabbitTemplate' defined in class path resource [org/springframework/boot/autoconfigure/amqp/RabbitAutoConfiguration$RabbitTemplateConfiguration.class]: Unsatisfied dependency expressed through method 'rabbitTemplate' parameter 1: Error creating bean with name 'rabbitConnectionFactory' defined in class path resource [org/springframework/boot/autoconfigure/amqp/RabbitAutoConfiguration$RabbitConnectionFactoryCreator.class]: Failed to instantiate [org.springframework.amqp.rabbit.connection.CachingConnectionFactory]: Factory method 'rabbitConnectionFactory' threw exception with message: Address 192.168.137:128:5672 seems to contain an unquoted IPv6 address. Make sure you quote IPv6 addresses like so: [2001:db8:85a3:8d3:1319:8a2e:370:7348]
+2026-09-19 19:03:29.399 INFO  [main] o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2026-09-19 19:09:36.346 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-09-19 19:09:36.422 INFO  [main] com.litao.ServerAdminApplication - Starting ServerAdminApplication using Java 17.0.16 with PID 18672 (C:\Users\30441\Desktop\centerBlog\server-blog\server-admin\target\classes started by 30441 in C:\Users\30441\Desktop\centerBlog\server-blog)
+2026-09-19 19:09:36.423 DEBUG [main] com.litao.ServerAdminApplication - Running with Spring Boot v3.2.12, Spring v6.1.15
+2026-09-19 19:09:36.423 INFO  [main] com.litao.ServerAdminApplication - The following 1 profile is active: "dev"
+2026-09-19 19:09:39.095 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-09-19 19:09:39.097 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-09-19 19:09:39.097 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.33]
+2026-09-19 19:09:39.163 INFO  [main] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-09-19 19:09:39.459 INFO  [main] org.redisson.Version - Redisson 3.27.2
+2026-09-19 19:09:39.911 INFO  [redisson-netty-1-5] o.r.connection.ConnectionsHolder - 1 connections initialized for localhost/127.0.0.1:6379
+2026-09-19 19:09:39.970 INFO  [redisson-netty-1-20] o.r.connection.ConnectionsHolder - 24 connections initialized for localhost/127.0.0.1:6379
+2026-09-19 19:09:41.498 WARN  [main] o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'articleController': Unsatisfied dependency expressed through field 'articleService': Error creating bean with name 'articleServiceImpl': Unsatisfied dependency expressed through field 'rabbitTemplate': Error creating bean with name 'rabbitTemplate' defined in class path resource [org/springframework/boot/autoconfigure/amqp/RabbitAutoConfiguration$RabbitTemplateConfiguration.class]: Unsatisfied dependency expressed through method 'rabbitTemplate' parameter 1: Error creating bean with name 'rabbitConnectionFactory' defined in class path resource [org/springframework/boot/autoconfigure/amqp/RabbitAutoConfiguration$RabbitConnectionFactoryCreator.class]: Failed to instantiate [org.springframework.amqp.rabbit.connection.CachingConnectionFactory]: Factory method 'rabbitConnectionFactory' threw exception with message: Address 192.168.137:128:5672 seems to contain an unquoted IPv6 address. Make sure you quote IPv6 addresses like so: [2001:db8:85a3:8d3:1319:8a2e:370:7348]
+2026-09-19 19:09:41.514 INFO  [main] o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2026-09-19 19:11:26.768 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-09-19 19:11:26.823 INFO  [main] com.litao.ServerAdminApplication - Starting ServerAdminApplication using Java 17.0.16 with PID 20436 (C:\Users\30441\Desktop\centerBlog\server-blog\server-admin\target\classes started by 30441 in C:\Users\30441\Desktop\centerBlog\server-blog)
+2026-09-19 19:11:26.824 DEBUG [main] com.litao.ServerAdminApplication - Running with Spring Boot v3.2.12, Spring v6.1.15
+2026-09-19 19:11:26.824 INFO  [main] com.litao.ServerAdminApplication - The following 1 profile is active: "dev"
+2026-09-19 19:11:29.130 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-09-19 19:11:29.132 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-09-19 19:11:29.132 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.33]
+2026-09-19 19:11:29.185 INFO  [main] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-09-19 19:11:29.449 INFO  [main] org.redisson.Version - Redisson 3.27.2
+2026-09-19 19:11:29.848 INFO  [redisson-netty-1-5] o.r.connection.ConnectionsHolder - 1 connections initialized for localhost/127.0.0.1:6379
+2026-09-19 19:11:29.923 INFO  [redisson-netty-1-20] o.r.connection.ConnectionsHolder - 24 connections initialized for localhost/127.0.0.1:6379
+2026-09-19 19:11:32.865 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-09-19 19:11:32.997 WARN  [AMQP Connection 192.168.137.128:5672] c.r.c.impl.ForgivingExceptionHandler - An unexpected connection driver error occurred (Exception message: Socket closed)
+2026-09-19 19:11:33.013 WARN  [AMQP Connection 192.168.137.128:5672] c.r.c.impl.ForgivingExceptionHandler - An unexpected connection driver error occurred (Exception message: Socket closed)
+2026-09-19 19:11:33.022 WARN  [AMQP Connection 192.168.137.128:5672] c.r.c.impl.ForgivingExceptionHandler - An unexpected connection driver error occurred (Exception message: Socket closed)
+2026-09-19 19:11:33.025 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8080"]
+2026-09-19 19:11:33.144 WARN  [main] o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'org.springframework.amqp.rabbit.config.internalRabbitListenerEndpointRegistry'
+2026-09-19 19:16:06.364 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-09-19 19:16:06.434 INFO  [main] com.litao.ServerAdminApplication - Starting ServerAdminApplication using Java 17.0.16 with PID 28032 (C:\Users\30441\Desktop\centerBlog\server-blog\server-admin\target\classes started by 30441 in C:\Users\30441\Desktop\centerBlog\server-blog)
+2026-09-19 19:16:06.434 DEBUG [main] com.litao.ServerAdminApplication - Running with Spring Boot v3.2.12, Spring v6.1.15
+2026-09-19 19:16:06.434 INFO  [main] com.litao.ServerAdminApplication - The following 1 profile is active: "dev"
+2026-09-19 19:16:08.767 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-09-19 19:16:08.768 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-09-19 19:16:08.768 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.33]
+2026-09-19 19:16:08.827 INFO  [main] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-09-19 19:16:09.086 INFO  [main] org.redisson.Version - Redisson 3.27.2
+2026-09-19 19:16:09.493 INFO  [redisson-netty-1-5] o.r.connection.ConnectionsHolder - 1 connections initialized for localhost/127.0.0.1:6379
+2026-09-19 19:16:09.540 INFO  [redisson-netty-1-20] o.r.connection.ConnectionsHolder - 24 connections initialized for localhost/127.0.0.1:6379
+2026-09-19 19:16:12.615 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-09-19 19:16:12.813 INFO  [main] com.litao.ServerAdminApplication - Started ServerAdminApplication in 7.023 seconds (process running for 7.52)
+2026-09-19 19:16:12.821 INFO  [main] com.litao.Runer - Server port: 8080
+2026-09-19 19:16:13.042 INFO  [RMI TCP Connection(3)-192.168.137.1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-09-19 19:16:13.062 INFO  [RMI TCP Connection(4)-192.168.137.1] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-09-19 19:16:13.216 INFO  [RMI TCP Connection(3)-192.168.137.1] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@235c85ec
+2026-09-19 19:16:13.220 INFO  [RMI TCP Connection(3)-192.168.137.1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
